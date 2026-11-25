@@ -102,7 +102,7 @@ $products = get_catalog_products($categorySlug, $searchTerm);
     <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1.5rem; border-bottom:1px solid var(--border-light); padding-bottom:2rem;">
       <!-- Category Badges -->
       <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
-        <a href="<?= url('products/') ?>" 
+        <a href="<?= url('products') ?>" 
            class="gallery-filter-btn <?= empty($categorySlug) ? 'active' : '' ?>">
           All Products
         </a>
@@ -117,7 +117,7 @@ $products = get_catalog_products($categorySlug, $searchTerm);
       </div>
 
       <!-- Search Box -->
-      <form action="<?= url('products/') ?>" method="GET" class="product-filter-search-form" style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap; max-width:100%;">
+      <form action="<?= url('products') ?>" method="GET" class="product-filter-search-form" style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap; max-width:100%;">
         <?php if ($categorySlug): ?>
           <input type="hidden" name="category" value="<?= e($categorySlug) ?>">
         <?php endif; ?>
@@ -131,7 +131,7 @@ $products = get_catalog_products($categorySlug, $searchTerm);
         >
         <button type="submit" class="btn btn-sm btn-navy">Search</button>
         <?php if ($searchTerm || $categorySlug): ?>
-          <a href="<?= url('products/') ?>" class="btn btn-sm btn-outline">Reset</a>
+          <a href="<?= url('products') ?>" class="btn btn-sm btn-outline">Reset</a>
         <?php endif; ?>
       </form>
     </div>
@@ -147,7 +147,7 @@ $products = get_catalog_products($categorySlug, $searchTerm);
         <p style="color:var(--slate); max-width:480px; margin:0 auto 1.5rem;">
           Try clearing your search query or select another category to view available transfers and apparel.
         </p>
-        <a href="<?= url('products/') ?>" class="btn btn-navy">View All Products</a>
+        <a href="<?= url('products') ?>" class="btn btn-navy">View All Products</a>
       </div>
     <?php else: ?>
       <div class="products-grid">
@@ -183,7 +183,7 @@ $products = get_catalog_products($categorySlug, $searchTerm);
               <div class="product-pricing-row">
                 <div class="product-price-box">
                   <span class="price-label">Starting at</span>
-                  <span class="price-val"><?= e($prod['starting_price'] ?? '₹249') ?></span>
+                  <span class="price-val"><?= format_product_price($prod['starting_price']) ?></span>
                   <span class="price-unit"><?= e($prod['price_unit'] ?? '') ?></span>
                 </div>
                 <?php if (!empty($prod['min_order'])): ?>
@@ -195,7 +195,7 @@ $products = get_catalog_products($categorySlug, $searchTerm);
                 <a href="<?= product_url($prod['slug']) ?>" class="btn btn-outline" aria-label="View details for <?= e($prod['title']) ?>">
                   View Details
                 </a>
-                <a href="<?= url('get-quote?service_slug=' . urlencode($prod['service_slug'] ?? '')) ?>" class="btn btn-primary" aria-label="Request quote for <?= e($prod['title']) ?>">
+                <a href="<?= product_url($prod['slug']) ?>" class="btn btn-primary" aria-label="Request quote for <?= e($prod['title']) ?>">
                   Request Quote
                 </a>
               </div>
@@ -223,7 +223,7 @@ $products = get_catalog_products($categorySlug, $searchTerm);
       We supply screen printers, DTG studios, merchandisers and clothing labels across India with ongoing roll orders. Share your artwork and we’ll get it print-ready fast.
     </p>
     <div style="display:flex; justify-content:center; gap:1.25rem; flex-wrap:wrap;">
-      <a href="<?= url('contact/') ?>" class="btn btn-primary btn-lg">
+      <a href="<?= url('contact') ?>" class="btn btn-primary btn-lg">
         <span>Ask About Wholesale Rates</span> &rarr;
       </a>
       <a href="https://wa.me/919354028199?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20wholesale%20gang%20roll%20supply." target="_blank" rel="noopener" class="btn btn-outline-white btn-lg">

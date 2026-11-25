@@ -93,24 +93,33 @@
             "@type": "WebPage",
             "@id": "http://localhost/OrderPrintex/services/corporate-printing#webpage",
             "url": "http://localhost/OrderPrintex/services/corporate-printing",
-            "name": "4. Corporate Printing Services for Businesses | OrderPrintex",
+            "name": "Corporate Printing Services in Delhi | OrderPrintex",
             "description": "End-to-end branded merchandise, drinkware, and executive employee welcome kits.",
             "isPartOf": {
                 "@id": "http://localhost/OrderPrintex/#website"
             },
+            "about": {
+                "@id": "http://localhost/OrderPrintex/#organization"
+            },
             "breadcrumb": {
                 "@id": "http://localhost/OrderPrintex/services/corporate-printing#breadcrumb"
+            },
+            "mainEntity": {
+                "@id": "http://localhost/OrderPrintex/services/corporate-printing#service"
             }
         },
         {
             "@type": "Service",
             "@id": "http://localhost/OrderPrintex/services/corporate-printing#service",
-            "name": "4. Corporate Printing Services for Businesses",
+            "name": "Corporate Printing Services in Delhi",
             "url": "http://localhost/OrderPrintex/services/corporate-printing",
+            "mainEntityOfPage": {
+                "@id": "http://localhost/OrderPrintex/services/corporate-printing#webpage"
+            },
             "serviceType": "Corporate Merchandise & Kits",
             "description": "End-to-end branded merchandise, drinkware, and executive employee welcome kits.",
             "provider": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "http://localhost/OrderPrintex/#localbusiness"
             },
             "areaServed": {
                 "@type": "Country",
@@ -137,7 +146,7 @@
                 {
                     "@type": "ListItem",
                     "position": 3,
-                    "name": "4. Corporate Printing Services for Businesses",
+                    "name": "Corporate Printing Services in Delhi",
                     "item": "http://localhost/OrderPrintex/services/corporate-printing"
                 }
             ]
@@ -146,7 +155,7 @@
             "@type": "FAQPage",
             "@id": "http://localhost/OrderPrintex/services/corporate-printing#faqpage",
             "url": "http://localhost/OrderPrintex/services/corporate-printing",
-            "name": "4. Corporate Printing Services for Businesses FAQs",
+            "name": "Corporate Printing Services in Delhi FAQs",
             "mainEntity": [
                 {
                     "@type": "Question",

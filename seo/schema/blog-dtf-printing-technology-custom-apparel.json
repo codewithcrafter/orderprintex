@@ -90,31 +90,44 @@
             }
         },
         {
+            "@type": "WebPage",
+            "@id": "http://localhost/OrderPrintex/blog/dtf-printing-technology-custom-apparel#webpage",
+            "url": "http://localhost/OrderPrintex/blog/dtf-printing-technology-custom-apparel",
+            "name": "How DTF Printing Technology Is Transforming the Custom Apparel Industry | OrderPrintex Blog",
+            "description": "Ask anyone who has tried to start a small clothing brand a few years back, and you will hear the same story. The designs were ready, the idea was solid, but the printing costs ate everything. Screen printing wanted big quantities, and most other options either looked dull or washed out after a few cycles.",
+            "isPartOf": {
+                "@id": "http://localhost/OrderPrintex/#website"
+            },
+            "about": {
+                "@id": "http://localhost/OrderPrintex/#organization"
+            },
+            "breadcrumb": {
+                "@id": "http://localhost/OrderPrintex/blog/dtf-printing-technology-custom-apparel#breadcrumb"
+            },
+            "mainEntity": {
+                "@id": "http://localhost/OrderPrintex/blog/dtf-printing-technology-custom-apparel#article"
+            }
+        },
+        {
             "@type": "BlogPosting",
             "@id": "http://localhost/OrderPrintex/blog/dtf-printing-technology-custom-apparel#article",
             "headline": "How DTF Printing Technology Is Transforming the Custom Apparel Industry",
+            "url": "http://localhost/OrderPrintex/blog/dtf-printing-technology-custom-apparel",
+            "mainEntityOfPage": {
+                "@id": "http://localhost/OrderPrintex/blog/dtf-printing-technology-custom-apparel#webpage"
+            },
             "description": "Ask anyone who has tried to start a small clothing brand a few years back, and you will hear the same story. The designs were ready, the idea was solid, but the printing costs ate everything. Screen printing wanted big quantities, and most other options either looked dull or washed out after a few cycles.",
             "image": [
                 "http://localhost/OrderPrintex/assets/images/dtf_fabric_print.jpg"
             ],
             "datePublished": "2026-11-02T08:55:04+05:30",
-            "dateModified": "2026-11-16T15:54:31+05:30",
+            "dateModified": "2026-11-18T14:51:11+05:30",
             "author": {
                 "@type": "Person",
                 "name": "OrderPrintex Editorial Team"
             },
             "publisher": {
-                "@type": "Organization",
-                "@id": "http://localhost/OrderPrintex/#organization",
-                "name": "OrderPrintex",
-                "logo": {
-                    "@type": "ImageObject",
-                    "url": "http://localhost/OrderPrintex/assets/images/logo.png"
-                }
-            },
-            "mainEntityOfPage": {
-                "@type": "WebPage",
-                "@id": "http://localhost/OrderPrintex/blog/dtf-printing-technology-custom-apparel"
+                "@id": "http://localhost/OrderPrintex/#organization"
             }
         },
         {

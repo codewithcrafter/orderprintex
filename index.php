@@ -503,13 +503,100 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
 
 <section class="print-faq" aria-labelledby="print-faq-title">
   <div class="print-showcase-inner print-faq-layout">
-    <header data-print-motion><div class="print-eyebrow">BEFORE YOU PRINT</div><h2 id="print-faq-title">A little clarity.<br><em>A better print.</em></h2><p>Artwork, materials and ordering — your questions, answered.</p><a class="print-explore" href="<?= url('faq') ?>"><span>View all FAQs</span><span aria-hidden="true">&nearr;</span></a></header>
-    <div class="print-faq-list"><article class="faq-item active" data-category="all"><h3><button type="button" class="faq-trigger" id="home-faq-question-0" aria-expanded="true" aria-controls="home-faq-answer-0"><span>What's the difference between DTF and UV DTF?</span><span class="print-faq-icon" aria-hidden="true">+</span></button></h3><div class="print-faq-panel" id="home-faq-answer-0" role="region" aria-labelledby="home-faq-question-0"><div class="print-faq-answer"><p><strong>DTF</strong> is used for suitable fabrics and garments: artwork is printed onto film and heat-pressed onto apparel. <strong>UV DTF</strong> creates ready-to-apply decals for compatible hard surfaces such as bottles, glass and promotional products. Share your fabric or surface details so our team can advise on the right option.</p></div></div></article><article class="faq-item active" data-category="all"><h3><button type="button" class="faq-trigger" id="home-faq-question-1" aria-expanded="true" aria-controls="home-faq-answer-1"><span>What file types and specifications should I upload?</span><span class="print-faq-icon" aria-hidden="true">+</span></button></h3><div class="print-faq-panel" id="home-faq-answer-1" role="region" aria-labelledby="home-faq-question-1"><div class="print-faq-answer"><p>The homepage upload form accepts PNG, JPG/JPEG, PDF, AI, PSD and SVG files, up to 25 MB. Use high-resolution artwork; 300 DPI is recommended, with a transparent background for DTF. Outline fonts in vector files or embed them in print-ready PDFs. Our team checks resolution, transparency and layout before printing.</p></div></div></article><article class="faq-item active" data-category="all"><h3><button type="button" class="faq-trigger" id="home-faq-question-2" aria-expanded="true" aria-controls="home-faq-answer-2"><span>How fast is turnaround and do you offer bulk pricing?</span><span class="print-faq-icon" aria-hidden="true">+</span></button></h3><div class="print-faq-panel" id="home-faq-answer-2" role="region" aria-labelledby="home-faq-question-2"><div class="print-faq-answer"><p>Published production estimates are typically 24–48 hours for approved DTF gang sheets and UV DTF decals, and 3–5 business days for custom T-shirts and bulk merchandise, depending on quantity. These are production estimates, not guaranteed delivery dates; confirm timing with your quotation.</p><p>Bulk and recurring-volume pricing is available. Share your artwork, sizes and quantities for a detailed quote.</p></div></div></article></div>
+    <header data-print-motion>
+      <div class="print-eyebrow">BEFORE YOU PRINT</div>
+      <h2 id="print-faq-title">A little clarity.<br><em>A better print.</em></h2>
+      <p>Artwork, materials and ordering — your questions, answered.</p>
+    </header>
+    <div class="print-faq-list">
+      <article class="faq-item active" data-category="all">
+        <h3>
+          <button type="button" class="faq-trigger" id="home-faq-question-0" aria-expanded="true" aria-controls="home-faq-answer-0">
+            <span>What's the difference between DTF and UV DTF?</span>
+            <span class="print-faq-icon" aria-hidden="true">+</span>
+          </button>
+        </h3>
+        <div class="print-faq-panel" id="home-faq-answer-0" role="region" aria-labelledby="home-faq-question-0">
+          <div class="print-faq-answer">
+            <p><strong>DTF (Direct-to-Film)</strong> is designed for apparel and fabrics (cotton, poly, canvas, hoodies). Artwork is printed onto PET transfer film and heat-pressed onto garments. <strong>UV DTF</strong> creates peel-and-stick decals for hard, non-porous surfaces such as glass, metal sipper bottles, acrylic, ceramic, wood, and rigid packaging with no heat press required.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="faq-item" data-category="all">
+        <h3>
+          <button type="button" class="faq-trigger" id="home-faq-question-1" aria-expanded="false" aria-controls="home-faq-answer-1">
+            <span>What file formats and specifications should I upload?</span>
+            <span class="print-faq-icon" aria-hidden="true">+</span>
+          </button>
+        </h3>
+        <div class="print-faq-panel" id="home-faq-answer-1" role="region" aria-labelledby="home-faq-question-1">
+          <div class="print-faq-answer">
+            <p>We accept <strong>PNG, PDF, AI, PSD, and SVG</strong> up to 25 MB via our upload form. For best results, supply artwork at <strong>300 DPI</strong> at 100% target print size with a <strong>transparent background</strong>. Convert all typography to outlines in vector formats, and embed color profiles. Every submitted file receives a complimentary prepress check before production.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="faq-item" data-category="all">
+        <h3>
+          <button type="button" class="faq-trigger" id="home-faq-question-2" aria-expanded="false" aria-controls="home-faq-answer-2">
+            <span>How fast is turnaround and do you deliver across India?</span>
+            <span class="print-faq-icon" aria-hidden="true">+</span>
+          </button>
+        </h3>
+        <div class="print-faq-panel" id="home-faq-answer-2" role="region" aria-labelledby="home-faq-question-2">
+          <div class="print-faq-answer">
+            <p>Standard production time is <strong>24–48 hours</strong> for DTF gang sheets and UV DTF decals once artwork is approved. Custom garment printing and corporate welcome kits generally dispatch within <strong>2–4 business days</strong>. We ship PAN-India with express tracked courier partners directly to your doorstep.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="faq-item" data-category="all">
+        <h3>
+          <button type="button" class="faq-trigger" id="home-faq-question-3" aria-expanded="false" aria-controls="home-faq-answer-3">
+            <span>Is there a Minimum Order Quantity (MOQ)?</span>
+            <span class="print-faq-icon" aria-hidden="true">+</span>
+          </button>
+        </h3>
+        <div class="print-faq-panel" id="home-faq-answer-3" role="region" aria-labelledby="home-faq-question-3">
+          <div class="print-faq-answer">
+            <p>No large minimums! You can order single DTF gang sheets (from 1 meter) and single UV DTF sheets. Custom streetwear and combed cotton T-shirts start at just 5 pieces for custom runs, making us an ideal partner for startup brands, boutique studios, and test collections.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="faq-item" data-category="all">
+        <h3>
+          <button type="button" class="faq-trigger" id="home-faq-question-4" aria-expanded="false" aria-controls="home-faq-answer-4">
+            <span>How durable are DTF transfers and how should I wash them?</span>
+            <span class="print-faq-icon" aria-hidden="true">+</span>
+          </button>
+        </h3>
+        <div class="print-faq-panel" id="home-faq-answer-4" role="region" aria-labelledby="home-faq-question-4">
+          <div class="print-faq-answer">
+            <p>Our DTF transfers are tested for <strong>50+ machine washes</strong> without cracking or color loss when heat-pressed properly. For maximum longevity, wash garments inside-out in cold or lukewarm water, tumble dry on low or line dry in shade, and do not iron directly on the printed graphic.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="faq-item" data-category="all">
+        <h3>
+          <button type="button" class="faq-trigger" id="home-faq-question-5" aria-expanded="false" aria-controls="home-faq-answer-5">
+            <span>Can I gang multiple designs onto one single roll or sheet?</span>
+            <span class="print-faq-icon" aria-hidden="true">+</span>
+          </button>
+        </h3>
+        <div class="print-faq-panel" id="home-faq-answer-5" role="region" aria-labelledby="home-faq-question-5">
+          <div class="print-faq-answer">
+            <p>Yes! Gang sheets are our specialty. You can pack as many different graphics, chest logos, sleeve prints, and neck tags onto a 22-inch wide roll as will fit, with no per-design setup fees. Simply leave at least 0.25 to 0.5 inches of spacing between graphics for easy cutting.</p>
+          </div>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
 </div>
-<script src="<?= url('assets/js/home-services.js?v=' . filemtime(__DIR__ . '/assets/js/home-services.js')) ?>" defer></script>
 
 <!-- Original homepage: preserved from project history. -->
 <!-- ========================================================================
@@ -542,7 +629,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
               <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
             </svg>
           </a>
-          <a href="<?= url('products/') ?>" class="btn btn-navy btn-lg">
+          <a href="<?= url('products') ?>" class="btn btn-navy btn-lg">
             <span>View DTF &amp; UV DTF Products</span>
             <svg style="width:16px;height:16px;fill:currentColor;" viewBox="0 0 20 20">
               <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
@@ -762,47 +849,60 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
     </div>
 
     <?php
+    // Fetch live product data mapped strictly by exact product slug to guarantee correct routing
+    $showcaseDb = [];
+    $rawShowcase = db_fetch_all("
+        SELECT p.id, p.sku, p.title, p.slug, p.short_desc, p.image_url, p.badge,
+               p.starting_price, p.price_unit, p.min_order, c.name as category_name
+        FROM products p
+        LEFT JOIN categories c ON p.category_id = c.id
+        WHERE p.slug IN ('custom-dtf-gang-sheet', 'custom-uv-dtf-decal-sheet', 'streetwear-oversized-tee')
+    ") ?: [];
+    foreach ($rawShowcase as $item) {
+        $showcaseDb[$item['slug']] = $item;
+    }
+
     $showcaseProducts = [
       [
-        'badge' => 'BESTSELLER',
+        'badge' => $showcaseDb['custom-dtf-gang-sheet']['badge'] ?? 'BESTSELLER',
         'category_name' => 'DTF GANG SHEETS',
-        'sku' => 'DTF-001',
+        'sku' => $showcaseDb['custom-dtf-gang-sheet']['sku'] ?? 'DTF-001',
         'title' => 'Custom DTF Gang Sheet',
-        'short_desc' => 'Full-color DTF transfers on PET film with a strong white underbase. Soft-hand finish for repeated washes.',
-        'starting_price' => '₹249',
-        'price_unit' => '/ Foot',
-        'min_order' => 'Min. 1 Meter',
-        'alt' => 'Custom DTF transfer printed on a dark T-shirt',
-        'image_url' => $featuredProducts[0]['image_url'] ?? 'assets/images/dtf_fabric_print.jpg',
-        'slug' => $featuredProducts[0]['slug'] ?? 'custom-dtf-gang-sheet',
+        'short_desc' => $showcaseDb['custom-dtf-gang-sheet']['short_desc'] ?? 'Full-color DTF transfers on PET film with a strong white underbase. Soft-hand finish for repeated washes.',
+        'starting_price' => $showcaseDb['custom-dtf-gang-sheet']['starting_price'] ?? '249.00',
+        'price_unit' => $showcaseDb['custom-dtf-gang-sheet']['price_unit'] ?? '/ Foot',
+        'min_order' => $showcaseDb['custom-dtf-gang-sheet']['min_order'] ?? 'Min. 1 Meter',
+        'alt' => 'Custom DTF transfer printed on apparel fabric',
+        'image_url' => 'assets/images/dtf_fabric_print.jpg',
+        'slug' => 'custom-dtf-gang-sheet',
         'quote_service' => 'DTF Printing'
       ],
       [
-        'badge' => 'TRENDING',
+        'badge' => $showcaseDb['custom-uv-dtf-decal-sheet']['badge'] ?? 'TRENDING',
         'category_name' => 'UV DTF DECALS',
-        'sku' => 'UV-001',
+        'sku' => $showcaseDb['custom-uv-dtf-decal-sheet']['sku'] ?? 'UV-001',
         'title' => 'High-Gloss UV DTF Decal Sheet',
-        'short_desc' => 'Waterproof, scratch-resistant peel-and-stick decals. Stick to glass, metal, plastic and wood with no heat press.',
-        'starting_price' => '₹349',
-        'price_unit' => '/ Sheet',
-        'min_order' => 'Min. 1 Sheet',
-        'alt' => 'UV DTF decal applied on a branded bottle',
-        'image_url' => $featuredProducts[1]['image_url'] ?? 'assets/images/uv_dtf_drinkware.jpg',
-        'slug' => $featuredProducts[1]['slug'] ?? 'high-gloss-uv-dtf-decal-sheet',
+        'short_desc' => $showcaseDb['custom-uv-dtf-decal-sheet']['short_desc'] ?? 'Waterproof, scratch-resistant peel-and-stick decals. Stick to glass, metal, plastic and wood with no heat press.',
+        'starting_price' => $showcaseDb['custom-uv-dtf-decal-sheet']['starting_price'] ?? '349.00',
+        'price_unit' => $showcaseDb['custom-uv-dtf-decal-sheet']['price_unit'] ?? '/ Sheet',
+        'min_order' => $showcaseDb['custom-uv-dtf-decal-sheet']['min_order'] ?? 'Min. 1 Sheet',
+        'alt' => 'UV DTF decal applied on branded drinkware',
+        'image_url' => 'assets/images/uv_dtf_drinkware.jpg',
+        'slug' => 'custom-uv-dtf-decal-sheet',
         'quote_service' => 'UV DTF Printing'
       ],
       [
-        'badge' => 'STREETWEAR',
+        'badge' => $showcaseDb['streetwear-oversized-tee']['badge'] ?? 'STREETWEAR',
         'category_name' => 'CUSTOM T-SHIRTS',
-        'sku' => 'STR-001',
+        'sku' => $showcaseDb['streetwear-oversized-tee']['sku'] ?? 'STR-001',
         'title' => 'Heavyweight 240 GSM Oversized T-Shirt',
-        'short_desc' => 'Drop-shoulder streetwear tee in pre-shrunk, super-combed cotton, printed with high-density DTF graphics.',
-        'starting_price' => '₹449',
-        'price_unit' => '/ Piece',
-        'min_order' => 'Min. 5 Pcs',
-        'alt' => 'Model wearing a custom printed oversized T-shirt',
-        'image_url' => $featuredProducts[2]['image_url'] ?? 'assets/images/streetwear_tee.jpg',
-        'slug' => $featuredProducts[2]['slug'] ?? 'heavyweight-240-gsm-oversized-t-shirt',
+        'short_desc' => $showcaseDb['streetwear-oversized-tee']['short_desc'] ?? 'Drop-shoulder streetwear tee in pre-shrunk, super-combed cotton, printed with high-density DTF graphics.',
+        'starting_price' => $showcaseDb['streetwear-oversized-tee']['starting_price'] ?? '449.00',
+        'price_unit' => $showcaseDb['streetwear-oversized-tee']['price_unit'] ?? '/ Piece',
+        'min_order' => $showcaseDb['streetwear-oversized-tee']['min_order'] ?? 'Min. 5 Pcs',
+        'alt' => 'Custom printed heavyweight streetwear oversized t-shirt',
+        'image_url' => 'assets/images/streetwear_tee.jpg',
+        'slug' => 'streetwear-oversized-tee',
         'quote_service' => 'T-Shirt Printing'
       ]
     ];
@@ -811,16 +911,18 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
     <div class="products-grid products-grid-3">
       <?php foreach ($showcaseProducts as $idx => $prod): ?>
         <article class="product-card opx-product-card reveal slide-up stagger-<?= ($idx % 3) + 1 ?>">
-          <div class="product-media" style="background:#121212; border-bottom:1px solid var(--border-color); display:flex; align-items:center; justify-content:center; padding:1.25rem; height:280px;">
+          <div class="product-media" style="background:#121212; border-bottom:1px solid var(--border-color); display:flex; align-items:center; justify-content:center; padding:1.25rem; height:280px; position:relative;">
             <?php if (!empty($prod['badge'])): ?>
               <span class="product-badge-tag"><?= e($prod['badge']) ?></span>
             <?php endif; ?>
-            <img src="<?= url($prod['image_url']) ?>" 
-                 alt="<?= e($prod['alt']) ?>" 
-                 width="1200" 
-                 height="896" 
-                 loading="lazy" 
-                 style="max-width:100%; max-height:100%; object-fit:contain;">
+            <a href="<?= product_url($prod['slug']) ?>" title="View details for <?= e($prod['title']) ?>" style="display:flex; align-items:center; justify-content:center; width:100%; height:100%;">
+              <img src="<?= url($prod['image_url']) ?>" 
+                   alt="<?= e($prod['alt']) ?>" 
+                   width="1200" 
+                   height="896" 
+                   loading="lazy" 
+                   style="max-width:100%; max-height:100%; object-fit:contain;">
+            </a>
           </div>
           <div class="product-body">
             <div class="opx-product-card__meta">
@@ -841,7 +943,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
             <div class="product-pricing-row">
               <div class="product-price-box">
                 <span class="price-label">Starting at</span>
-                <span class="price-val"><?= e($prod['starting_price']) ?></span>
+                <span class="price-val"><?= format_product_price($prod['starting_price']) ?></span>
                 <span class="price-unit"><?= e($prod['price_unit']) ?></span>
               </div>
               <span class="product-min-order"><?= e($prod['min_order']) ?></span>
@@ -851,7 +953,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
               <a href="<?= product_url($prod['slug']) ?>" class="btn btn-outline" aria-label="View details for <?= e($prod['title']) ?>">
                 View Details
               </a>
-              <a href="<?= url('get-quote?service_name=' . urlencode($prod['quote_service'])) ?>" class="btn btn-primary" aria-label="Get a Quote for <?= e($prod['title']) ?>">
+              <a href="<?= url('contact?service=' . urlencode($prod['quote_service'])) ?>" class="btn btn-primary" aria-label="Get a Quote for <?= e($prod['title']) ?>">
                 Request Quote
               </a>
             </div>
@@ -862,7 +964,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
 
     <!-- Prominent "View All Products" Button -->
     <div style="text-align:center; margin-top:3.5rem;" class="reveal slide-up">
-      <a href="<?= url('products/') ?>" class="btn btn-outline btn-lg cta-wide-btn" style="border-color:var(--primary-gold); color:var(--bright-gold); background:var(--bg-surface);">
+      <a href="<?= url('products') ?>" class="btn btn-outline btn-lg cta-wide-btn" style="border-color:var(--primary-gold); color:var(--bright-gold); background:var(--bg-surface);">
         <span>View All Products</span>
         <svg style="width:18px;height:18px;" viewBox="0 0 20 20" fill="currentColor">
           <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
@@ -934,7 +1036,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
 
     <!-- Prominent "View Full Portfolio" Button -->
     <div style="text-align:center; margin-top:3.25rem;" class="reveal slide-up">
-      <a href="<?= url('gallery/') ?>" class="btn btn-outline btn-lg cta-wide-btn">
+      <a href="<?= url('gallery') ?>" class="btn btn-outline btn-lg cta-wide-btn">
         <span>View Full Portfolio</span>
         <svg style="width:18px;height:18px;" viewBox="0 0 20 20" fill="currentColor">
           <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
@@ -1118,4 +1220,5 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
   </div>
 </section>
 
+<script src="<?= url('assets/js/home-services.js?v=' . filemtime(__DIR__ . '/assets/js/home-services.js')) ?>"></script>
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

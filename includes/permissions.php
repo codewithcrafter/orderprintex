@@ -12,37 +12,44 @@ require_once __DIR__ . '/functions.php';
  * Check if a user is a Super Administrator (unrestricted system access)
  */
 function user_is_super_admin(?int $userId = null): bool {
-    if ($userId === null) {
-        if (!function_exists('auth_user')) {
-            return false;
+    try {
+        if ($userId === null) {
+            if (!function_exists('auth_user')) {
+                return false;
+            }
+            $user = auth_user();
+            if (!$user) {
+                return false;
+            }
+            $userId = (int) $user['id'];
+            if (($user['role'] ?? '') === 'admin') {
+                return true;
+            }
+        } else {
+            $user = db_fetch_one("SELECT id, role FROM users WHERE id = :id", ['id' => $userId]);
+            if ($user && ($user['role'] ?? '') === 'admin') {
+                return true;
+            }
         }
-        $user = auth_user();
-        if (!$user) {
-            return false;
-        }
-        $userId = (int) $user['id'];
-        if (($user['role'] ?? '') === 'admin') {
-            return true;
-        }
-    } else {
-        $user = db_fetch_one("SELECT id, role FROM users WHERE id = :id", ['id' => $userId]);
-        if ($user && ($user['role'] ?? '') === 'admin') {
-            return true;
-        }
-    }
 
-    // Also check if user has super_admin role linked in admin_user_roles
-    static $superAdminCache = [];
-    if (!isset($superAdminCache[$userId])) {
-        $hasSuperRole = db_fetch_one("
-            SELECT 1 FROM admin_user_roles ur
-            JOIN admin_roles r ON ur.role_id = r.id
-            WHERE ur.user_id = :uid AND r.slug = 'super_admin'
-            LIMIT 1
-        ", ['uid' => $userId]);
-        $superAdminCache[$userId] = (bool) $hasSuperRole;
+        // Also check if user has super_admin role linked in admin_user_roles
+        static $superAdminCache = [];
+        if (!isset($superAdminCache[$userId])) {
+            $hasSuperRole = db_fetch_one("
+                SELECT 1 FROM admin_user_roles ur
+                JOIN admin_roles r ON ur.role_id = r.id
+                WHERE ur.user_id = :uid AND r.slug = 'super_admin'
+                LIMIT 1
+            ", ['uid' => $userId]);
+            $superAdminCache[$userId] = (bool) $hasSuperRole;
+        }
+        return $superAdminCache[$userId];
+    } catch (\Throwable $e) {
+        if (isset($user['role']) && $user['role'] === 'admin') {
+            return true;
+        }
+        return false;
     }
-    return $superAdminCache[$userId];
 }
 
 /**
@@ -51,14 +58,18 @@ function user_is_super_admin(?int $userId = null): bool {
 function user_get_roles(int $userId): array {
     static $userRolesCache = [];
     if (!isset($userRolesCache[$userId])) {
-        $roles = db_fetch_all("
-            SELECT r.id, r.slug, r.name, r.department, r.description, r.is_system
-            FROM admin_roles r
-            JOIN admin_user_roles ur ON r.id = ur.role_id
-            WHERE ur.user_id = :uid
-            ORDER BY r.name ASC
-        ", ['uid' => $userId]) ?: [];
-        $userRolesCache[$userId] = $roles;
+        try {
+            $roles = db_fetch_all("
+                SELECT r.id, r.slug, r.name, r.department, r.description, r.is_system
+                FROM admin_roles r
+                JOIN admin_user_roles ur ON r.id = ur.role_id
+                WHERE ur.user_id = :uid
+                ORDER BY r.name ASC
+            ", ['uid' => $userId]) ?: [];
+            $userRolesCache[$userId] = $roles;
+        } catch (\Throwable $e) {
+            $userRolesCache[$userId] = [];
+        }
     }
     return $userRolesCache[$userId];
 }
@@ -72,46 +83,50 @@ function user_get_permissions(int $userId): array {
         return $effectivePermsCache[$userId];
     }
 
-    // Super Admin receives all available permissions automatically
-    if (user_is_super_admin($userId)) {
-        $all = db_fetch_all("SELECT code FROM admin_permissions");
-        $effective = array_values(array_column($all, 'code'));
-        $effectivePermsCache[$userId] = $effective;
-        return $effectivePermsCache[$userId];
-    }
-
-    // 1. Collect permissions from all assigned roles
-    $rolePerms = db_fetch_all("
-        SELECT DISTINCT p.code
-        FROM admin_permissions p
-        JOIN admin_role_permissions rp ON p.id = rp.permission_id
-        JOIN admin_user_roles ur ON rp.role_id = ur.role_id
-        WHERE ur.user_id = :uid
-    ", ['uid' => $userId]) ?: [];
-
-    $permissions = [];
-    foreach ($rolePerms as $rp) {
-        $permissions[$rp['code']] = true;
-    }
-
-    // 2. Apply individual user overrides (Grants & Revokes)
-    $overrides = db_fetch_all("
-        SELECT p.code, up.is_granted
-        FROM admin_user_permissions up
-        JOIN admin_permissions p ON up.permission_id = p.id
-        WHERE up.user_id = :uid
-    ", ['uid' => $userId]) ?: [];
-
-    foreach ($overrides as $ov) {
-        if ((int)$ov['is_granted'] === 1) {
-            $permissions[$ov['code']] = true;
-        } else {
-            unset($permissions[$ov['code']]);
+    try {
+        // Super Admin receives all available permissions automatically
+        if (user_is_super_admin($userId)) {
+            $all = db_fetch_all("SELECT code FROM admin_permissions") ?: [];
+            $effective = array_values(array_column($all, 'code'));
+            $effectivePermsCache[$userId] = $effective;
+            return $effectivePermsCache[$userId];
         }
-    }
 
-    $effectivePermsCache[$userId] = array_keys($permissions);
-    return $effectivePermsCache[$userId];
+        // 1. Collect permissions from all assigned roles
+        $rolePerms = db_fetch_all("
+            SELECT DISTINCT p.code
+            FROM admin_permissions p
+            JOIN admin_role_permissions rp ON p.id = rp.permission_id
+            JOIN admin_user_roles ur ON rp.role_id = ur.role_id
+            WHERE ur.user_id = :uid
+        ", ['uid' => $userId]) ?: [];
+
+        $permissions = [];
+        foreach ($rolePerms as $rp) {
+            $permissions[$rp['code']] = true;
+        }
+
+        // 2. Apply individual user overrides (Grants & Revokes)
+        $overrides = db_fetch_all("
+            SELECT p.code, up.is_granted
+            FROM admin_user_permissions up
+            JOIN admin_permissions p ON up.permission_id = p.id
+            WHERE up.user_id = :uid
+        ", ['uid' => $userId]) ?: [];
+
+        foreach ($overrides as $ov) {
+            if ((int)$ov['is_granted'] === 1) {
+                $permissions[$ov['code']] = true;
+            } else {
+                unset($permissions[$ov['code']]);
+            }
+        }
+
+        $effectivePermsCache[$userId] = array_keys($permissions);
+        return $effectivePermsCache[$userId];
+    } catch (\Throwable $e) {
+        return [];
+    }
 }
 
 /**

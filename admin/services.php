@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         // Handle Image Upload if provided
         $imageUrl = null;
         if (!empty($_FILES['service_image']['name'])) {
-            $uploadResult = handle_file_upload($_FILES['service_image'], ['jpg', 'jpeg', 'png', 'webp']);
+            $uploadResult = handle_file_upload($_FILES['service_image'], UPLOADS_PATH, ['jpg', 'jpeg', 'png', 'webp']);
             if ($uploadResult['success']) {
                 $imageUrl = 'uploads/' . $uploadResult['stored_name'];
             }

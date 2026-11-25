@@ -90,6 +90,20 @@ $topYouTube   = get_setting('social_youtube', 'https://www.youtube.com/@orderpri
 
     <!-- Main Navigation Menu with Restored Printing Services Dropdown -->
     <nav class="nav-menu" id="primaryNav" aria-label="Primary Navigation">
+      <!-- Mobile Drawer Top Bar (Brand + Close 'X' Button, visible only on mobile/tablet) -->
+      <div class="mobile-drawer-header">
+        <a href="<?= url('') ?>" class="mobile-drawer-brand" aria-label="OrderPrintex Home">
+          <img src="<?= url('assets/images/logo.png') ?>" alt="OrderPrintex" class="mobile-drawer-logo" width="34" height="34">
+          <span class="mobile-drawer-brand-name">ORDERPRINTEX</span>
+        </a>
+        <button type="button" class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
       <div class="nav-item">
         <a href="<?= url('') ?>" class="nav-link <?= ($currentUri === '/' || str_ends_with($trimmedUri ?? '', 'index.php')) ? 'active' : '' ?>">Home</a>
       </div>
@@ -213,4 +227,7 @@ $topYouTube   = get_setting('social_youtube', 'https://www.youtube.com/@orderpri
     </div>
   </div>
 </header>
+
+<!-- Dark Backdrop Overlay for Mobile Navigation Drawer -->
+<div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
 </div>

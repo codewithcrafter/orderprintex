@@ -91,10 +91,16 @@
         },
         {
             "@type": "AboutPage",
-            "@id": "http://localhost/OrderPrintex/about#aboutpage",
+            "@id": "http://localhost/OrderPrintex/about#webpage",
             "url": "http://localhost/OrderPrintex/about",
             "name": "About Our Printing Studio & Manufacturing Facility | OrderPrintex",
             "description": "Learn about OrderPrintex: Delhi's leading commercial DTF and UV DTF printing studio with 10+ years of prepress expertise.",
+            "isPartOf": {
+                "@id": "http://localhost/OrderPrintex/#website"
+            },
+            "about": {
+                "@id": "http://localhost/OrderPrintex/#organization"
+            },
             "mainEntity": {
                 "@id": "http://localhost/OrderPrintex/#organization"
             },
@@ -119,20 +125,6 @@
                     "item": "http://localhost/OrderPrintex/about"
                 }
             ]
-        },
-        {
-            "@type": "Service",
-            "@id": "http://localhost/OrderPrintex/about#service",
-            "name": "Commercial Printing & Manufacturing",
-            "serviceType": "Industrial DTF & UV DTF Printing",
-            "description": "Direct-to-Film transfers, UV DTF decals, custom streetwear apparel, and corporate merchandise.",
-            "provider": {
-                "@id": "http://localhost/OrderPrintex/#organization"
-            },
-            "areaServed": {
-                "@type": "Country",
-                "name": "India"
-            }
         }
     ]
 }

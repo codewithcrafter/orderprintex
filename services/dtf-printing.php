@@ -13,23 +13,18 @@ $pageSchemaKey = 'services-dtf-printing';
 require_once __DIR__ . '/../includes/header.php';
 
 $service = db_fetch_one("SELECT * FROM services WHERE slug = 'dtf-printing'");
-?>
 
-<section class="page-intro-header">
-  <div class="container">
-    <div class="page-intro-box">
-      <div class="page-intro-eyebrow">
-        <span class="page-intro-dot"></span>
-        <span>DTF Printing Services in Delhi</span>
-      </div>
-      <h1 class="page-intro-title">DTF Printing in Delhi - Making Your Designs Pop with Long-Lasting Results</h1>
-      <div class="page-intro-divider"></div>
-      <p class="page-intro-desc">
-        Want to get that cool design on a t-shirt or hoodie without breaking the bank or dealing with the hassle of screens, set up costs, and colour restrictions? Our DTF printing services in Delhi cover all bases. Whether it's a single sheet or bulk rolls, your prints will arrive across India in no time and look fantastic - the colours are bright, the feel is soft, and the prints are super durable.
-      </p>
-    </div>
-  </div>
-</section>
+$heroEyebrow  = "DTF Printing Services in Delhi";
+$heroTitle    = "DTF Printing in Delhi - Making Your Designs Pop with Long-Lasting Results";
+$heroDesc     = "Want to get that cool design on a t-shirt or hoodie without breaking the bank or dealing with the hassle of screens, set up costs, and colour restrictions? Our DTF printing services in Delhi cover all bases. Whether it's a single sheet or bulk rolls, your prints will arrive across India in no time and look fantastic - the colours are bright, the feel is soft, and the prints are super durable.";
+$heroLeadName = "DTF Printing";
+$heroBadges   = [
+    "Ready-to-Press 24\" Gang Sheets",
+    "High-Stretch Wash Durability",
+    "Same-Day Pan-India Dispatch"
+];
+require __DIR__ . '/../includes/service_hero.php';
+?>
 
 <!-- What's All this About DTF Printing -->
 <section class="section section-white" style="padding-top:clamp(4.5rem, 6.5vw, 6.5rem); padding-bottom:clamp(4.5rem, 6.5vw, 6.5rem);">
@@ -70,7 +65,7 @@ $service = db_fetch_one("SELECT * FROM services WHERE slug = 'dtf-printing'");
           <a href="#upload-dtf" class="btn btn-primary btn-lg">
             <span>Upload Design for DTF Quote</span> &rarr;
           </a>
-          <a href="<?= url('products.php') ?>" class="btn btn-outline btn-lg" style="border-color:rgba(212,175,55,0.4); color:#D4AF37;">
+          <a href="<?= url('products') ?>" class="btn btn-outline btn-lg" style="border-color:rgba(212,175,55,0.4); color:#D4AF37;">
             <span>View Gang Sheet Options</span>
           </a>
         </div>

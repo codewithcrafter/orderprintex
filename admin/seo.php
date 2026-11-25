@@ -13,10 +13,6 @@ require_once __DIR__ . '/../includes/seo_helper.php';
 require_permission('seo.manage');
 $adminUser = auth_user();
 
-// SEO & Sync Management interface decommissioned; synchronization runs automatically via centralized seo_helper.
-header('Location: ' . url('admin/dashboard.php'));
-exit;
-
 // Handle Form Submissions (Processed before header output to eliminate "headers already sent" errors)
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['action'])) {
     if (!csrf_verify()) {

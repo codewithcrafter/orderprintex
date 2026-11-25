@@ -13,24 +13,18 @@ $pageSchemaKey = 'services-mug-cup-printing';
 require_once __DIR__ . '/../includes/header.php';
 
 $service = db_fetch_one("SELECT * FROM services WHERE slug = 'mug-cup-printing'");
-?>
 
-<!-- Hero Header -->
-<section class="page-intro-header">
-  <div class="container">
-    <div class="page-intro-box">
-      <div class="page-intro-eyebrow">
-        <span class="page-intro-dot"></span>
-        <span>Apparel &amp; Merchandise &bull; Drinkware Production Studio</span>
-      </div>
-      <h1 class="page-intro-title">Custom Mug &amp; Cup Printing in Delhi - Ceramic Mugs, Steel Tumblers &amp; Drinkware</h1>
-      <div class="page-intro-divider"></div>
-      <p class="page-intro-desc">
-        Full-color 360-degree cylindrical wrap printing on premium AAA-grade ceramic mugs, double-wall stainless steel insulated tumblers, travel cups, and enamel camp mugs. Dishwasher safe, microwave safe, and packaged in protective crash-lock mailers for zero transit breakage across India.
-      </p>
-    </div>
-  </div>
-</section>
+$heroEyebrow  = "Apparel & Merchandise • Drinkware Production Studio";
+$heroTitle    = "Custom Mug & Cup Printing in Delhi - Ceramic Mugs, Steel Tumblers & Drinkware";
+$heroDesc     = "Full-color 360-degree cylindrical wrap printing on premium AAA-grade ceramic mugs, double-wall stainless steel insulated tumblers, travel cups, and enamel camp mugs. Dishwasher safe, microwave safe, and packaged in protective crash-lock mailers for zero transit breakage across India.";
+$heroLeadName = "Mug & Cup Printing";
+$heroBadges   = [
+    "AAA-Grade Ceramic & Thermal Insulated Steel",
+    "360° Seamless Rotary Sublimation & UV Curing",
+    "Dishwasher & Microwave Safe Durability"
+];
+require __DIR__ . '/../includes/service_hero.php';
+?>
 
 <!-- Overview & Customization Technologies -->
 <section class="section section-white" style="padding-top:clamp(4.5rem, 6.5vw, 6.5rem); padding-bottom:clamp(4.5rem, 6.5vw, 6.5rem);">
@@ -38,7 +32,7 @@ $service = db_fetch_one("SELECT * FROM services WHERE slug = 'mug-cup-printing'"
     <div class="tech-zigzag-row tech-row-odd is-visible">
       <div class="tech-zigzag-media">
         <div class="tech-zigzag-img-wrap">
-          <img src="<?= url('assets/images/corporate_merch_box.jpg') ?>" alt="Custom Printed Ceramic Mugs & Tumblers" class="tech-zigzag-img" loading="lazy" width="1200" height="896">
+          <img src="<?= url('assets/images/uv_dtf_drinkware.jpg') ?>" alt="Custom printed drinkware, tumblers and bottles" class="tech-zigzag-img" loading="lazy" width="1200" height="896">
           <div class="tech-media-badge">
             <span class="tech-media-badge-dot"></span>
             <span>360° Wrap Sublimation &amp; Rotary UV</span>
@@ -66,7 +60,7 @@ $service = db_fetch_one("SELECT * FROM services WHERE slug = 'mug-cup-printing'"
         </p>
 
         <div class="service-cta-group" style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem;">
-          <a href="<?= url('get-quote') ?>?service=mug-cup-printing" class="btn btn-primary btn-lg">
+          <a href="#serviceLeadHeroForm" class="btn btn-primary btn-lg">
             <span>Get a Drinkware Quote</span> &rarr;
           </a>
           <a href="<?= url('products') ?>" class="btn btn-outline btn-lg" style="border-color:rgba(212,175,55,0.4); color:#D4AF37;">
@@ -160,7 +154,7 @@ $service = db_fetch_one("SELECT * FROM services WHERE slug = 'mug-cup-printing'"
         </ul>
 
         <div style="margin-top:1.75rem;">
-          <a href="<?= url('get-quote') ?>?service=mug-cup-printing" class="btn btn-primary btn-lg">
+          <a href="#serviceLeadHeroForm" class="btn btn-primary btn-lg">
             <span>Calculate Bulk Mug Order</span> &rarr;
           </a>
         </div>
@@ -322,7 +316,7 @@ require __DIR__ . '/../includes/service-upload-studio.php';
       Get a fast commercial quote with digital mockups prepared by our Delhi design team within 2 hours.
     </p>
     <div style="display:flex; justify-content:center; gap:1.25rem; flex-wrap:wrap;">
-      <a href="<?= url('get-quote') ?>?service=mug-cup-printing" class="btn btn-primary btn-lg">
+      <a href="#serviceLeadHeroForm" class="btn btn-primary btn-lg">
         <span>Request Drinkware Quote</span> &rarr;
       </a>
       <a href="https://wa.me/919354028199?text=<?= urlencode('Hi Printex, I want to inquire about Custom Mug & Cup Printing.') ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg" style="border-color:rgba(212,175,55,0.4); color:#D4AF37;">

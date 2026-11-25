@@ -90,9 +90,32 @@
             }
         },
         {
+            "@type": "WebPage",
+            "@id": "http://localhost/OrderPrintex/product/custom-uv-dtf-decal-sheet#webpage",
+            "url": "http://localhost/OrderPrintex/product/custom-uv-dtf-decal-sheet",
+            "name": "3D Gloss UV DTF Decal Sheet | OrderPrintex",
+            "description": "Raised, glossy decals that peel and stick on glass, steel, acrylic and plastic. Waterproof once applied.",
+            "isPartOf": {
+                "@id": "http://localhost/OrderPrintex/#website"
+            },
+            "about": {
+                "@id": "http://localhost/OrderPrintex/#organization"
+            },
+            "breadcrumb": {
+                "@id": "http://localhost/OrderPrintex/product/custom-uv-dtf-decal-sheet#breadcrumb"
+            },
+            "mainEntity": {
+                "@id": "http://localhost/OrderPrintex/product/custom-uv-dtf-decal-sheet#product"
+            }
+        },
+        {
             "@type": "Product",
             "@id": "http://localhost/OrderPrintex/product/custom-uv-dtf-decal-sheet#product",
             "name": "3D Gloss UV DTF Decal Sheet",
+            "url": "http://localhost/OrderPrintex/product/custom-uv-dtf-decal-sheet",
+            "mainEntityOfPage": {
+                "@id": "http://localhost/OrderPrintex/product/custom-uv-dtf-decal-sheet#webpage"
+            },
             "image": [
                 "http://localhost/OrderPrintex/assets/images/uv_dtf_drinkware.jpg"
             ],

@@ -98,8 +98,14 @@
             "isPartOf": {
                 "@id": "http://localhost/OrderPrintex/#website"
             },
+            "about": {
+                "@id": "http://localhost/OrderPrintex/#organization"
+            },
             "breadcrumb": {
                 "@id": "http://localhost/OrderPrintex/services/custom-hoodie-printing#breadcrumb"
+            },
+            "mainEntity": {
+                "@id": "http://localhost/OrderPrintex/services/custom-hoodie-printing#service"
             }
         },
         {
@@ -107,10 +113,13 @@
             "@id": "http://localhost/OrderPrintex/services/custom-hoodie-printing#service",
             "name": "Custom Hoodie Printing in Delhi",
             "url": "http://localhost/OrderPrintex/services/custom-hoodie-printing",
+            "mainEntityOfPage": {
+                "@id": "http://localhost/OrderPrintex/services/custom-hoodie-printing#webpage"
+            },
             "serviceType": "Custom Hoodie & Heavyweight Fleece Printing",
             "description": "Premium heavyweight hoodie and sweatshirt printing using high-stretch DTF transfers and screen printing. Custom pullover, zip-up, and oversized fleece printing with vibrant, crack-resistant finishes for streetwear brands, colleges, and corporate winterwear.",
             "provider": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "http://localhost/OrderPrintex/#localbusiness"
             },
             "areaServed": {
                 "@type": "Country",

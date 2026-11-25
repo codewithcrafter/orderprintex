@@ -3,8 +3,16 @@
    Glinto-Inspired Motion Architecture | Sticky Scroll Storytelling | 100% Native Performance
    ========================================================================== */
 
+const runWhenReady = (fn) => {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', fn);
+  } else {
+    fn();
+  }
+};
+
 // 1. Slow & Smooth Scroll Entrance System (650–850ms, Staggered Reveals, Run Once)
-(() => {
+runWhenReady(() => {
   const root = document.querySelector('#homepage-information');
   if (!root || !('IntersectionObserver' in window)) return;
 
@@ -64,10 +72,10 @@
   if (reduced.matches) {
     targetSections.forEach(sec => sec.classList.add('scroll-revealed'));
   }
-})();
+});
 
 // 1.5 Mobile Scroll-Linked Printing Process Timeline Controller (Bidirectional Progress Line & Icon Illumination)
-(() => {
+runWhenReady(() => {
   const timeline = document.querySelector('.printing-timeline');
   const scrollBar = document.getElementById('timelineScrollBar');
   const track = document.querySelector('.timeline-scroll-track');
@@ -178,10 +186,10 @@
     updateTrackDimensions();
     updateScrollProgress();
   });
-})();
+});
 
 // 2. Meet Printex — Subtle Photographic Background Scroll Parallax
-(() => {
+runWhenReady(() => {
   const section = document.querySelector('#meet-printex-section');
   if (!section) return;
 
@@ -196,10 +204,10 @@
       bgImg.style.transform = `scale(1.02) translate3d(0, ${offset.toFixed(1)}px, 0)`;
     }, { passive: true });
   }
-})();
+});
 
 // 3. Printing Services — Sticky Image Deck Controller (Focal Line Center Sync)
-(() => {
+runWhenReady(() => {
   const showcase = document.querySelector('.services-sticky-showcase');
   if (!showcase) return;
 
@@ -277,10 +285,10 @@
 
   // Initial check on load
   updateActiveServiceOnScroll();
-})();
+});
 
 // 4. FAQ Accordion Enhancement & Keyboard Accessibility
-document.addEventListener('DOMContentLoaded', () => {
+runWhenReady(() => {
   const faq = document.querySelector('#homepage-information .print-faq');
   if (!faq) return;
 
@@ -303,7 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // 4.5 Printing Applications — Expanding Hover Gallery Controller
-(() => {
+runWhenReady(() => {
   const container = document.querySelector('#homepage-information .expanding-gallery-container');
   if (!container) return;
 
@@ -435,10 +443,10 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   });
-})();
+});
 
 // 5. Infinite Seamless Marquee (Never Gaps, Constant Speed, No Unexpected Pause)
-(() => {
+runWhenReady(() => {
   if (!document.body.classList.contains('home-page')) return;
 
   const setup = () => document.querySelectorAll('.marquee-container').forEach(strip => {
@@ -483,4 +491,4 @@ document.addEventListener('DOMContentLoaded', () => {
   } else {
     setup();
   }
-})();
+});

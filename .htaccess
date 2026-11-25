@@ -148,11 +148,14 @@ DirectorySlash Off
     # 20. Clean Gallery: /gallery -> gallery.php
     RewriteRule ^gallery/?$ gallery.php [L,QSA]
 
-    # 21. Clean Get Quote: /get-quote -> get-quote.php
-    RewriteRule ^get-quote/?$ get-quote.php [L,QSA]
+    # 21. Clean Get Quote: /get-quote -> 301 Redirect to /contact
+    RewriteRule ^get-quote/?$ contact [R=301,L]
 
     # 22. Clean FAQ: /faq -> faq.php
     RewriteRule ^faq/?$ faq.php [L,QSA]
+
+    # 22b. Sitemap-indexed CMS legal pages
+    RewriteRule ^(privacy-policy|terms-and-conditions|shipping-policy)/?$ page.php?slug=$1 [L,QSA,NC]
 </IfModule>
 
 # MIME types and inline disposition for public SEO, TXT, MD, XML and Schema JSON

@@ -311,9 +311,18 @@ foreach ($supplementalImages as $sImg) {
           <?= e($product['title']) ?>
         </h1>
         
-        <p style="font-size:1rem; color:var(--text-muted); margin-bottom:1.5rem; line-height:1.65;">
+        <p style="font-size:1rem; color:var(--text-muted); margin-bottom:1.25rem; line-height:1.65;">
           <?= e($product['short_desc']) ?>
         </p>
+
+        <!-- Product Starting Price Badge -->
+        <div class="product-price-box" style="margin-bottom:1.5rem; display:flex; align-items:baseline; gap:0.5rem;">
+          <span class="price-label" style="font-size:0.95rem; color:#B8B1A3; font-weight:600;">Starting at</span>
+          <span class="price-val" style="font-size:1.85rem; font-weight:800; color:#FFD76A;"><?= format_product_price($product['starting_price']) ?></span>
+          <?php if (!empty($product['price_unit'])): ?>
+            <span class="price-unit" style="font-size:0.9rem; color:#B8B1A3; font-weight:500;"><?= e($product['price_unit']) ?></span>
+          <?php endif; ?>
+        </div>
 
         <!-- ============================================================== -->
         <!-- DYNAMIC PRICING & VARIATION WORKBENCH -->
@@ -942,7 +951,7 @@ foreach ($supplementalImages as $sImg) {
             <div class="product-pricing-row">
               <div class="product-price-box">
                 <span class="price-label">Starting at</span>
-                <span class="price-val"><?= e($relProd['starting_price'] ?? '₹249') ?></span>
+                <span class="price-val"><?= format_product_price($relProd['starting_price']) ?></span>
                 <span class="price-unit"><?= e($relProd['price_unit'] ?? '') ?></span>
               </div>
               <?php if (!empty($relProd['min_order'])): ?>
@@ -954,7 +963,7 @@ foreach ($supplementalImages as $sImg) {
               <a href="<?= product_url($relProd['slug']) ?>" class="btn btn-outline" aria-label="View details for <?= e($relProd['title']) ?>">
                 View Details
               </a>
-              <a href="<?= url('get-quote?service_slug=' . urlencode($relProd['service_slug'] ?? '')) ?>" class="btn btn-primary" aria-label="Order or request quote for <?= e($relProd['title']) ?>">
+              <a href="<?= product_url($relProd['slug']) ?>" class="btn btn-primary" aria-label="Order or request quote for <?= e($relProd['title']) ?>">
                 Request Quote
               </a>
             </div>
@@ -989,7 +998,7 @@ foreach ($supplementalImages as $sImg) {
     </div>
   </div>
   <div class="sticky-cart-actions">
-    <div class="sticky-cart-price" id="stickyPrice"><?= e($product['starting_price'] ?? '₹249') ?></div>
+    <div class="sticky-cart-price" id="stickyPrice"><?= format_product_price($product['starting_price']) ?></div>
     <button type="button" class="btn btn-primary sticky-order-btn" onclick="submitStickyPurchase()">
       Request Quote &darr;
     </button>

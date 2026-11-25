@@ -293,7 +293,7 @@ require_once __DIR__ . '/includes/header.php';
 
       <!-- Action Buttons -->
       <div style="display:flex; justify-content:center; align-items:center; gap:1.15rem; flex-wrap:wrap; margin-bottom:3.5rem;">
-        <a href="<?= url('get-quote') ?>" class="btn btn-primary btn-lg">
+        <a href="<?= url('contact') ?>" class="btn btn-primary btn-lg">
           <span>Get a Quote</span> &rarr;
         </a>
         <a href="#what-we-do" class="btn btn-outline" style="border-color:rgba(255,255,255,0.35); color:#FFFFFF;">
@@ -326,76 +326,80 @@ require_once __DIR__ . '/includes/header.php';
 <!-- ============================================================== -->
 <!-- 2. WHAT WE DO SECTION -->
 <!-- ============================================================== -->
-<section class="section section-white" id="what-we-do" style="padding-top:clamp(4rem, 6vw, 6rem); padding-bottom:clamp(4rem, 6vw, 6rem);">
+<section class="section section-white" id="what-we-do" style="padding-top:clamp(3.5rem, 5vw, 5.5rem); padding-bottom:clamp(3.5rem, 5vw, 5.5rem);">
   <div class="container">
-    <div class="section-header text-center reveal slide-up" style="max-width:760px; margin:0 auto clamp(2.5rem, 4vw, 3.5rem);">
-      <span class="section-label" style="justify-content:center; color:var(--blue);">What We Do - Printing Services in Delhi for Anyone</span>
-      <h2 style="font-size:clamp(2rem, 3.2vw, 2.75rem); color:var(--navy); font-weight:800; line-height:1.2; margin-bottom:0.85rem;">
-          Printing Services For Brands, Businesses and Anyone Else
+    <div class="section-header text-center reveal slide-up" style="max-width:760px; margin:0 auto clamp(2rem, 3.5vw, 3rem);">
+      <div style="display:flex; justify-content:center; margin-bottom:0.75rem;">
+        <span class="section-label" style="display:inline-flex; align-items:center; gap:0.5rem; text-align:center; white-space:normal; line-height:1.4; padding:0.4rem 1rem; max-width:100%; color:var(--bright-gold, #FFD76A);">
+          What We Do &bull; Printing Services in Delhi
+        </span>
+      </div>
+      <h2 style="font-size:clamp(1.75rem, 4.5vw, 2.6rem); color:#F8FAFC; font-weight:800; line-height:1.25; margin-bottom:0.85rem; word-break:break-word;">
+        Printing Services For Brands, Businesses and Anyone Else
       </h2>
-      <p class="section-subtitle" style="font-size:1.05rem; color:var(--slate); margin:0 auto; line-height:1.65;">
-        Whether you need 1 sample or 3,000 pieces, we take the stress out of printing. No screens, no setup plates - just tell us what you want to print, and we'll figure out the best way to get it done for you.
+      <p class="section-subtitle" style="font-size:1.05rem; color:#CBD5E1; margin:0 auto; line-height:1.65;">
+        Whether you need 1 sample or 3,000 pieces, we take the stress out of printing. No screens, no setup plates — just tell us what you want to print, and we'll figure out the best way to get it done for you.
       </p>
     </div>
 
-    <div class="about-solutions-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(310px, 1fr)); gap:2rem;">
+    <div class="about-solutions-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem;">
       <!-- Solution 1: Apparel Brands & Streetwear -->
-      <div class="card reveal slide-up stagger-1" style="padding:2.5rem 2rem; display:flex; flex-direction:column; border-top:4px solid var(--crimson);">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
-          <span style="font-size:2.5rem; line-height:1;">👕</span>
-          <span style="background:rgba(168,62,60,0.1); color:var(--crimson); font-size:0.75rem; font-weight:800; padding:0.35rem 0.75rem; border-radius:999px; text-transform:uppercase; letter-spacing:0.06em;">
-            DTF Transfers for Tee's
+      <div class="card reveal slide-up stagger-1" style="padding:2rem 1.75rem; display:flex; flex-direction:column; border-top:4px solid var(--crimson, #DC2626); border-radius:14px; background:#111111; border:1px solid rgba(220,38,38,0.25); border-top:4px solid #DC2626; box-shadow:0 8px 24px rgba(0,0,0,0.35);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem; flex-wrap:wrap; gap:0.5rem;">
+          <span style="font-size:2.25rem; line-height:1;">👕</span>
+          <span style="background:rgba(220,38,38,0.15); color:#F87171; border:1px solid rgba(220,38,38,0.35); font-size:0.75rem; font-weight:800; padding:0.35rem 0.75rem; border-radius:999px; text-transform:uppercase; letter-spacing:0.06em;">
+            DTF Transfers for Tees
           </span>
         </div>
-        <h3 style="font-size:1.35rem; color:var(--navy); font-weight:700; margin-bottom:0.75rem;">
+        <h3 style="font-size:1.3rem; color:#F8FAFC; font-weight:700; margin-bottom:0.75rem; line-height:1.3;">
           We do them for Apparel Brands &amp; Print Shops
         </h3>
-        <p style="color:var(--slate); font-size:0.95rem; line-height:1.7; margin-bottom:1.75rem; flex:1;">
+        <p style="color:#CBD5E1; font-size:0.95rem; line-height:1.7; margin-bottom:1.5rem; flex:1;">
           We make DTF transfers that are good to go straight to the press, and gang sheets for everything from cotton tees to hoodies and sportswear. The colours are bright, it feels great to the touch and the prints stay looking good after a few washes. Press em yourself or let us do it for you.
         </p>
-        <div style="padding-top:1.25rem; border-top:1px solid rgba(20,35,60,0.08); display:flex; justify-content:space-between; align-items:center;">
-          <span style="font-size:0.825rem; font-weight:700; color:var(--slate-light);">Gang Sheets are perfect for Bulk Rolls</span>
-          <a href="<?= service_url('dtf-printing') ?>" style="color:var(--crimson); font-weight:700; font-size:0.9rem; text-decoration:none;">Learn more &rarr;</a>
+        <div style="padding-top:1.25rem; border-top:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <span style="font-size:0.825rem; font-weight:600; color:#94A3B8;">Gang Sheets are perfect for Bulk Rolls</span>
+          <a href="<?= service_url('dtf-printing') ?>" style="color:#F87171; font-weight:700; font-size:0.9rem; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">Learn more &rarr;</a>
         </div>
       </div>
 
-      <!-- Solution 2: Hard Surfaces & Product Decals -->
-      <div class="card reveal slide-up stagger-2" style="padding:2.5rem 2rem; display:flex; flex-direction:column; border-top:4px solid var(--gold);">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
-          <span style="font-size:2.5rem; line-height:1;">✨</span>
-          <span style="background:rgba(185,154,97,0.14); color:var(--gold-dark); font-size:0.75rem; font-weight:800; padding:0.35rem 0.75rem; border-radius:999px; text-transform:uppercase; letter-spacing:0.06em;">
+      <!-- Solution 2: Hard Surfaces & Product Decals (Vibrant Golden Glow - Center Highlight) -->
+      <div class="card reveal slide-up stagger-2" style="padding:2rem 1.75rem; display:flex; flex-direction:column; border-top:4px solid #F59E0B; border-radius:14px; background:#141414; border:1px solid rgba(245,158,11,0.35); border-top:4px solid #F59E0B; box-shadow:0 10px 30px rgba(245,158,11,0.12);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem; flex-wrap:wrap; gap:0.5rem;">
+          <span style="font-size:2.25rem; line-height:1;">✨</span>
+          <span style="background:rgba(245,158,11,0.18); color:#FCD34D; border:1px solid rgba(245,158,11,0.45); font-size:0.75rem; font-weight:800; padding:0.35rem 0.75rem; border-radius:999px; text-transform:uppercase; letter-spacing:0.06em; text-shadow:0 0 10px rgba(245,158,11,0.4);">
             UV DTF Stickers
           </span>
         </div>
-        <h3 style="font-size:1.35rem; color:var(--navy); font-weight:700; margin-bottom:0.75rem;">
-          We do them for Mugs, Bottles &amp; Other Hard Surfaces
+        <h3 style="font-size:1.3rem; color:#FFFFFF; font-weight:700; margin-bottom:0.75rem; line-height:1.3;">
+          We do them for Mugs, Bottles &amp; Hard Surfaces
         </h3>
-        <p style="color:var(--slate); font-size:0.95rem; line-height:1.7; margin-bottom:1.75rem; flex:1;">
+        <p style="color:#CBD5E1; font-size:0.95rem; line-height:1.7; margin-bottom:1.5rem; flex:1;">
           We make UV DTF stickers with a glossy finish that looks like it was meant to be there. They stick to all sorts of things like glass, steel, wood and plastic without even needing a heat press. They're great for mugs, tumblers, gift items and all sorts of other things.
         </p>
-        <div style="padding-top:1.25rem; border-top:1px solid rgba(20,35,60,0.08); display:flex; justify-content:space-between; align-items:center;">
-          <span style="font-size:0.825rem; font-weight:700; color:var(--slate-light);">They're also waterproof &amp; scratch resistant</span>
-          <a href="<?= service_url('uv-dtf-printing') ?>" style="color:var(--gold-dark); font-weight:700; font-size:0.9rem; text-decoration:none;">Learn more &rarr;</a>
+        <div style="padding-top:1.25rem; border-top:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <span style="font-size:0.825rem; font-weight:600; color:#94A3B8;">Waterproof &amp; scratch-resistant 3D gloss</span>
+          <a href="<?= service_url('uv-dtf-printing') ?>" style="color:#FCD34D; font-weight:700; font-size:0.9rem; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">Learn more &rarr;</a>
         </div>
       </div>
 
       <!-- Solution 3: Corporate & Commercial Merchandising -->
-      <div class="card reveal slide-up stagger-3" style="padding:2.5rem 2rem; display:flex; flex-direction:column; border-top:4px solid var(--gold);">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
-          <span style="font-size:2.5rem; line-height:1;">🏢</span>
-          <span style="background:rgba(212,175,55,0.12); color:#FFD76A; border:1px solid rgba(212,175,55,0.25); font-size:0.75rem; font-weight:800; padding:0.35rem 0.75rem; border-radius:999px; text-transform:uppercase; letter-spacing:0.06em;">
+      <div class="card reveal slide-up stagger-3" style="padding:2rem 1.75rem; display:flex; flex-direction:column; border-top:4px solid var(--blue, #2563EB); border-radius:14px; background:#111111; border:1px solid rgba(37,99,235,0.25); border-top:4px solid #2563EB; box-shadow:0 8px 24px rgba(0,0,0,0.35);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem; flex-wrap:wrap; gap:0.5rem;">
+          <span style="font-size:2.25rem; line-height:1;">🏢</span>
+          <span style="background:rgba(37,99,235,0.15); color:#60A5FA; border:1px solid rgba(37,99,235,0.35); font-size:0.75rem; font-weight:800; padding:0.35rem 0.75rem; border-radius:999px; text-transform:uppercase; letter-spacing:0.06em;">
             T-Shirts &amp; Merch
           </span>
         </div>
-        <h3 style="font-size:1.35rem; color:var(--navy); font-weight:700; margin-bottom:0.75rem;">
+        <h3 style="font-size:1.3rem; color:#F8FAFC; font-weight:700; margin-bottom:0.75rem; line-height:1.3;">
           We print them for Teams, Events &amp; Corporate Orders
         </h3>
-        <p style="color:var(--slate); font-size:0.95rem; line-height:1.7; margin-bottom:1.75rem; flex:1;">
+        <p style="color:#CBD5E1; font-size:0.95rem; line-height:1.7; margin-bottom:1.5rem; flex:1;">
           Custom t-shirt printing, hoodie printing and mug printing from our workshop in Delhi. Plus bulk corporate t-shirts and branded merchandise for offices, teams and events. We'll even give you a GST invoice if you need it.
         </p>
-        <div style="padding-top:1.25rem; border-top:1px solid rgba(20,35,60,0.08); display:flex; justify-content:space-between; align-items:center;">
-          <span style="font-size:0.825rem; font-weight:700; color:var(--slate-light);">Bulk Orders are no problem for us</span>
-          <a href="<?= service_url('corporate-printing') ?>" style="color:var(--blue); font-weight:700; font-size:0.9rem; text-decoration:none;">Learn more &rarr;</a>
+        <div style="padding-top:1.25rem; border-top:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <span style="font-size:0.825rem; font-weight:600; color:#94A3B8;">Bulk orders &amp; GST invoicing available</span>
+          <a href="<?= service_url('corporate-printing') ?>" style="color:#60A5FA; font-weight:700; font-size:0.9rem; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">Learn more &rarr;</a>
         </div>
       </div>
     </div>
@@ -632,13 +636,13 @@ require_once __DIR__ . '/includes/header.php';
 
       <!-- Required Get a Quote Button & Secondary CTAs -->
       <div style="display:flex; justify-content:center; align-items:center; gap:1.25rem; flex-wrap:wrap;">
-        <a href="<?= url('get-quote') ?>" class="btn btn-primary btn-lg cta-wide-btn">
+        <a href="<?= url('contact') ?>" class="btn btn-primary btn-lg cta-wide-btn">
           <span>Get a Quote</span> &rarr;
         </a>
-        <a href="<?= url('services/') ?>" class="btn btn-navy btn-lg cta-wide-btn">
+        <a href="<?= url('services') ?>" class="btn btn-navy btn-lg cta-wide-btn">
           <span>Take a Look at Our Services</span>
         </a>
-        <a href="<?= url('contact/') ?>" class="btn btn-outline btn-lg cta-wide-btn">
+        <a href="<?= url('contact') ?>" class="btn btn-outline btn-lg cta-wide-btn">
           <span>Let's Chat</span>
         </a>
       </div>

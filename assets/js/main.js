@@ -9,27 +9,70 @@ document.addEventListener('DOMContentLoaded', function () {
   // 1. Navigation Bar (Normal document flow, non-sticky)
   // Sticky scroll listener removed to maintain pure document flow behavior.
 
-  // 2. Mobile Menu Off-Canvas Toggle
-  const mobileToggle = document.querySelector('.mobile-toggle');
-  const navMenu = document.querySelector('.nav-menu');
-  if (mobileToggle && navMenu) {
-    const closeMobileMenu = function () {
-      navMenu.classList.remove('open');
-      mobileToggle.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-      document.body.classList.remove('mobile-menu-open');
-    };
+  // 2. Mobile Menu Off-Canvas Toggle & Viewport Scroll Lock
+  const mobileToggle = document.getElementById('mobileMenuToggle') || document.querySelector('.mobile-toggle');
+  const navMenu = document.getElementById('primaryNav') || document.querySelector('.nav-menu');
+  const navBackdrop = document.getElementById('navBackdrop');
+  const mobileDrawerClose = document.getElementById('mobileDrawerClose');
 
-    mobileToggle.addEventListener('click', function () {
-      const isOpen = navMenu.classList.toggle('open');
-      mobileToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      document.body.style.overflow = isOpen ? 'hidden' : '';
-      document.body.classList.toggle('mobile-menu-open', isOpen);
+  const openMobileMenu = function () {
+    if (!navMenu) return;
+    navMenu.classList.add('open');
+    if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('mobile-menu-open');
+    document.documentElement.classList.add('mobile-menu-open');
+    document.body.style.overflow = 'hidden';
+    if (navBackdrop) navBackdrop.classList.add('is-active');
+  };
+
+  const closeMobileMenu = function () {
+    if (!navMenu) return;
+    navMenu.classList.remove('open');
+    if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('mobile-menu-open');
+    document.documentElement.classList.remove('mobile-menu-open');
+    document.body.style.overflow = '';
+    if (navBackdrop) navBackdrop.classList.remove('is-active');
+  };
+
+  if (mobileToggle && navMenu) {
+    mobileToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (navMenu.classList.contains('open')) {
+        closeMobileMenu();
+      } else {
+        openMobileMenu();
+      }
     });
+
+    if (mobileDrawerClose) {
+      mobileDrawerClose.addEventListener('click', function (e) {
+        e.stopPropagation();
+        closeMobileMenu();
+      });
+    }
+
+    if (navBackdrop) {
+      navBackdrop.addEventListener('click', function (e) {
+        e.stopPropagation();
+        closeMobileMenu();
+      });
+      // Prevent background page touch scrolling on the backdrop
+      navBackdrop.addEventListener('touchmove', function (e) {
+        e.preventDefault();
+      }, { passive: false });
+    }
 
     // Close menu when clicking outside
     document.addEventListener('click', function (e) {
-      if (!navMenu.contains(e.target) && !mobileToggle.contains(e.target) && navMenu.classList.contains('open')) {
+      if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && !mobileToggle.contains(e.target)) {
+        closeMobileMenu();
+      }
+    });
+
+    // Close menu on Escape key
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && navMenu.classList.contains('open')) {
         closeMobileMenu();
       }
     });
@@ -52,20 +95,41 @@ document.addEventListener('DOMContentLoaded', function () {
     let hoverTimeout = null;
 
     if (toggle) {
-      // Click handler: on mobile, prevents navigation and toggles dropdown.
-      // On desktop, click also toggles the open state smoothly.
+      // Click handler: single click immediately toggles open/close on both mobile and desktop
       toggle.addEventListener('click', function (e) {
-        const isMobile = window.innerWidth <= 1120;
-        if (isMobile) {
-          e.preventDefault();
-          const isOpen = item.classList.toggle('dropdown-open');
-          toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        e.preventDefault();
+        e.stopPropagation();
+        clearTimeout(hoverTimeout);
+
+        const isCurrentlyOpen = item.classList.contains('dropdown-open');
+        const willOpen = !isCurrentlyOpen;
+
+        if (willOpen) {
+          // Close any other open dropdowns first for clean state
+          dropdownItems.forEach(otherItem => {
+            if (otherItem !== item) {
+              otherItem.classList.remove('dropdown-open');
+              const otherToggle = otherItem.querySelector('.dropdown-toggle, .nav-link');
+              if (otherToggle) otherToggle.setAttribute('aria-expanded', 'false');
+            }
+          });
+          item.classList.add('dropdown-open');
+          toggle.setAttribute('aria-expanded', 'true');
         } else {
-          // On desktop, click toggles the open state
+          item.classList.remove('dropdown-open');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Keyboard navigation support: Enter or Space toggles dropdown, ArrowDown enters menu
+      toggle.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space') {
           e.preventDefault();
-          clearTimeout(hoverTimeout);
-          const isOpen = item.classList.toggle('dropdown-open');
-          toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          toggle.click();
+        } else if (e.key === 'ArrowDown' && item.classList.contains('dropdown-open')) {
+          e.preventDefault();
+          const firstLink = menu ? menu.querySelector('.dropdown-link') : null;
+          if (firstLink) firstLink.focus();
         }
       });
     }
@@ -89,17 +153,13 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
 
-    // Keyboard support: focus within keeps open, blur closes
-    item.addEventListener('focusin', function () {
-      clearTimeout(hoverTimeout);
-      item.classList.add('dropdown-open');
-      if (toggle) toggle.setAttribute('aria-expanded', 'true');
-    });
-
+    // Desktop keyboard accessibility: close dropdown when focus leaves item
     item.addEventListener('focusout', function (e) {
-      if (!item.contains(e.relatedTarget)) {
-        item.classList.remove('dropdown-open');
-        if (toggle) toggle.setAttribute('aria-expanded', 'false');
+      if (window.innerWidth > 1120) {
+        if (!item.contains(e.relatedTarget)) {
+          item.classList.remove('dropdown-open');
+          if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        }
       }
     });
   });
@@ -130,10 +190,8 @@ document.addEventListener('DOMContentLoaded', function () {
   const allNavLinks = document.querySelectorAll('.dropdown-link, .nav-menu .nav-link:not(.dropdown-toggle)');
   allNavLinks.forEach(link => {
     link.addEventListener('click', function () {
-      if (navMenu && navMenu.classList.contains('open')) {
-        navMenu.classList.remove('open');
-        if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
+      if (typeof closeMobileMenu === 'function' && navMenu && navMenu.classList.contains('open')) {
+        closeMobileMenu();
       }
     });
   });

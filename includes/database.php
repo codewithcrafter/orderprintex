@@ -17,27 +17,99 @@ class Database {
 
             // Attempt MySQL if explicitly selected
             if ($driver === 'mysql') {
-                try {
-                    $dsn = sprintf(
-                        'mysql:host=%s;port=%s;dbname=%s;charset=%s',
-                        DB_HOST,
-                        DB_PORT,
-                        DB_NAME,
-                        DB_CHARSET
-                    );
-                    $options = [
-                        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-                        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                        PDO::ATTR_EMULATE_PREPARES   => false,
-                    ];
-                    self::$instance = new PDO($dsn, DB_USER, DB_PASS, $options);
-                    self::$instance->exec("SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;");
-                    self::$activeDriver = 'mysql';
-                    self::$connectionError = null;
-                    return self::$instance;
-                } catch (PDOException $e) {
-                    self::$connectionError = $e->getMessage();
-                    // Fall through to SQLite if available
+                $options = [
+                    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                    PDO::ATTR_EMULATE_PREPARES   => false,
+                    PDO::ATTR_TIMEOUT            => 2,
+                ];
+
+                // Connection profiles:
+                // 1. Primary: Hostinger internal localhost (fastest & reliable on Hostinger server)
+                // 2. Hostinger internal 127.0.0.1 loopback
+                // 3. Configured DB_HOST (e.g. srv1192.hstgr.io for remote MySQL access)
+                // 4. Local XAMPP fallback profiles
+                $rawProfiles = [
+                    [
+                        'host' => 'localhost',
+                        'port' => DB_PORT,
+                        'name' => DB_NAME,
+                        'user' => DB_USER,
+                        'pass' => DB_PASS
+                    ],
+                    [
+                        'host' => '127.0.0.1',
+                        'port' => DB_PORT,
+                        'name' => DB_NAME,
+                        'user' => DB_USER,
+                        'pass' => DB_PASS
+                    ],
+                    [
+                        'host' => DB_HOST,
+                        'port' => DB_PORT,
+                        'name' => DB_NAME,
+                        'user' => DB_USER,
+                        'pass' => DB_PASS
+                    ],
+                    [
+                        'host' => '127.0.0.1',
+                        'port' => '3306',
+                        'name' => 'orderprintex',
+                        'user' => 'root',
+                        'pass' => ''
+                    ],
+                    [
+                        'host' => 'localhost',
+                        'port' => '3306',
+                        'name' => 'orderprintex',
+                        'user' => 'root',
+                        'pass' => ''
+                    ],
+                    [
+                        'host' => '127.0.0.1',
+                        'port' => '3306',
+                        'name' => 'u836031502_orderprintex',
+                        'user' => 'root',
+                        'pass' => ''
+                    ]
+                ];
+
+                // Deduplicate profiles by host+user+name
+                $profilesToTry = [];
+                $seen = [];
+                foreach ($rawProfiles as $p) {
+                    $key = $p['host'] . ':' . $p['port'] . ':' . $p['user'] . ':' . $p['name'];
+                    if (!isset($seen[$key])) {
+                        $seen[$key] = true;
+                        $profilesToTry[] = $p;
+                    }
+                }
+
+                foreach ($profilesToTry as $prof) {
+                    // Pre-flight check (0.3s) prevents frozen page loads if host is unreachable
+                    $sock = @fsockopen($prof['host'], (int)$prof['port'], $errno, $errstr, 0.3);
+                    if (!$sock) {
+                        continue;
+                    }
+                    fclose($sock);
+
+                    try {
+                        $dsn = sprintf(
+                            'mysql:host=%s;port=%s;dbname=%s;charset=%s',
+                            $prof['host'],
+                            $prof['port'],
+                            $prof['name'],
+                            DB_CHARSET
+                        );
+                        self::$instance = new PDO($dsn, $prof['user'], $prof['pass'], $options);
+                        self::$instance->exec("SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;");
+                        self::$activeDriver = 'mysql';
+                        self::$connectionError = null;
+                        return self::$instance;
+                    } catch (PDOException $e) {
+                        self::$connectionError = $e->getMessage();
+                        // Try next profile or fall through to SQLite
+                    }
                 }
             }
 

@@ -91,10 +91,19 @@
         },
         {
             "@type": "CollectionPage",
-            "@id": "http://localhost/OrderPrintex/gallery#portfolio",
+            "@id": "http://localhost/OrderPrintex/gallery#webpage",
             "url": "http://localhost/OrderPrintex/gallery",
             "name": "Production Portfolio & Specimen Gallery | OrderPrintex",
             "description": "High-resolution photographs of commercial production runs manufactured at our New Delhi printing facility.",
+            "isPartOf": {
+                "@id": "http://localhost/OrderPrintex/#website"
+            },
+            "about": {
+                "@id": "http://localhost/OrderPrintex/#organization"
+            },
+            "breadcrumb": {
+                "@id": "http://localhost/OrderPrintex/gallery#breadcrumb"
+            },
             "mainEntity": {
                 "@id": "http://localhost/OrderPrintex/gallery#imagegallery"
             }
@@ -102,8 +111,12 @@
         {
             "@type": "ImageGallery",
             "@id": "http://localhost/OrderPrintex/gallery#imagegallery",
+            "url": "http://localhost/OrderPrintex/gallery",
+            "mainEntityOfPage": {
+                "@id": "http://localhost/OrderPrintex/gallery#webpage"
+            },
             "name": "OrderPrintex Commercial Print Showcase",
-            "description": "Specimens of DTF fabric transfers, UV DTF decals, and promotional items.",
+            "description": "Specimens of DTF fabric transfers, UV DTF decals, and promotional items manufactured in our Delhi production studio.",
             "image": [
                 {
                     "@type": "ImageObject",

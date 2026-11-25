@@ -90,9 +90,32 @@
             }
         },
         {
+            "@type": "WebPage",
+            "@id": "http://localhost/OrderPrintex/product/holographic-stickers#webpage",
+            "url": "http://localhost/OrderPrintex/product/holographic-stickers",
+            "name": "Custom Die-Cut Sticker Pack | OrderPrintex",
+            "description": "Stickers cut to your shape, in holographic and UV DTF finishes. Great for brands and giveaways.",
+            "isPartOf": {
+                "@id": "http://localhost/OrderPrintex/#website"
+            },
+            "about": {
+                "@id": "http://localhost/OrderPrintex/#organization"
+            },
+            "breadcrumb": {
+                "@id": "http://localhost/OrderPrintex/product/holographic-stickers#breadcrumb"
+            },
+            "mainEntity": {
+                "@id": "http://localhost/OrderPrintex/product/holographic-stickers#product"
+            }
+        },
+        {
             "@type": "Product",
             "@id": "http://localhost/OrderPrintex/product/holographic-stickers#product",
             "name": "Custom Die-Cut Sticker Pack",
+            "url": "http://localhost/OrderPrintex/product/holographic-stickers",
+            "mainEntityOfPage": {
+                "@id": "http://localhost/OrderPrintex/product/holographic-stickers#webpage"
+            },
             "image": [
                 "http://localhost/OrderPrintex/assets/images/custom_stickers.jpg"
             ],

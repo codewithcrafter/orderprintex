@@ -1,20 +1,15 @@
 <?php
 /**
- * OrderPrintex - Dedicated Get a Quote Page
- * Full-Width Studio Workbench Architecture
+ * OrderPrintex - Dedicated Get a Quote Page (Permanently Consolidated into Contact & Service Lead Forms)
+ * 301 Permanent Redirect to /contact
  */
 
 require_once __DIR__ . '/includes/config.php';
-require_once __DIR__ . '/includes/database.php';
 require_once __DIR__ . '/includes/functions.php';
 
-$pageTitle = "Get an Itemized Printing Quotation | PRINTEX Studio";
-$pageDesc  = "Request an itemized quotation for DTF transfers, UV DTF stickers, custom t-shirt production, or corporate promotional merchandise. Fast prepress review and transparent pricing.";
-$bodyClass = 'page-get-quote';
-$canonical = url('get-quote');
-$pageSchemaKey = 'get-quote';
+header("Location: " . url('contact'), true, 301);
+exit;
 
-require_once __DIR__ . '/includes/header.php';
 
 $services = db_fetch_all("SELECT id, title, slug FROM services WHERE is_active = 1 ORDER BY display_order ASC");
 if (empty($services)) {

@@ -90,11 +90,34 @@
             }
         },
         {
+            "@type": "WebPage",
+            "@id": "http://localhost/OrderPrintex/product/bio-washed-cotton-tee#webpage",
+            "url": "http://localhost/OrderPrintex/product/bio-washed-cotton-tee",
+            "name": "Everyday Cotton T-Shirt (180 GSM) | OrderPrintex",
+            "description": "A breathable combed cotton crewneck with a soft printed design. Easy to wear all day.",
+            "isPartOf": {
+                "@id": "http://localhost/OrderPrintex/#website"
+            },
+            "about": {
+                "@id": "http://localhost/OrderPrintex/#organization"
+            },
+            "breadcrumb": {
+                "@id": "http://localhost/OrderPrintex/product/bio-washed-cotton-tee#breadcrumb"
+            },
+            "mainEntity": {
+                "@id": "http://localhost/OrderPrintex/product/bio-washed-cotton-tee#product"
+            }
+        },
+        {
             "@type": "Product",
             "@id": "http://localhost/OrderPrintex/product/bio-washed-cotton-tee#product",
             "name": "Everyday Cotton T-Shirt (180 GSM)",
+            "url": "http://localhost/OrderPrintex/product/bio-washed-cotton-tee",
+            "mainEntityOfPage": {
+                "@id": "http://localhost/OrderPrintex/product/bio-washed-cotton-tee#webpage"
+            },
             "image": [
-                "http://localhost/OrderPrintex/assets/images/streetwear_tee.jpg"
+                "http://localhost/OrderPrintex/assets/images/custom_tshirt_apparel.jpg"
             ],
             "description": "A breathable combed cotton crewneck with a soft printed design. Easy to wear all day.",
             "sku": "TEE-001",

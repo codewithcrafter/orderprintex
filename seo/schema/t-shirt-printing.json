@@ -93,24 +93,33 @@
             "@type": "WebPage",
             "@id": "http://localhost/OrderPrintex/services/t-shirt-printing#webpage",
             "url": "http://localhost/OrderPrintex/services/t-shirt-printing",
-            "name": "Delhi's Custom T-Shirt Printing Studio - Where Art Meets Fabric | OrderPrintex",
+            "name": "Custom T-Shirt Printing Studio in Delhi | OrderPrintex",
             "description": "We take your brand from concept to production, printing vibrant high-density graphics onto those comfy 180-240 GSM bio-washed combed cotton tees with the perfect oversized fit, or the sleek athletic wear polyester. Whether you're just starting out or producing in bulk for your company, we've got you covered.",
             "isPartOf": {
                 "@id": "http://localhost/OrderPrintex/#website"
             },
+            "about": {
+                "@id": "http://localhost/OrderPrintex/#organization"
+            },
             "breadcrumb": {
                 "@id": "http://localhost/OrderPrintex/services/t-shirt-printing#breadcrumb"
+            },
+            "mainEntity": {
+                "@id": "http://localhost/OrderPrintex/services/t-shirt-printing#service"
             }
         },
         {
             "@type": "Service",
             "@id": "http://localhost/OrderPrintex/services/t-shirt-printing#service",
-            "name": "Delhi's Custom T-Shirt Printing Studio - Where Art Meets Fabric",
+            "name": "Custom T-Shirt Printing Studio in Delhi",
             "url": "http://localhost/OrderPrintex/services/t-shirt-printing",
+            "mainEntityOfPage": {
+                "@id": "http://localhost/OrderPrintex/services/t-shirt-printing#webpage"
+            },
             "serviceType": "Custom Apparel & T-Shirt Printing",
             "description": "We take your brand from concept to production, printing vibrant high-density graphics onto those comfy 180-240 GSM bio-washed combed cotton tees with the perfect oversized fit, or the sleek athletic wear polyester. Whether you're just starting out or producing in bulk for your company, we've got you covered.",
             "provider": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "http://localhost/OrderPrintex/#localbusiness"
             },
             "areaServed": {
                 "@type": "Country",
@@ -137,7 +146,7 @@
                 {
                     "@type": "ListItem",
                     "position": 3,
-                    "name": "Delhi's Custom T-Shirt Printing Studio - Where Art Meets Fabric",
+                    "name": "Custom T-Shirt Printing Studio in Delhi",
                     "item": "http://localhost/OrderPrintex/services/t-shirt-printing"
                 }
             ]
@@ -146,7 +155,7 @@
             "@type": "FAQPage",
             "@id": "http://localhost/OrderPrintex/services/t-shirt-printing#faqpage",
             "url": "http://localhost/OrderPrintex/services/t-shirt-printing",
-            "name": "Delhi's Custom T-Shirt Printing Studio - Where Art Meets Fabric FAQs",
+            "name": "Custom T-Shirt Printing Studio in Delhi FAQs",
             "mainEntity": [
                 {
                     "@type": "Question",

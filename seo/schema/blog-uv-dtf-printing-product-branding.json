@@ -90,31 +90,44 @@
             }
         },
         {
+            "@type": "WebPage",
+            "@id": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding#webpage",
+            "url": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding",
+            "name": "UV DTF Printing: How It Works and Its Applications in Product Branding | OrderPrintex Blog",
+            "description": "Pick up a premium-looking water bottle or a café mug these days and run your thumb over the logo. Chances are it feels slightly raised, glossy, and almost moulded into the surface. Most people assume that kind of finish needs expensive manufacturing. In reality, it is often UV DTF printing, a method that has quietly changed how small and mid-sized brands put their name on products.",
+            "isPartOf": {
+                "@id": "http://localhost/OrderPrintex/#website"
+            },
+            "about": {
+                "@id": "http://localhost/OrderPrintex/#organization"
+            },
+            "breadcrumb": {
+                "@id": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding#breadcrumb"
+            },
+            "mainEntity": {
+                "@id": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding#article"
+            }
+        },
+        {
             "@type": "BlogPosting",
             "@id": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding#article",
             "headline": "UV DTF Printing: How It Works and Its Applications in Product Branding",
+            "url": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding",
+            "mainEntityOfPage": {
+                "@id": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding#webpage"
+            },
             "description": "Pick up a premium-looking water bottle or a café mug these days and run your thumb over the logo. Chances are it feels slightly raised, glossy, and almost moulded into the surface. Most people assume that kind of finish needs expensive manufacturing. In reality, it is often UV DTF printing, a method that has quietly changed how small and mid-sized brands put their name on products.",
             "image": [
                 "http://localhost/OrderPrintex/assets/images/uv_dtf_drinkware.jpg"
             ],
             "datePublished": "2026-11-02T08:55:04+05:30",
-            "dateModified": "2026-11-16T15:29:08+05:30",
+            "dateModified": "2026-11-18T14:51:12+05:30",
             "author": {
                 "@type": "Person",
                 "name": "OrderPrintex Editorial Team"
             },
             "publisher": {
-                "@type": "Organization",
-                "@id": "http://localhost/OrderPrintex/#organization",
-                "name": "OrderPrintex",
-                "logo": {
-                    "@type": "ImageObject",
-                    "url": "http://localhost/OrderPrintex/assets/images/logo.png"
-                }
-            },
-            "mainEntityOfPage": {
-                "@type": "WebPage",
-                "@id": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding"
+                "@id": "http://localhost/OrderPrintex/#organization"
             }
         },
         {

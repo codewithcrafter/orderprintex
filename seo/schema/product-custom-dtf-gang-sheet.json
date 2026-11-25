@@ -90,14 +90,37 @@
             }
         },
         {
+            "@type": "WebPage",
+            "@id": "http://localhost/OrderPrintex/product/custom-dtf-gang-sheet#webpage",
+            "url": "http://localhost/OrderPrintex/product/custom-dtf-gang-sheet",
+            "name": "DTF Gang Sheet (22\" Wide) | OrderPrintex",
+            "description": "Ready-to-press transfers with bright color and a soft feel. Works on cotton, polyester and blends.",
+            "isPartOf": {
+                "@id": "http://localhost/OrderPrintex/#website"
+            },
+            "about": {
+                "@id": "http://localhost/OrderPrintex/#organization"
+            },
+            "breadcrumb": {
+                "@id": "http://localhost/OrderPrintex/product/custom-dtf-gang-sheet#breadcrumb"
+            },
+            "mainEntity": {
+                "@id": "http://localhost/OrderPrintex/product/custom-dtf-gang-sheet#product"
+            }
+        },
+        {
             "@type": "Product",
             "@id": "http://localhost/OrderPrintex/product/custom-dtf-gang-sheet#product",
             "name": "DTF Gang Sheet (22\" Wide)",
+            "url": "http://localhost/OrderPrintex/product/custom-dtf-gang-sheet",
+            "mainEntityOfPage": {
+                "@id": "http://localhost/OrderPrintex/product/custom-dtf-gang-sheet#webpage"
+            },
             "image": [
                 "http://localhost/OrderPrintex/assets/images/dtf_fabric_print.jpg"
             ],
             "description": "Ready-to-press transfers with bright color and a soft feel. Works on cotton, polyester and blends.",
-            "sku": "DTF-001",
+            "sku": "OPX-0001",
             "brand": {
                 "@type": "Brand",
                 "name": "OrderPrintex"

@@ -13,23 +13,18 @@ $pageSchemaKey = 'services-uv-dtf-printing';
 require_once __DIR__ . '/../includes/header.php';
 
 $service = db_fetch_one("SELECT * FROM services WHERE slug = 'uv-dtf-printing'");
-?>
 
-<section class="page-intro-header">
-  <div class="container">
-    <div class="page-intro-box">
-      <div class="page-intro-eyebrow">
-        <span class="page-intro-dot"></span>
-        <span>Hard-Surface Decal Innovation</span>
-      </div>
-      <h1 class="page-intro-title">Industrial UV DTF Printing in Delhi</h1>
-      <div class="page-intro-divider"></div>
-      <p class="page-intro-desc">
-        Instant transfer stickers with a 3d embossed tactile finish - they stick to glass, acrylic, stainless steel, wood and plastic like glue and don't need a heat press. This makes the quality instant, and forever-bonded to the surface
-      </p>
-    </div>
-  </div>
-</section>
+$heroEyebrow  = "Hard-Surface Decal Innovation";
+$heroTitle    = "Industrial UV DTF Printing in Delhi";
+$heroDesc     = "Instant transfer stickers with a 3D embossed tactile finish - they stick to glass, acrylic, stainless steel, wood, and plastic without any heat press needed. Direct factory rolls and custom decal sheets.";
+$heroLeadName = "UV DTF Printing";
+$heroBadges   = [
+    "No Heat Press Required (Peel & Stick)",
+    "Waterproof & Scratch-Resistant",
+    "Gloss Varnish & Spot UV Finish"
+];
+require __DIR__ . '/../includes/service_hero.php';
+?>
 
 <!-- Overview -->
 <section class="section section-white" style="padding-top:clamp(4.5rem, 6.5vw, 6.5rem); padding-bottom:clamp(4.5rem, 6.5vw, 6.5rem);">
@@ -316,9 +311,9 @@ $service = db_fetch_one("SELECT * FROM services WHERE slug = 'uv-dtf-printing'")
 </section>
 
 <!-- How to Prepare Your Artwork for UV DTF Printing -->
-<section class="section section-white" style="padding-top:clamp(4.5rem, 6.5vw, 6.5rem); padding-bottom:clamp(4.5rem, 6.5vw, 6.5rem);">
+<section class="section section-white" style="padding-top:clamp(3.5rem, 5vw, 5rem); padding-bottom:clamp(1.25rem, 2vw, 2rem);">
   <div class="container">
-    <div class="section-header reveal slide-up" style="max-width:760px; margin-bottom:2rem;">
+    <div class="section-header reveal slide-up" style="max-width:760px; margin-bottom:1.5rem;">
       <div class="section-label" style="color:var(--blue, #2563EB);">Prepress Guide</div>
       <h2 style="font-size:clamp(1.9rem, 3vw, 2.5rem); color:#F8FAFC; font-weight:800; line-height:1.24;">
         How to Prepare Your Artwork for UV DTF Printing
@@ -334,9 +329,9 @@ $service = db_fetch_one("SELECT * FROM services WHERE slug = 'uv-dtf-printing'")
 </section>
 
 <!-- UV DTF Decals in Any Size - One Sheet to Bulk -->
-<section class="section section-ivory" style="padding-top:clamp(4.5rem, 6.5vw, 6.5rem); padding-bottom:clamp(4.5rem, 6.5vw, 6.5rem);">
+<section class="section section-ivory" style="padding-top:clamp(1.25rem, 2vw, 2rem); padding-bottom:clamp(3.5rem, 5vw, 5rem);">
   <div class="container">
-    <div class="section-header reveal slide-up" style="max-width:760px; margin-bottom:2rem;">
+    <div class="section-header reveal slide-up" style="max-width:760px; margin-bottom:1.5rem;">
       <div class="section-label" style="color:var(--crimson, #DC2626);">Order Scale</div>
       <h2 style="font-size:clamp(1.9rem, 3vw, 2.5rem); color:#F8FAFC; font-weight:800; line-height:1.24;">
         UV DTF Decals in Any Size - One Sheet to Bulk

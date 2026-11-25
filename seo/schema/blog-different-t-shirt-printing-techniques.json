@@ -90,31 +90,44 @@
             }
         },
         {
+            "@type": "WebPage",
+            "@id": "http://localhost/OrderPrintex/blog/different-t-shirt-printing-techniques#webpage",
+            "url": "http://localhost/OrderPrintex/blog/different-t-shirt-printing-techniques",
+            "name": "Different T-Shirt Printing Techniques: A Complete Guide for Businesses | OrderPrintex Blog",
+            "description": "If you run a business, sooner or later you will need printed T-shirts. Maybe it is a uniform for your staff, merchandise for a launch, gifts for a corporate event, or a small clothing line of your own. And the moment you start asking for quotes, you run into a confusing list: screen printing, DTF, DTG, heat transfer, sublimation, vinyl, embroidery. Every printer swears by a different one, which makes choosing between T-shirt printing techniques harder than it should be.",
+            "isPartOf": {
+                "@id": "http://localhost/OrderPrintex/#website"
+            },
+            "about": {
+                "@id": "http://localhost/OrderPrintex/#organization"
+            },
+            "breadcrumb": {
+                "@id": "http://localhost/OrderPrintex/blog/different-t-shirt-printing-techniques#breadcrumb"
+            },
+            "mainEntity": {
+                "@id": "http://localhost/OrderPrintex/blog/different-t-shirt-printing-techniques#article"
+            }
+        },
+        {
             "@type": "BlogPosting",
             "@id": "http://localhost/OrderPrintex/blog/different-t-shirt-printing-techniques#article",
             "headline": "Different T-Shirt Printing Techniques: A Complete Guide for Businesses",
+            "url": "http://localhost/OrderPrintex/blog/different-t-shirt-printing-techniques",
+            "mainEntityOfPage": {
+                "@id": "http://localhost/OrderPrintex/blog/different-t-shirt-printing-techniques#webpage"
+            },
             "description": "If you run a business, sooner or later you will need printed T-shirts. Maybe it is a uniform for your staff, merchandise for a launch, gifts for a corporate event, or a small clothing line of your own. And the moment you start asking for quotes, you run into a confusing list: screen printing, DTF, DTG, heat transfer, sublimation, vinyl, embroidery. Every printer swears by a different one, which makes choosing between T-shirt printing techniques harder than it should be.",
             "image": [
                 "http://localhost/OrderPrintex/assets/images/custom_tshirt_apparel.jpg"
             ],
             "datePublished": "2026-11-02T08:55:04+05:30",
-            "dateModified": "2026-11-16T15:29:08+05:30",
+            "dateModified": "2026-11-18T14:51:13+05:30",
             "author": {
                 "@type": "Person",
                 "name": "By Printex"
             },
             "publisher": {
-                "@type": "Organization",
-                "@id": "http://localhost/OrderPrintex/#organization",
-                "name": "OrderPrintex",
-                "logo": {
-                    "@type": "ImageObject",
-                    "url": "http://localhost/OrderPrintex/assets/images/logo.png"
-                }
-            },
-            "mainEntityOfPage": {
-                "@type": "WebPage",
-                "@id": "http://localhost/OrderPrintex/blog/different-t-shirt-printing-techniques"
+                "@id": "http://localhost/OrderPrintex/#organization"
             }
         },
         {

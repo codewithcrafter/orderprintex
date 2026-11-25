@@ -3,17 +3,17 @@
     "@graph": [
         {
             "@type": "Organization",
-            "@id": "http://localhost/OrderPrintex/#organization",
+            "@id": "https://demo.orderprintex.com/#organization",
             "name": "OrderPrintex",
             "alternateName": "PRINTEX Delhi",
-            "url": "http://localhost/OrderPrintex/",
+            "url": "https://demo.orderprintex.com/",
             "logo": {
                 "@type": "ImageObject",
-                "@id": "http://localhost/OrderPrintex/#logo",
-                "url": "http://localhost/OrderPrintex/assets/images/logo.png",
+                "@id": "https://demo.orderprintex.com/#logo",
+                "url": "https://demo.orderprintex.com/assets/images/logo.png",
                 "caption": "OrderPrintex Logo"
             },
-            "image": "http://localhost/OrderPrintex/assets/images/dtf_fabric_print.jpg",
+            "image": "https://demo.orderprintex.com/assets/images/dtf_fabric_print.jpg",
             "telephone": "+919354028199",
             "email": "sales@orderprintex.com",
             "address": {
@@ -33,15 +33,15 @@
         },
         {
             "@type": "LocalBusiness",
-            "@id": "http://localhost/OrderPrintex/#localbusiness",
+            "@id": "https://demo.orderprintex.com/#localbusiness",
             "name": "OrderPrintex Delhi Printing Facility",
-            "image": "http://localhost/OrderPrintex/assets/images/dtf_fabric_print.jpg",
-            "url": "http://localhost/OrderPrintex/",
+            "image": "https://demo.orderprintex.com/assets/images/dtf_fabric_print.jpg",
+            "url": "https://demo.orderprintex.com/",
             "telephone": "+919354028199",
             "email": "sales@orderprintex.com",
             "priceRange": "₹₹",
             "parentOrganization": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "https://demo.orderprintex.com/#organization"
             },
             "address": {
                 "@type": "PostalAddress",
@@ -73,197 +73,88 @@
             ]
         },
         {
-            "@type": "WebSite",
-            "@id": "http://localhost/OrderPrintex/#website",
-            "name": "OrderPrintex",
-            "url": "http://localhost/OrderPrintex/",
-            "publisher": {
-                "@id": "http://localhost/OrderPrintex/#organization"
-            },
-            "potentialAction": {
-                "@type": "SearchAction",
-                "target": {
-                    "@type": "EntryPoint",
-                    "urlTemplate": "http://localhost/OrderPrintex/products.php?search={search_term_string}"
-                },
-                "query-input": "required name=search_term_string"
+            "@type": "WebPage",
+            "@id": "https://demo.orderprintex.com/#webpage",
+            "url": "https://demo.orderprintex.com/",
+            "name": "OrderPrintex — Commercial DTF & UV DTF Printing Facility in Delhi",
+            "description": "Direct-to-Film (DTF) transfers, UV DTF 3D tactile decals, custom apparel, and corporate merchandise manufactured at Pankha Road, New Delhi with nationwide delivery.",
+            "about": {
+                "@type": "Organization",
+                "name": "OrderPrintex",
+                "url": "https://demo.orderprintex.com/"
             }
         },
         {
             "@type": "Service",
-            "@id": "http://localhost/OrderPrintex/services/dtf-printing#service",
-            "name": "1.DTF Printing in Delhi",
-            "url": "http://localhost/OrderPrintex/services/dtf-printing",
-            "serviceType": "Direct-to-Film Transfer Printing",
-            "description": "Direct-to-Film transfer printing with ultra soft-hand feel and 50+ wash cycles.",
-            "provider": {
-                "@id": "http://localhost/OrderPrintex/#organization"
-            },
+            "@id": "https://demo.orderprintex.com/#service",
+            "name": "OrderPrintex Commercial Printing Services",
+            "url": "https://demo.orderprintex.com/",
             "areaServed": {
                 "@type": "Country",
                 "name": "India"
             },
-            "image": "http://localhost/OrderPrintex/assets/images/dtf_fabric_print.jpg"
-        },
-        {
-            "@type": "Service",
-            "@id": "http://localhost/OrderPrintex/services/uv-dtf-printing#service",
-            "name": "2. UV DTF Printing - A Popular Choice",
-            "url": "http://localhost/OrderPrintex/services/uv-dtf-printing",
-            "serviceType": "UV DTF Decal & Sticker Printing",
-            "description": "Industrial-grade UV-cured transfer decals for glass, metal, wood, and acrylic.",
-            "provider": {
-                "@id": "http://localhost/OrderPrintex/#organization"
-            },
-            "areaServed": {
-                "@type": "Country",
-                "name": "India"
-            },
-            "image": "http://localhost/OrderPrintex/assets/images/uv_dtf_drinkware.jpg"
-        },
-        {
-            "@type": "Service",
-            "@id": "http://localhost/OrderPrintex/services/t-shirt-printing#service",
-            "name": "Delhi's Custom T-Shirt Printing Studio - Where Art Meets Fabric",
-            "url": "http://localhost/OrderPrintex/services/t-shirt-printing",
-            "serviceType": "Custom Apparel & T-Shirt Printing",
-            "description": "We take your brand from concept to production, printing vibrant high-density graphics onto those comfy 180-240 GSM bio-washed combed cotton tees with the perfect oversized fit, or the sleek athletic wear polyester. Whether you're just starting out or producing in bulk for your company, we've got you covered.",
-            "provider": {
-                "@id": "http://localhost/OrderPrintex/#organization"
-            },
-            "areaServed": {
-                "@type": "Country",
-                "name": "India"
-            },
-            "image": "http://localhost/OrderPrintex/assets/images/custom_tshirt_apparel.jpg"
-        },
-        {
-            "@type": "Service",
-            "@id": "http://localhost/OrderPrintex/services/corporate-printing#service",
-            "name": "4. Corporate Printing Services for Businesses",
-            "url": "http://localhost/OrderPrintex/services/corporate-printing",
-            "serviceType": "Corporate Merchandise & Kits",
-            "description": "End-to-end branded merchandise, drinkware, and executive employee welcome kits.",
-            "provider": {
-                "@id": "http://localhost/OrderPrintex/#organization"
-            },
-            "areaServed": {
-                "@type": "Country",
-                "name": "India"
-            },
-            "image": "http://localhost/OrderPrintex/assets/images/corporate_swag_kit.jpg"
-        },
-        {
-            "@type": "Service",
-            "@id": "http://localhost/OrderPrintex/services/custom-hoodie-printing#service",
-            "name": "Custom Hoodie Printing in Delhi",
-            "url": "http://localhost/OrderPrintex/services/custom-hoodie-printing",
-            "serviceType": "Corporate Merchandise & Kits",
-            "description": "Premium heavyweight hoodie and sweatshirt printing using high-stretch DTF transfers and screen printing. Custom pullover, zip-up, and oversized fleece printing with vibrant, crack-resistant finishes for streetwear brands, colleges, and corporate winterwear.",
-            "provider": {
-                "@id": "http://localhost/OrderPrintex/#organization"
-            },
-            "areaServed": {
-                "@type": "Country",
-                "name": "India"
-            },
-            "image": "http://localhost/OrderPrintex/assets/images/custom_tshirt_apparel.jpg"
-        },
-        {
-            "@type": "Service",
-            "@id": "http://localhost/OrderPrintex/services/uv-printing#service",
-            "name": "Direct UV Flatbed Printing Services",
-            "url": "http://localhost/OrderPrintex/services/uv-printing",
-            "serviceType": "Corporate Merchandise & Kits",
-            "description": "Industrial direct UV flatbed printing on rigid surfaces including acrylic, wood, glass, metal, leather, and foam boards. High-precision CMYK + White + Varnish printing with instant UV LED curing and tactile embossed textures.",
-            "provider": {
-                "@id": "http://localhost/OrderPrintex/#organization"
-            },
-            "areaServed": {
-                "@type": "Country",
-                "name": "India"
-            },
-            "image": "http://localhost/OrderPrintex/assets/images/uv_dtf_drinkware.jpg"
-        },
-        {
-            "@type": "Service",
-            "@id": "http://localhost/OrderPrintex/services/mug-cup-printing#service",
-            "name": "Custom Mug & Cup Printing Studio",
-            "url": "http://localhost/OrderPrintex/services/mug-cup-printing",
-            "serviceType": "Corporate Merchandise & Kits",
-            "description": "Full-color ceramic coffee mugs, stainless steel tumblers, travel cups, and enamel mugs with high-gloss sublimation and rotary UV printing. Microwave safe, dishwasher safe, and ideal for corporate gifting.",
-            "provider": {
-                "@id": "http://localhost/OrderPrintex/#organization"
-            },
-            "areaServed": {
-                "@type": "Country",
-                "name": "India"
-            },
-            "image": "http://localhost/OrderPrintex/assets/images/corporate_merch_box.jpg"
-        },
-        {
-            "@type": "ItemList",
-            "@id": "http://localhost/OrderPrintex/#services-list",
-            "name": "OrderPrintex Commercial Printing Capabilities",
-            "description": "Commercial printing services, DTF transfers, UV decals, and custom apparel manufactured in Delhi.",
-            "itemListElement": [
-                {
-                    "@type": "ListItem",
-                    "position": 1,
-                    "name": "1.DTF Printing in Delhi",
-                    "item": {
-                        "@id": "http://localhost/OrderPrintex/services/dtf-printing#service"
+            "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": "Printing Services",
+                "itemListElement": [
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "DTF Printing Services",
+                            "url": "https://demo.orderprintex.com/services/dtf-printing"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "UV DTF Printing & 3D Gloss Decals",
+                            "url": "https://demo.orderprintex.com/services/uv-dtf-printing"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Custom T-Shirt Printing",
+                            "url": "https://demo.orderprintex.com/services/t-shirt-printing"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Corporate Printing & Swag Kits",
+                            "url": "https://demo.orderprintex.com/services/corporate-printing"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Custom Hoodie & Sweatshirt Printing",
+                            "url": "https://demo.orderprintex.com/services/custom-hoodie-printing"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Direct Flatbed UV Printing",
+                            "url": "https://demo.orderprintex.com/services/uv-printing"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Mug, Cup & Drinkware Printing",
+                            "url": "https://demo.orderprintex.com/services/mug-cup-printing"
+                        }
                     }
-                },
-                {
-                    "@type": "ListItem",
-                    "position": 2,
-                    "name": "2. UV DTF Printing - A Popular Choice",
-                    "item": {
-                        "@id": "http://localhost/OrderPrintex/services/uv-dtf-printing#service"
-                    }
-                },
-                {
-                    "@type": "ListItem",
-                    "position": 3,
-                    "name": "Delhi's Custom T-Shirt Printing Studio - Where Art Meets Fabric",
-                    "item": {
-                        "@id": "http://localhost/OrderPrintex/services/t-shirt-printing#service"
-                    }
-                },
-                {
-                    "@type": "ListItem",
-                    "position": 4,
-                    "name": "4. Corporate Printing Services for Businesses",
-                    "item": {
-                        "@id": "http://localhost/OrderPrintex/services/corporate-printing#service"
-                    }
-                },
-                {
-                    "@type": "ListItem",
-                    "position": 5,
-                    "name": "Custom Hoodie Printing in Delhi",
-                    "item": {
-                        "@id": "http://localhost/OrderPrintex/services/custom-hoodie-printing#service"
-                    }
-                },
-                {
-                    "@type": "ListItem",
-                    "position": 6,
-                    "name": "Direct UV Flatbed Printing Services",
-                    "item": {
-                        "@id": "http://localhost/OrderPrintex/services/uv-printing#service"
-                    }
-                },
-                {
-                    "@type": "ListItem",
-                    "position": 7,
-                    "name": "Custom Mug & Cup Printing Studio",
-                    "item": {
-                        "@id": "http://localhost/OrderPrintex/services/mug-cup-printing#service"
-                    }
-                }
-            ]
+                ]
+            }
         }
     ]
 }

@@ -56,9 +56,15 @@ $relatedPosts = db_fetch_all("SELECT p.*, c.name as category_name, c.slug as cat
 ]);
 
 // Fetch Structured FAQs for this article
-$postFaqs = db_fetch_all("SELECT * FROM blog_post_faqs WHERE post_id = :pid ORDER BY display_order ASC, id ASC", [
-    'pid' => $post['id']
-]);
+$postFaqs = [];
+try {
+    $postFaqs = db_fetch_all("SELECT * FROM blog_post_faqs WHERE post_id = :pid ORDER BY display_order ASC, id ASC", [
+        'pid' => $post['id']
+    ]);
+} catch (Throwable $e) {
+    $postFaqs = [];
+}
+
 
 $pageTitle = $post['seo_title'] ?: $post['title'] . ' | OrderPrintex Blog';
 $pageDesc  = $post['seo_description'] ?: $post['excerpt'];
@@ -686,7 +692,7 @@ section.blog-reading-section,
             <p style="font-size:0.92rem; color:#94A3B8; margin:0 0 0.75rem; line-height:1.6;">
               Technical prepress specialists at OrderPrintex managing industrial direct-to-film, UV decal technology, and premium custom garment production in Delhi.
             </p>
-            <a href="<?= url('get-quote') ?>" style="font-weight:700; color:#D4AF37; font-size:0.92rem; text-decoration:none; display:inline-flex; align-items:center; gap:5px;">
+            <a href="<?= url('contact') ?>" style="font-weight:700; color:#D4AF37; font-size:0.92rem; text-decoration:none; display:inline-flex; align-items:center; gap:5px;">
               Request a free prepress file inspection &rarr;
             </a>
           </div>
@@ -704,8 +710,8 @@ section.blog-reading-section,
             Upload your design file or discuss fabric specifications, gang sheets, and custom merchandise runs with our Delhi prepress team.
           </p>
           <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
-            <a href="<?= url('get-quote') ?>" class="btn btn-primary btn-lg">
-              <span>Get Instant Quote</span> &rarr;
+            <a href="<?= url('contact') ?>" class="btn btn-primary btn-lg">
+              <span>Contact for Instant Quote</span> &rarr;
             </a>
             <a href="<?= url('services') ?>" class="btn btn-outline btn-lg" style="border-color:rgba(212,175,55,0.4); color:#F5F1E8; background:#12151C;">
               <span>Explore All Services</span> &rarr;

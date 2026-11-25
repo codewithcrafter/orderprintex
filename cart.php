@@ -53,10 +53,10 @@ $cartItems = $_SESSION['cart'] ?? [];
           Looks like you haven’t added anything yet. Browse our DTF transfers, UV decals and custom tees, or send us your own design for a quote.
         </p>
         <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
-          <a href="<?= url('products/') ?>" class="btn btn-primary btn-lg">
+          <a href="<?= url('products') ?>" class="btn btn-primary btn-lg">
             <span>Browse Products</span> &rarr;
           </a>
-          <a href="<?= url('get-quote') ?>" class="btn btn-outline btn-lg">
+          <a href="<?= url('contact') ?>" class="btn btn-outline btn-lg">
             Upload Your Design
           </a>
         </div>

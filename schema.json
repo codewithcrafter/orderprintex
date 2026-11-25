@@ -189,32 +189,6 @@
         },
         {
             "@type": "WebPage",
-            "@id": "https://orderprintex.com/get-quote#webpage",
-            "url": "https://orderprintex.com/get-quote",
-            "name": "Request a Custom Print Quotation | OrderPrintex",
-            "isPartOf": {
-                "@id": "https://orderprintex.com/#website"
-            },
-            "breadcrumb": {
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                    {
-                        "@type": "ListItem",
-                        "position": 1,
-                        "name": "Home",
-                        "item": "https://orderprintex.com/"
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 2,
-                        "name": "Request a Custom Print Quotation | OrderPrintex",
-                        "item": "https://orderprintex.com/get-quote"
-                    }
-                ]
-            }
-        },
-        {
-            "@type": "WebPage",
             "@id": "https://orderprintex.com/gallery#webpage",
             "url": "https://orderprintex.com/gallery",
             "name": "Production Portfolio & Showcase | OrderPrintex",
@@ -346,7 +320,7 @@
         {
             "@type": "Service",
             "@id": "https://orderprintex.com/services/dtf-printing#service",
-            "name": "1.DTF Printing in Delhi",
+            "name": "DTF Printing Services in Delhi",
             "url": "https://orderprintex.com/services/dtf-printing",
             "serviceType": "Commercial Printing",
             "provider": {
@@ -361,7 +335,7 @@
         {
             "@type": "Service",
             "@id": "https://orderprintex.com/services/uv-dtf-printing#service",
-            "name": "2. UV DTF Printing - A Popular Choice",
+            "name": "UV DTF Printing Services in Delhi",
             "url": "https://orderprintex.com/services/uv-dtf-printing",
             "serviceType": "Commercial Printing",
             "provider": {
@@ -376,7 +350,7 @@
         {
             "@type": "Service",
             "@id": "https://orderprintex.com/services/t-shirt-printing#service",
-            "name": "Delhi's Custom T-Shirt Printing Studio - Where Art Meets Fabric",
+            "name": "Custom T-Shirt Printing Studio in Delhi",
             "url": "https://orderprintex.com/services/t-shirt-printing",
             "serviceType": "Commercial Printing",
             "provider": {
@@ -391,7 +365,7 @@
         {
             "@type": "Service",
             "@id": "https://orderprintex.com/services/corporate-printing#service",
-            "name": "4. Corporate Printing Services for Businesses",
+            "name": "Corporate Printing Services in Delhi",
             "url": "https://orderprintex.com/services/corporate-printing",
             "serviceType": "Commercial Printing",
             "provider": {
@@ -421,7 +395,7 @@
         {
             "@type": "Service",
             "@id": "https://orderprintex.com/services/uv-printing#service",
-            "name": "Direct UV Flatbed Printing Services",
+            "name": "Direct Flatbed UV Printing Services",
             "url": "https://orderprintex.com/services/uv-printing",
             "serviceType": "Commercial Printing",
             "provider": {
@@ -436,7 +410,7 @@
         {
             "@type": "Service",
             "@id": "https://orderprintex.com/services/mug-cup-printing#service",
-            "name": "Custom Mug & Cup Printing Studio",
+            "name": "Custom Mug & Cup Printing in Delhi",
             "url": "https://orderprintex.com/services/mug-cup-printing",
             "serviceType": "Commercial Printing",
             "provider": {
@@ -455,7 +429,7 @@
             "url": "https://orderprintex.com/product/custom-dtf-gang-sheet",
             "image": "https://orderprintex.com/assets/images/dtf_fabric_print.jpg",
             "description": "Ready-to-press transfers with bright color and a soft feel. Works on cotton, polyester and blends.",
-            "sku": "DTF-001",
+            "sku": "OP-PRD-1",
             "category": "Printing",
             "brand": {
                 "@type": "Brand",
@@ -521,7 +495,7 @@
             "@id": "https://orderprintex.com/product/streetwear-oversized-tee#product",
             "name": "Oversized Streetwear T-Shirt (240 GSM)",
             "url": "https://orderprintex.com/product/streetwear-oversized-tee",
-            "image": "https://orderprintex.com/assets/images/custom_tshirt_apparel.jpg",
+            "image": "https://orderprintex.com/assets/images/streetwear_tee.jpg",
             "description": "A heavy drop-shoulder tee with your design printed in DTF. Roomy fit and a soft feel.",
             "sku": "STR-001",
             "category": "Custom T-Shirts",
@@ -555,7 +529,7 @@
             "@id": "https://orderprintex.com/product/thermal-sipper-bottle#product",
             "name": "Custom Steel Thermal Bottle (750 ml)",
             "url": "https://orderprintex.com/product/thermal-sipper-bottle",
-            "image": "https://orderprintex.com/assets/images/corporate_swag_kit.jpg",
+            "image": "https://orderprintex.com/assets/images/uv_dtf_drinkware.jpg",
             "description": "A double-wall steel bottle with your logo printed on it. Good for gifts and team kits.",
             "sku": "BTL-001",
             "category": "Corporate Merchandise",
@@ -657,7 +631,7 @@
             "@id": "https://orderprintex.com/product/bio-washed-cotton-tee#product",
             "name": "Everyday Cotton T-Shirt (180 GSM)",
             "url": "https://orderprintex.com/product/bio-washed-cotton-tee",
-            "image": "https://orderprintex.com/assets/images/streetwear_tee.jpg",
+            "image": "https://orderprintex.com/assets/images/custom_tshirt_apparel.jpg",
             "description": "A breathable combed cotton crewneck with a soft printed design. Easy to wear all day.",
             "sku": "TEE-001",
             "category": "Custom T-Shirts",
@@ -691,7 +665,7 @@
             "@id": "https://orderprintex.com/product/executive-welcome-hamper#product",
             "name": "Corporate Welcome Gift Kit",
             "url": "https://orderprintex.com/product/executive-welcome-hamper",
-            "image": "https://orderprintex.com/assets/images/branding_stationery.jpg",
+            "image": "https://orderprintex.com/assets/images/corporate_swag_kit.jpg",
             "description": "A ready gift set with branded items for new joiners and clients, packed neatly.",
             "sku": "HMP-001",
             "category": "Custom Stationery",
@@ -783,7 +757,7 @@
             "image": "https://orderprintex.com/assets/images/dtf_fabric_print.jpg",
             "description": "Sooner or later, everyone who orders custom T-shirts runs into the same question: DTF vs screen printing, which one should I go for? Both methods can give you a sharp, good-looking print, but they work very differently, cost differently and suit different kinds of orders.",
             "datePublished": "2026-11-12T13:42:25+05:30",
-            "dateModified": "2026-11-16T15:29:08+05:30",
+            "dateModified": "2026-11-18T14:51:10+05:30",
             "author": {
                 "@type": "Person",
                 "name": "Printex Team"
@@ -804,7 +778,7 @@
             "image": "https://orderprintex.com/assets/images/custom_tshirt_apparel.jpg",
             "description": "Walk into a busy café, an exhibition stall or a corporate office and notice what you remember afterwards. It is rarely the brochure on the counter. It is the person wearing the logo. Custom printed T-shirts for business turn everyday clothing into a small billboard that people see, remember and talk about.",
             "datePublished": "2026-11-12T13:42:25+05:30",
-            "dateModified": "2026-11-16T15:31:54+05:30",
+            "dateModified": "2026-11-18T14:51:11+05:30",
             "author": {
                 "@type": "Person",
                 "name": "By Printex"
@@ -825,7 +799,7 @@
             "image": "https://orderprintex.com/assets/images/dtf_fabric_print.jpg",
             "description": "Ask anyone who has tried to start a small clothing brand a few years back, and you will hear the same story. The designs were ready, the idea was solid, but the printing costs ate everything. Screen printing wanted big quantities, and most other options either looked dull or washed out after a few cycles.",
             "datePublished": "2026-11-02T08:55:04+05:30",
-            "dateModified": "2026-11-16T15:54:31+05:30",
+            "dateModified": "2026-11-18T14:51:11+05:30",
             "author": {
                 "@type": "Person",
                 "name": "OrderPrintex Editorial Team"
@@ -846,7 +820,7 @@
             "image": "https://orderprintex.com/assets/images/uv_dtf_drinkware.jpg",
             "description": "Pick up a premium-looking water bottle or a café mug these days and run your thumb over the logo. Chances are it feels slightly raised, glossy, and almost moulded into the surface. Most people assume that kind of finish needs expensive manufacturing. In reality, it is often UV DTF printing, a method that has quietly changed how small and mid-sized brands put their name on products.",
             "datePublished": "2026-11-02T08:55:04+05:30",
-            "dateModified": "2026-11-16T15:29:08+05:30",
+            "dateModified": "2026-11-18T14:51:12+05:30",
             "author": {
                 "@type": "Person",
                 "name": "OrderPrintex Editorial Team"
@@ -867,7 +841,7 @@
             "image": "https://orderprintex.com/assets/images/custom_tshirt_apparel.jpg",
             "description": "If you run a business, sooner or later you will need printed T-shirts. Maybe it is a uniform for your staff, merchandise for a launch, gifts for a corporate event, or a small clothing line of your own. And the moment you start asking for quotes, you run into a confusing list: screen printing, DTF, DTG, heat transfer, sublimation, vinyl, embroidery. Every printer swears by a different one, which makes choosing between T-shirt printing techniques harder than it should be.",
             "datePublished": "2026-11-02T08:55:04+05:30",
-            "dateModified": "2026-11-16T15:29:08+05:30",
+            "dateModified": "2026-11-18T14:51:13+05:30",
             "author": {
                 "@type": "Person",
                 "name": "By Printex"

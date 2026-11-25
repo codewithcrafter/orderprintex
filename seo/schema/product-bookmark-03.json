@@ -90,9 +90,32 @@
             }
         },
         {
+            "@type": "WebPage",
+            "@id": "http://localhost/OrderPrintex/product/bookmark-03#webpage",
+            "url": "http://localhost/OrderPrintex/product/bookmark-03",
+            "name": "Custom Printed Bookmarks | OrderPrintex",
+            "description": "Double-sided bookmarks on thick card, with a soft-touch finish. Good for brands, bookstores and event giveaways.",
+            "isPartOf": {
+                "@id": "http://localhost/OrderPrintex/#website"
+            },
+            "about": {
+                "@id": "http://localhost/OrderPrintex/#organization"
+            },
+            "breadcrumb": {
+                "@id": "http://localhost/OrderPrintex/product/bookmark-03#breadcrumb"
+            },
+            "mainEntity": {
+                "@id": "http://localhost/OrderPrintex/product/bookmark-03#product"
+            }
+        },
+        {
             "@type": "Product",
             "@id": "http://localhost/OrderPrintex/product/bookmark-03#product",
             "name": "Custom Printed Bookmarks",
+            "url": "http://localhost/OrderPrintex/product/bookmark-03",
+            "mainEntityOfPage": {
+                "@id": "http://localhost/OrderPrintex/product/bookmark-03#webpage"
+            },
             "image": [
                 "http://localhost/OrderPrintex/assets/images/branding_stationery.jpg"
             ],

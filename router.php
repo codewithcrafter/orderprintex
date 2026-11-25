@@ -47,15 +47,10 @@ if (preg_match('#^/uploads/(?:artwork|proofs)/#i', $uri) || preg_match('#^/api/?
     exit;
 }
 
-// 1. Robots.txt (Environment-Aware: Disallow / on demo staging)
+// 1. Robots.txt
 if ($uri === '/robots.txt') {
     header('Content-Type: text/plain; charset=utf-8');
     header('Content-Disposition: inline');
-    $host = $_SERVER['HTTP_HOST'] ?? '';
-    if (strpos($host, 'demo.orderprintex.com') !== false) {
-        echo "User-agent: *\nDisallow: /\n";
-        exit;
-    }
     $file = __DIR__ . '/robots.txt';
     if (file_exists($file)) {
         readfile($file);
@@ -151,7 +146,10 @@ if (preg_match('#^/(.+)\.md$#i', $uri, $matches)) {
             $mdDir . '/' . $slug . '.md'
         ];
         foreach ($cands as $c) {
-            if (file_exists($c) && !is_dir($c)) { $found = $c; break; }
+            if (file_exists($c) && !is_dir($c)) {
+                $found = $c;
+                break;
+            }
         }
     }
     // Blog category: /blog/category/{slug}.md
@@ -162,7 +160,10 @@ if (preg_match('#^/(.+)\.md$#i', $uri, $matches)) {
             $mdDir . '/' . $slug . '.md'
         ];
         foreach ($cands as $c) {
-            if (file_exists($c) && !is_dir($c)) { $found = $c; break; }
+            if (file_exists($c) && !is_dir($c)) {
+                $found = $c;
+                break;
+            }
         }
     }
     // Product category: /product/category/{slug}.md or /category/{slug}.md
@@ -174,7 +175,10 @@ if (preg_match('#^/(.+)\.md$#i', $uri, $matches)) {
             $mdDir . '/' . $slug . '.md'
         ];
         foreach ($cands as $c) {
-            if (file_exists($c) && !is_dir($c)) { $found = $c; break; }
+            if (file_exists($c) && !is_dir($c)) {
+                $found = $c;
+                break;
+            }
         }
     }
     // Product details: /product/{slug}.md or /products/{slug}.md
@@ -185,7 +189,10 @@ if (preg_match('#^/(.+)\.md$#i', $uri, $matches)) {
             $mdDir . '/' . $slug . '.md'
         ];
         foreach ($cands as $c) {
-            if (file_exists($c) && !is_dir($c)) { $found = $c; break; }
+            if (file_exists($c) && !is_dir($c)) {
+                $found = $c;
+                break;
+            }
         }
     }
     // Service details: /services/{slug}.md
@@ -196,7 +203,10 @@ if (preg_match('#^/(.+)\.md$#i', $uri, $matches)) {
             $mdDir . '/' . $slug . '.md'
         ];
         foreach ($cands as $c) {
-            if (file_exists($c) && !is_dir($c)) { $found = $c; break; }
+            if (file_exists($c) && !is_dir($c)) {
+                $found = $c;
+                break;
+            }
         }
     }
 
@@ -492,15 +502,22 @@ if ($trimmedUri === '/gallery') {
     exit;
 }
 
-// 18. Clean Get Quote: /get-quote
+// 18. Clean Get Quote: /get-quote (301 Permanent Redirect to /contact)
 if ($trimmedUri === '/get-quote') {
-    require __DIR__ . '/get-quote.php';
+    header("Location: " . url('contact'), true, 301);
     exit;
 }
 
 // 19. Clean FAQ: /faq
 if ($trimmedUri === '/faq') {
     require __DIR__ . '/faq.php';
+    exit;
+}
+
+// Sitemap-indexed legal CMS pages managed through Admin > Website Pages.
+if (preg_match('#^/(privacy-policy|terms-and-conditions|shipping-policy)$#', $trimmedUri, $matches)) {
+    $_GET['slug'] = $matches[1];
+    require __DIR__ . '/page.php';
     exit;
 }
 
@@ -530,23 +547,23 @@ if ($uri !== '/') {
             }
 
             $mimes = [
-                'css'   => 'text/css; charset=utf-8',
-                'js'    => 'application/javascript; charset=utf-8',
-                'png'   => 'image/png',
-                'jpg'   => 'image/jpeg',
-                'jpeg'  => 'image/jpeg',
-                'gif'   => 'image/gif',
-                'webp'  => 'image/webp',
-                'svg'   => 'image/svg+xml',
-                'ico'   => 'image/x-icon',
+                'css' => 'text/css; charset=utf-8',
+                'js' => 'application/javascript; charset=utf-8',
+                'png' => 'image/png',
+                'jpg' => 'image/jpeg',
+                'jpeg' => 'image/jpeg',
+                'gif' => 'image/gif',
+                'webp' => 'image/webp',
+                'svg' => 'image/svg+xml',
+                'ico' => 'image/x-icon',
                 'woff2' => 'font/woff2',
-                'woff'  => 'font/woff',
-                'ttf'   => 'font/ttf',
-                'pdf'   => 'application/pdf',
-                'json'  => 'application/json; charset=utf-8',
-                'txt'   => 'text/plain; charset=utf-8',
-                'md'    => 'text/markdown; charset=utf-8',
-                'xml'   => 'application/xml; charset=utf-8'
+                'woff' => 'font/woff',
+                'ttf' => 'font/ttf',
+                'pdf' => 'application/pdf',
+                'json' => 'application/json; charset=utf-8',
+                'txt' => 'text/plain; charset=utf-8',
+                'md' => 'text/markdown; charset=utf-8',
+                'xml' => 'application/xml; charset=utf-8'
             ];
             $contentType = $mimes[$ext] ?? 'text/plain; charset=utf-8';
             header('Content-Type: ' . $contentType);

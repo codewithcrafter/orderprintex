@@ -77,7 +77,7 @@ function get_curated_catalog_products(): array {
             'service_id' => 3,
             'service_slug' => 't-shirt-printing',
             'service_title' => 'T-Shirt Printing',
-            'image_url' => 'assets/images/custom_tshirt_apparel.jpg',
+            'image_url' => 'assets/images/streetwear_tee.jpg',
             'badge' => 'T-Shirts',
             'badge_class' => 'badge-navy',
             'theme' => 'card-theme-navy',
@@ -100,7 +100,7 @@ function get_curated_catalog_products(): array {
             'service_id' => 4,
             'service_slug' => 'corporate-printing',
             'service_title' => 'Corporate Printing',
-            'image_url' => 'assets/images/corporate_swag_kit.jpg',
+            'image_url' => 'assets/images/uv_dtf_drinkware.jpg',
             'badge' => 'Corporate Gifts',
             'badge_class' => 'badge-navy',
             'theme' => 'card-theme-white',
@@ -123,7 +123,7 @@ function get_curated_catalog_products(): array {
             'service_id' => 4,
             'service_slug' => 'corporate-printing',
             'service_title' => 'Corporate Printing',
-            'image_url' => 'assets/images/apparel_mailer_box.jpg',
+            'image_url' => 'assets/images/packaging_box.jpg',
             'badge' => 'Packaging',
             'badge_class' => 'badge-gold',
             'theme' => 'card-theme-ivory',
@@ -169,7 +169,7 @@ function get_curated_catalog_products(): array {
             'service_id' => 3,
             'service_slug' => 't-shirt-printing',
             'service_title' => 'T-Shirt Printing',
-            'image_url' => 'assets/images/streetwear_tee.jpg',
+            'image_url' => 'assets/images/custom_tshirt_apparel.jpg',
             'badge' => 'T-Shirts',
             'badge_class' => 'badge-gold',
             'theme' => 'card-theme-ivory',
@@ -192,7 +192,7 @@ function get_curated_catalog_products(): array {
             'service_id' => 4,
             'service_slug' => 'corporate-printing',
             'service_title' => 'Corporate Printing',
-            'image_url' => 'assets/images/branding_stationery.jpg',
+            'image_url' => 'assets/images/corporate_swag_kit.jpg',
             'badge' => 'Corporate Gifts',
             'badge_class' => 'badge-blue',
             'theme' => 'card-theme-white',
@@ -215,7 +215,7 @@ function get_curated_catalog_products(): array {
             'service_id' => 4,
             'service_slug' => 'corporate-printing',
             'service_title' => 'Corporate Printing',
-            'image_url' => 'assets/images/specimen_art_prints.jpg',
+            'image_url' => 'assets/images/branding_stationery.jpg',
             'badge' => 'CUSTOM STATIONERY',
             'badge_class' => 'badge-navy',
             'theme' => 'card-theme-ivory',
@@ -229,6 +229,21 @@ function get_curated_catalog_products(): array {
             'is_featured' => 1
         ]
     ];
+}
+
+function get_canonical_product_image(string $slug, ?string $currentImage = null): string {
+    $canonicalImages = [
+        'custom-dtf-gang-sheet'     => 'assets/images/dtf_fabric_print.jpg',
+        'custom-uv-dtf-decal-sheet' => 'assets/images/uv_dtf_drinkware.jpg',
+        'streetwear-oversized-tee'  => 'assets/images/streetwear_tee.jpg',
+        'thermal-sipper-bottle'     => 'assets/images/uv_dtf_drinkware.jpg',
+        'apparel-mailer-box'        => 'assets/images/packaging_box.jpg',
+        'holographic-stickers'      => 'assets/images/custom_stickers.jpg',
+        'bio-washed-cotton-tee'     => 'assets/images/custom_tshirt_apparel.jpg',
+        'executive-welcome-hamper'  => 'assets/images/corporate_swag_kit.jpg',
+        'bookmark-03'               => 'assets/images/branding_stationery.jpg'
+    ];
+    return $canonicalImages[$slug] ?? (!empty($currentImage) ? $currentImage : 'assets/images/dtf_fabric_print.jpg');
 }
 
 function get_catalog_products(?string $categorySlug = null, ?string $searchTerm = null): array {
@@ -263,6 +278,7 @@ function get_catalog_products(?string $categorySlug = null, ?string $searchTerm 
                 if (isset($curatedMap[$slug])) {
                     $row = array_merge($curatedMap[$slug], array_filter($row, fn($v) => $v !== null && $v !== ''));
                 }
+                $row['image_url'] = get_canonical_product_image($slug, $row['image_url'] ?? null);
                 $dbProducts[] = $row;
             }
         } catch (Exception $e) {
@@ -319,8 +335,9 @@ function get_catalog_product_by_slug(string $slug): ?array {
             ", ['slug' => $slug]);
             if ($product) {
                 if ($fallback) {
-                    return array_merge($fallback, array_filter($product, fn($v) => $v !== null && $v !== ''));
+                    $product = array_merge($fallback, array_filter($product, fn($v) => $v !== null && $v !== ''));
                 }
+                $product['image_url'] = get_canonical_product_image($slug, $product['image_url'] ?? null);
                 return $product;
             }
         } catch (Exception $e) {}

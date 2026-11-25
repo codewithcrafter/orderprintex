@@ -92,7 +92,7 @@ function pricing_url(): string {
 }
 
 function quote_url(): string {
-    return url('get-quote');
+    return url('contact');
 }
 
 function account_url(string $subpath = ''): string {
@@ -234,6 +234,20 @@ function format_price(float $amount): string {
 }
 
 /**
+ * Format Product Price for Cards & Badges (e.g. ₹249 or ₹1.50)
+ */
+function format_product_price($amount): string {
+    if ($amount === null || $amount === '') {
+        return '₹0';
+    }
+    $val = (float)preg_replace('/[^0-9.]/', '', (string)$amount);
+    if (floor($val) == $val) {
+        return '₹' . number_format($val, 0);
+    }
+    return '₹' . number_format($val, 2);
+}
+
+/**
  * Format Date & Time
  */
 function format_date(?string $datetime, string $format = 'd M Y, h:i A'): string {
@@ -313,7 +327,7 @@ function status_badge(string $status, string $context = 'order'): string {
 /**
  * Handle File Upload with full security checks
  */
-function handle_file_upload(array $file, string $targetDir = ARTWORK_PATH): array {
+function handle_file_upload(array $file, string $targetDir = ARTWORK_PATH, ?array $allowedExtensions = null): array {
     if (!isset($file['error']) || is_array($file['error'])) {
         return ['success' => false, 'error' => 'Invalid file parameter.'];
     }
@@ -338,7 +352,8 @@ function handle_file_upload(array $file, string $targetDir = ARTWORK_PATH): arra
     $originalName = basename($file['name']);
     $extension = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
 
-    if (!in_array($extension, ALLOWED_EXTENSIONS, true)) {
+    $permittedExtensions = $allowedExtensions ?? ALLOWED_EXTENSIONS;
+    if (!in_array($extension, $permittedExtensions, true)) {
         return ['success' => false, 'error' => 'File type .' . $extension . ' is not permitted. Only PNG, JPG, PDF, AI, PSD, and SVG are accepted.'];
     }
 
@@ -368,8 +383,17 @@ function handle_file_upload(array $file, string $targetDir = ARTWORK_PATH): arra
         return ['success' => false, 'error' => 'Could not save file to disk.'];
     }
 
-    // Calculate relative path for database reference
-    $relativePath = 'uploads/' . basename($targetDir) . '/' . $storedName;
+    // Calculate a public path relative to the application root. This keeps
+    // artwork private under uploads/artwork while allowing CMS images stored
+    // directly in uploads/ to resolve correctly.
+    $normalizedTargetDir = rtrim(str_replace('\\', '/', $targetDir), '/');
+    $normalizedRoot = rtrim(str_replace('\\', '/', ROOT_PATH), '/');
+    if (str_starts_with($normalizedTargetDir, $normalizedRoot . '/')) {
+        $relativeDir = substr($normalizedTargetDir, strlen($normalizedRoot) + 1);
+    } else {
+        $relativeDir = 'uploads/' . basename($normalizedTargetDir);
+    }
+    $relativePath = trim($relativeDir, '/') . '/' . $storedName;
 
     return [
         'success'        => true,

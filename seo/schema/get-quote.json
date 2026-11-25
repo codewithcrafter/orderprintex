@@ -91,10 +91,16 @@
         },
         {
             "@type": "WebPage",
-            "@id": "http://localhost/OrderPrintex/get-quote#quotepage",
+            "@id": "http://localhost/OrderPrintex/get-quote#webpage",
             "url": "http://localhost/OrderPrintex/get-quote",
             "name": "Request a Custom Print Quotation | OrderPrintex",
             "description": "Upload design files, specify dimensions and quantities, and receive an itemized quotation.",
+            "isPartOf": {
+                "@id": "http://localhost/OrderPrintex/#website"
+            },
+            "about": {
+                "@id": "http://localhost/OrderPrintex/#organization"
+            },
             "breadcrumb": {
                 "@id": "http://localhost/OrderPrintex/get-quote#breadcrumb"
             }

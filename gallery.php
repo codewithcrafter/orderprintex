@@ -356,7 +356,7 @@ $firstItem = $galleryList[0];
 
         <!-- Action CTAs -->
         <div class="spotlight-actions">
-          <a href="<?= url('get-quote') ?>?specimen=<?= urlencode($firstItem['title']) ?>" class="btn btn-primary" id="spotlightQuoteBtn">
+          <a href="<?= url('contact') ?>?specimen=<?= urlencode($firstItem['title']) ?>" class="btn btn-primary" id="spotlightQuoteBtn">
             Get a Similar Print &rarr;
           </a>
           <button type="button" class="btn btn-outline" style="border-color:rgba(212,175,55,0.4); color:#D4AF37; background:#181818;" onclick="openActiveModal()">
@@ -407,7 +407,7 @@ $firstItem = $galleryList[0];
       <p id="modalImageDesc" style="margin-top:1.25rem; color:#CBD5E1; font-size:0.925rem; max-width:720px; margin-left:auto; margin-right:auto; line-height:1.6;"></p>
     </div>
     <div class="modal-footer">
-      <a href="<?= url('get-quote') ?>" class="btn btn-primary btn-sm" id="modalQuoteBtn">
+      <a href="<?= url('contact') ?>" class="btn btn-primary btn-sm" id="modalQuoteBtn">
         Request Similar Custom Print &rarr;
       </a>
       <button type="button" class="btn btn-outline btn-sm" style="border-color:rgba(212,175,55,0.4); color:#F5F1E8; background:#181818;" onclick="closeImageModal()">
@@ -470,7 +470,7 @@ function selectSpotlight(id, shouldScroll) {
 
   const quoteBtn = document.getElementById('spotlightQuoteBtn');
   if (quoteBtn) {
-    quoteBtn.href = <?= json_encode(url('get-quote')) ?> + '?specimen=' + encodeURIComponent(item.title);
+    quoteBtn.href = <?= json_encode(url('contact')) ?> + '?specimen=' + encodeURIComponent(item.title);
   }
 
   if (shouldScroll) {
@@ -499,7 +499,7 @@ function openImageModal(src, title, desc, category) {
 
   const modalQuote = document.getElementById('modalQuoteBtn');
   if (modalQuote) {
-    modalQuote.href = <?= json_encode(url('get-quote')) ?> + '?specimen=' + encodeURIComponent(title);
+    modalQuote.href = <?= json_encode(url('contact')) ?> + '?specimen=' + encodeURIComponent(title);
   }
 
   document.getElementById('galleryModal').classList.add('open');

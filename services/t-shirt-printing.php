@@ -13,24 +13,18 @@ $pageSchemaKey = 'services-t-shirt-printing';
 require_once __DIR__ . '/../includes/header.php';
 
 $service = db_fetch_one("SELECT * FROM services WHERE slug = 't-shirt-printing'");
-?>
 
-<!-- Hero Header -->
-<section class="page-intro-header">
-  <div class="container">
-    <div class="page-intro-box">
-      <div class="page-intro-eyebrow">
-        <span class="page-intro-dot"></span>
-        <span>Apparel Production &amp; Merchandise - Made to Order</span>
-      </div>
-      <h1 class="page-intro-title">Delhi's Custom T-Shirt Printing Studio - Where Art Meets Fabric</h1>
-      <div class="page-intro-divider"></div>
-      <p class="page-intro-desc">
-        We take your brand from concept to production, printing vibrant high-density graphics onto those comfy 180-240 GSM bio-washed combed cotton tees with the perfect oversized fit, or the sleek athletic wear polyester. Whether you're just starting out or producing in bulk for your company, we've got you covered.
-      </p>
-    </div>
-  </div>
-</section>
+$heroEyebrow  = "Apparel Production & Merchandise - Made to Order";
+$heroTitle    = "Delhi's Custom T-Shirt Printing Studio - Where Art Meets Fabric";
+$heroDesc     = "We take your brand from concept to production, printing vibrant high-density graphics onto premium 180-240 GSM bio-washed combed cotton tees with the perfect oversized fit or athletic polyester. Direct wholesale factory supply.";
+$heroLeadName = "T-Shirt Printing";
+$heroBadges   = [
+    "180 to 240 GSM Bio-Washed Combed Cotton",
+    "Screen, DTF & All-Over Print Options",
+    "Rapid Bulk Turnaround & Prepress Proof"
+];
+require __DIR__ . '/../includes/service_hero.php';
+?>
 
 <!-- Like Retail, But Better -->
 <section class="section section-white" style="padding-top:clamp(4.5rem, 6.5vw, 6.5rem); padding-bottom:clamp(4.5rem, 6.5vw, 6.5rem);">
@@ -67,7 +61,7 @@ $service = db_fetch_one("SELECT * FROM services WHERE slug = 't-shirt-printing'"
           <a href="#upload-tshirt" class="btn btn-primary btn-lg">
             <span>Hit us up for a T-Shirt quote</span> &rarr;
           </a>
-          <a href="<?= url('products.php') ?>" class="btn btn-outline btn-lg" style="border-color:rgba(212,175,55,0.4); color:#D4AF37;">
+          <a href="<?= url('products') ?>" class="btn btn-outline btn-lg" style="border-color:rgba(212,175,55,0.4); color:#D4AF37;">
             <span>Check out our Garment styles</span>
           </a>
         </div>

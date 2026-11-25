@@ -54,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             exit;
         }
 
-        $upload = handle_file_upload($_FILES['gallery_image']);
+        $upload = handle_file_upload($_FILES['gallery_image'], UPLOADS_PATH, ['jpg', 'jpeg', 'png', 'webp']);
         if (!$upload['success']) {
             set_flash('error', 'Upload failed: ' . $upload['error']);
             header('Location: ' . url('admin/gallery.php'));
@@ -118,7 +118,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
         // If replacement image uploaded
         if (!empty($_FILES['gallery_image']['name'])) {
-            $upload = handle_file_upload($_FILES['gallery_image']);
+            $upload = handle_file_upload($_FILES['gallery_image'], UPLOADS_PATH, ['jpg', 'jpeg', 'png', 'webp']);
             if ($upload['success']) {
                 $updateData['image_url'] = $upload['file_path'];
             }

@@ -13,23 +13,18 @@ $pageSchemaKey = 'services-corporate-printing';
 require_once __DIR__ . '/../includes/header.php';
 
 $service = db_fetch_one("SELECT * FROM services WHERE slug = 'corporate-printing'");
-?>
 
-<section class="page-intro-header">
-  <div class="container">
-    <div class="page-intro-box">
-      <div class="page-intro-eyebrow">
-        <span class="page-intro-dot"></span>
-        <span>Corporate Printing in Delhi</span>
-      </div>
-      <h1 class="page-intro-title">Bringing Your Brand to Life in Delhi with Custom Merchandise</h1>
-      <div class="page-intro-divider"></div>
-      <p class="page-intro-desc">
-        We handle all sorts of corporate printing in Delhi: employee onboarding kits, promotional items, branded drinkware and uniform sets. With our help, your team will look the part, your clients will remember you and your brand identity will stay strong. Fast door-to-door delivery all over India, straight from our studio in Delhi.
-      </p>
-    </div>
-  </div>
-</section>
+$heroEyebrow  = "Corporate Printing in Delhi";
+$heroTitle    = "Bringing Your Brand to Life in Delhi with Custom Merchandise";
+$heroDesc     = "We handle all sorts of corporate printing in Delhi: employee onboarding kits, promotional items, branded drinkware, and uniform sets. Fast door-to-door delivery all over India, straight from our studio in Delhi.";
+$heroLeadName = "Corporate Printing";
+$heroBadges   = [
+    "Custom Employee Welcome Hampers",
+    "Pantone Color Matching Precision",
+    "Tiered B2B Volume Pricing & Invoicing"
+];
+require __DIR__ . '/../includes/service_hero.php';
+?>
 
 <!-- Overview -->
 <section class="section section-white" style="padding-top:clamp(4.5rem, 6.5vw, 6.5rem); padding-bottom:clamp(4.5rem, 6.5vw, 6.5rem);">
@@ -334,9 +329,9 @@ $service = db_fetch_one("SELECT * FROM services WHERE slug = 'corporate-printing
 </section>
 
 <!-- How to Prepare Your Logo for Corporate Printing -->
-<section class="section section-white" style="padding-top:clamp(4.5rem, 6.5vw, 6.5rem); padding-bottom:clamp(4.5rem, 6.5vw, 6.5rem);">
+<section class="section section-white" style="padding-top:clamp(3.5rem, 5vw, 5rem); padding-bottom:clamp(1.25rem, 2vw, 2rem);">
   <div class="container">
-    <div class="section-header reveal slide-up" style="max-width:760px; margin-bottom:2rem;">
+    <div class="section-header reveal slide-up" style="max-width:760px; margin-bottom:1.5rem;">
       <div class="section-label" style="color:var(--blue, #2563EB);">Prepress Guide</div>
       <h2 style="font-size:clamp(1.9rem, 3vw, 2.5rem); color:#F8FAFC; font-weight:800; line-height:1.24;">
         How to Prepare Your Logo for Corporate Printing
@@ -352,9 +347,9 @@ $service = db_fetch_one("SELECT * FROM services WHERE slug = 'corporate-printing
 </section>
 
 <!-- Corporate Printing in Delhi in Any Quantity - From Small Orders to Big -->
-<section class="section section-ivory" style="padding-top:clamp(4.5rem, 6.5vw, 6.5rem); padding-bottom:clamp(4.5rem, 6.5vw, 6.5rem);">
+<section class="section section-ivory" style="padding-top:clamp(1.25rem, 2vw, 2rem); padding-bottom:clamp(3.5rem, 5vw, 5rem);">
   <div class="container">
-    <div class="section-header reveal slide-up" style="max-width:760px; margin-bottom:2rem;">
+    <div class="section-header reveal slide-up" style="max-width:760px; margin-bottom:1.5rem;">
       <div class="section-label" style="color:var(--crimson, #DC2626);">Scale &amp; Capacity</div>
       <h2 style="font-size:clamp(1.9rem, 3vw, 2.5rem); color:#F8FAFC; font-weight:800; line-height:1.24;">
         Corporate Printing in Delhi in Any Quantity - From Small Orders to Big

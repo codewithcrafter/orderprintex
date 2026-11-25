@@ -13,10 +13,6 @@ require_once __DIR__ . '/../includes/seo_helper.php';
 require_admin();
 $adminUser = auth_user();
 
-// Pages CMS module decommissioned in simplified workflow.
-header('Location: ' . url('admin/dashboard.php'));
-exit;
-
 // Handle POST actions
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['action'])) {
     if (!csrf_verify()) {

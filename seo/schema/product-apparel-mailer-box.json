@@ -90,9 +90,32 @@
             }
         },
         {
+            "@type": "WebPage",
+            "@id": "http://localhost/OrderPrintex/product/apparel-mailer-box#webpage",
+            "url": "http://localhost/OrderPrintex/product/apparel-mailer-box",
+            "name": "Branded Apparel Mailer Box | OrderPrintex",
+            "description": "A sturdy matte black box with your logo in gold foil and gloss detail. Made for shipping apparel.",
+            "isPartOf": {
+                "@id": "http://localhost/OrderPrintex/#website"
+            },
+            "about": {
+                "@id": "http://localhost/OrderPrintex/#organization"
+            },
+            "breadcrumb": {
+                "@id": "http://localhost/OrderPrintex/product/apparel-mailer-box#breadcrumb"
+            },
+            "mainEntity": {
+                "@id": "http://localhost/OrderPrintex/product/apparel-mailer-box#product"
+            }
+        },
+        {
             "@type": "Product",
             "@id": "http://localhost/OrderPrintex/product/apparel-mailer-box#product",
             "name": "Branded Apparel Mailer Box",
+            "url": "http://localhost/OrderPrintex/product/apparel-mailer-box",
+            "mainEntityOfPage": {
+                "@id": "http://localhost/OrderPrintex/product/apparel-mailer-box#webpage"
+            },
             "image": [
                 "http://localhost/OrderPrintex/assets/images/packaging_box.jpg"
             ],

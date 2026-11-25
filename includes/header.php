@@ -45,12 +45,7 @@ $isPrivatePage = !empty($noindex) ||
     strpos($reqUri, '404') !== false || 
     !empty($_GET['search']);
 
-$isDemoHost = (isset($_SERVER['HTTP_HOST']) && strpos($_SERVER['HTTP_HOST'], 'demo.orderprintex.com') !== false);
-if ($isDemoHost) {
-    $robotsMeta = 'noindex, nofollow';
-} else {
-    $robotsMeta = $isPrivatePage ? 'noindex, follow' : 'index, follow';
-}
+$robotsMeta = $isPrivatePage ? 'noindex, follow' : 'index, follow';
 ?>
 <!DOCTYPE html>
 <html lang="en">

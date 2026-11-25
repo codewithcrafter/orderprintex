@@ -9,11 +9,14 @@
 /* --------------------------------------------------------------------------
    0. SPATIAL FOUNDATIONS & FLUID DEFAULTS
    -------------------------------------------------------------------------- */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   overflow-x: clip !important;
   width: 100% !important;
   max-width: 100vw !important;
@@ -22,7 +25,10 @@ html, body {
   -webkit-text-size-adjust: 100%;
 }
 
-img, svg, video, canvas {
+img,
+svg,
+video,
+canvas {
   max-width: 100%;
   height: auto;
 }
@@ -385,6 +391,68 @@ body.has-sticky-bar {
     --gutter-fluid: clamp(1rem, 2vw, 1.75rem);
   }
 
+  /* CRITICAL: Disable backdrop-filter and transform on headers so they do NOT trap position: fixed */
+  .site-header,
+  .site-header-wrapper {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
+  /* When mobile drawer is open, hide top-contact-bar so it never bleeds through or overlaps drawer */
+  body.mobile-menu-open .top-contact-bar,
+  body:has(.nav-menu.open) .top-contact-bar {
+    display: none !important;
+  }
+
+  body.mobile-menu-open .site-header-wrapper,
+  body.mobile-menu-open .site-header,
+  body:has(.nav-menu.open) .site-header-wrapper,
+  body:has(.nav-menu.open) .site-header {
+    z-index: 100000 !important;
+  }
+
+  /* Lock body and HTML when mobile drawer is open */
+  html.mobile-menu-open,
+  body.mobile-menu-open {
+    overflow: hidden !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    touch-action: none !important;
+    overscroll-behavior: none !important;
+  }
+
+  /* Fullscreen Backdrop Overlay for Mobile Drawer */
+  .nav-backdrop {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    background: rgba(0, 0, 0, 0.75) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+    z-index: 99998 !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s ease;
+    touch-action: none !important;
+    overscroll-behavior: none !important;
+  }
+
+  .nav-backdrop.is-active,
+  body.mobile-menu-open .nav-backdrop,
+  html.mobile-menu-open .nav-backdrop {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
   /* Hamburger Toggle Button */
   .mobile-toggle {
     display: flex !important;
@@ -399,28 +467,32 @@ body.has-sticky-bar {
     cursor: pointer;
   }
 
-  /* Off-Canvas Sliding Drawer Menu (constrained to min(380px, 85vw) for foldables) */
+  /* Off-Canvas Sliding Drawer Menu - Fixed to Viewport from Top 0 to Bottom 0 */
   .nav-menu {
     position: fixed !important;
-    top: var(--nav-height) !important;
+    top: 0 !important;
     left: 0 !important;
+    bottom: 0 !important;
     width: 100% !important;
-    max-width: min(380px, 85vw) !important;
-    height: calc(100vh - var(--nav-height)) !important;
-    background-color: #080808 !important;
-    border-right: 1px solid var(--border-color) !important;
-    border-top: 1px solid var(--border-color) !important;
-    box-shadow: 10px 0 35px rgba(0, 0, 0, 0.95) !important;
+    max-width: min(340px, 86vw) !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    background-color: #0c0c10 !important;
+    border-right: 1px solid rgba(212, 175, 55, 0.25) !important;
+    border-top: none !important;
+    box-shadow: 15px 0 45px rgba(0, 0, 0, 0.95) !important;
     flex-direction: column !important;
-    align-items: flex-start !important;
+    align-items: stretch !important;
     justify-content: flex-start !important;
-    padding: 1.5rem 1.25rem 3rem 1.25rem !important;
-    gap: 0.5rem !important;
+    padding: 0 0 6rem 0 !important;
+    gap: 0 !important;
     transform: translateX(-100%) !important;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1) !important;
     overflow-y: auto !important;
+    overscroll-behavior: contain !important;
     -webkit-overflow-scrolling: touch !important;
-    z-index: 1050 !important;
+    touch-action: pan-y !important;
+    z-index: 100000 !important;
     margin: 0 !important;
   }
 
@@ -428,20 +500,80 @@ body.has-sticky-bar {
     transform: translateX(0) !important;
   }
 
+  /* Mobile Drawer Top Bar Header */
+  .mobile-drawer-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 1.1rem 1.25rem !important;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2) !important;
+    background: #08080c !important;
+    margin-bottom: 0.5rem !important;
+    flex-shrink: 0 !important;
+  }
+
+  .mobile-drawer-brand {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.65rem !important;
+    text-decoration: none !important;
+  }
+
+  .mobile-drawer-logo {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 50% !important;
+    border: 1px solid rgba(212, 175, 55, 0.45) !important;
+    object-fit: cover !important;
+  }
+
+  .mobile-drawer-brand-name {
+    font-family: var(--font-sans) !important;
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    color: #ffffff !important;
+  }
+
+  .mobile-drawer-close {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 38px !important;
+    height: 38px !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(212, 175, 55, 0.25) !important;
+    border-radius: 8px !important;
+    color: #e8c45a !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    padding: 0 !important;
+  }
+
+  .mobile-drawer-close:hover,
+  .mobile-drawer-close:active {
+    background: rgba(212, 175, 55, 0.15) !important;
+    border-color: #e8c45a !important;
+    color: #ffffff !important;
+  }
+
   .nav-item {
     width: 100% !important;
+    padding: 0 0.85rem !important;
   }
 
   .nav-link {
-    color: var(--text-primary) !important;
+    color: #f1f1f5 !important;
     font-size: 1.05rem !important;
+    font-weight: 600 !important;
     width: 100% !important;
-    min-height: 44px !important;
+    min-height: 48px !important;
     display: flex !important;
     align-items: center !important;
-    padding: 0.75rem 0.5rem !important;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.12) !important;
+    padding: 0.85rem 0.85rem !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
     border-radius: var(--radius-xs);
+    transition: all 0.2s ease !important;
   }
 
   .nav-link::after {
@@ -450,8 +582,8 @@ body.has-sticky-bar {
 
   .nav-link:hover,
   .nav-link.active {
-    color: var(--bright-gold) !important;
-    background-color: rgba(212, 175, 55, 0.08) !important;
+    color: var(--bright-gold, #ffd76a) !important;
+    background-color: rgba(212, 175, 55, 0.12) !important;
   }
 
   /* Accordion Dropdown Inside Mobile Drawer */
@@ -463,9 +595,9 @@ body.has-sticky-bar {
     overflow: hidden;
     transform: none;
     box-shadow: none;
-    background-color: rgba(255, 255, 255, 0.03) !important;
+    background-color: rgba(255, 255, 255, 0.04) !important;
     border: none !important;
-    border-left: 2px solid var(--primary-gold) !important;
+    border-left: 3px solid var(--primary-gold, #d4af37) !important;
     border-radius: var(--radius-sm);
     margin: 0;
     padding: 0;
@@ -475,7 +607,7 @@ body.has-sticky-bar {
 
   .nav-item.dropdown-open .dropdown-menu {
     opacity: 1 !important;
-    max-height: 400px !important;
+    max-height: 500px !important;
     visibility: visible !important;
     margin: 0.35rem 0 0.5rem 0 !important;
     padding: 0.25rem 0 !important;
@@ -485,17 +617,37 @@ body.has-sticky-bar {
     justify-content: space-between !important;
   }
 
+  /* Mobile dropdown chevron: strictly DOWN when closed, UP when open */
+  .nav-item.has-dropdown .dropdown-chevron,
+  .nav-item.has-dropdown:hover .dropdown-chevron,
+  .nav-item.has-dropdown:focus .dropdown-chevron,
+  .nav-item.has-dropdown:focus-within .dropdown-chevron {
+    transform: rotate(0deg) !important;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+
+  .nav-item.has-dropdown.dropdown-open .dropdown-chevron,
+  .nav-item.has-dropdown.dropdown-open:hover .dropdown-chevron,
+  .nav-item.has-dropdown.dropdown-open:focus-within .dropdown-chevron,
+  .nav-item.has-dropdown .dropdown-toggle[aria-expanded="true"] .dropdown-chevron {
+    transform: rotate(180deg) !important;
+  }
+
   .dropdown-link {
-    min-height: 42px !important;
-    padding: 0.6rem 1rem !important;
-    font-size: 0.95rem !important;
-    color: var(--text-secondary) !important;
+    min-height: 44px !important;
+    padding: 0.65rem 1.15rem !important;
+    font-size: 0.96rem !important;
+    font-weight: 500 !important;
+    color: #d8d8e2 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04) !important;
+    display: flex !important;
+    align-items: center !important;
   }
 
   .dropdown-link:hover,
   .dropdown-link.active {
-    color: var(--bright-gold) !important;
-    background: transparent !important;
+    color: var(--bright-gold, #ffd76a) !important;
+    background: rgba(212, 175, 55, 0.08) !important;
   }
 
   .nav-drawer-cta-item {
@@ -550,7 +702,7 @@ body.has-sticky-bar {
     max-width: 100% !important;
   }
 
-  .upload-studio-grid > * {
+  .upload-studio-grid>* {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
@@ -1177,7 +1329,7 @@ body.has-sticky-bar {
     max-width: 100% !important;
   }
 
-  .upload-studio-grid > * {
+  .upload-studio-grid>* {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
@@ -1255,35 +1407,8 @@ body.has-sticky-bar {
     justify-content: center !important;
   }
 
-  /* Floating Contact Actions on Tablets & Mobile <= 768px */
+  /* On mobile phones <= 768px, hide desktop floating circle buttons in favor of sticky bottom action bar */
   .floating-contact-actions {
-    bottom: calc(1rem + env(safe-area-inset-bottom, 0px)) !important;
-    right: 0.85rem !important;
-    gap: 0.75rem !important;
-    z-index: 999 !important;
-  }
-
-  .floating-btn {
-    width: 48px !important;
-    height: 48px !important;
-    min-width: 48px !important;
-    min-height: 48px !important;
-    border-radius: 50% !important;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5) !important;
-  }
-
-  .floating-btn-icon {
-    width: 48px !important;
-    height: 48px !important;
-    min-width: 48px !important;
-  }
-
-  .floating-btn-icon svg {
-    width: 22px !important;
-    height: 22px !important;
-  }
-
-  .floating-btn-label {
     display: none !important;
   }
 
@@ -1311,6 +1436,7 @@ body.has-sticky-bar {
    (Requirement: Single-column on mobile phones, titles wrap, desc not clipped)
    -------------------------------------------------------------------------- */
 @media (max-width: 600px) {
+
   .products-grid.products-grid-3,
   .products-grid-3 {
     grid-template-columns: 1fr !important;
@@ -1452,7 +1578,8 @@ body.has-sticky-bar {
    (iPhone SE 375px, iPhone 16 393px, iPhone 16 Pro Max 430px,
     Pixel 9/10 412px, Galaxy A55 412px, Pixel 9 Pro Fold Cover 412px)
    -------------------------------------------------------------------------- */
-@media (max-width: 480px), (max-width: 430px) {
+@media (max-width: 480px),
+(max-width: 430px) {
   .nav-container {
     padding-left: 0.75rem !important;
     padding-right: 0.75rem !important;
@@ -1561,11 +1688,11 @@ body.has-sticky-bar {
 
   /* Product Detail Action Buttons */
   .product-order-actions,
-  .pricing-calculator-card + div[style*="display:flex"] {
+  .pricing-calculator-card+div[style*="display:flex"] {
     flex-direction: column !important;
   }
 
-  .pricing-calculator-card + div[style*="display:flex"] .btn {
+  .pricing-calculator-card+div[style*="display:flex"] .btn {
     width: 100% !important;
     min-height: 46px !important;
   }
@@ -1668,7 +1795,8 @@ body.has-sticky-bar {
    11. NARROW FOLDABLE COVERS & SMALL PHONES (320px to 380px)
    (iPhone SE 375px, Samsung Galaxy Z Fold 6 Cover 344px, Galaxy 360px, 320px)
    -------------------------------------------------------------------------- */
-@media (max-width: 380px), (max-width: 359px) {
+@media (max-width: 380px),
+(max-width: 359px) {
   .container {
     width: 96% !important;
     padding-left: 0.5rem !important;
@@ -1761,22 +1889,7 @@ body.has-sticky-bar {
   }
 
   .floating-contact-actions {
-    bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)) !important;
-    right: 0.75rem !important;
-    gap: 0.65rem !important;
-  }
-
-  .floating-btn {
-    width: 48px !important;
-    height: 48px !important;
-    min-width: 48px !important;
-    min-height: 48px !important;
-  }
-
-  .floating-btn-icon {
-    width: 48px !important;
-    height: 48px !important;
-    min-width: 48px !important;
+    display: none !important;
   }
 
   .floating-btn-icon svg {
@@ -1797,7 +1910,9 @@ body.has-sticky-bar {
     padding: 0.9rem !important;
   }
 
-  .opx-product-card .product-body { padding: 1rem !important; }
+  .opx-product-card .product-body {
+    padding: 1rem !important;
+  }
 
   .opx-product-card .product-title {
     min-height: 0 !important;
@@ -1811,9 +1926,13 @@ body.has-sticky-bar {
 }
 
 @media (max-width: 480px) {
-  .opx-product-card__meta { align-items: flex-start; }
+  .opx-product-card__meta {
+    align-items: flex-start;
+  }
 
-  .opx-product-card .sku-badge { max-width: 55%; }
+  .opx-product-card .sku-badge {
+    max-width: 55%;
+  }
 
   .opx-product-card .product-desc {
     min-height: 0;
@@ -1825,7 +1944,9 @@ body.has-sticky-bar {
     gap: 0.55rem !important;
   }
 
-  .opx-product-card .product-card-actions .btn { min-height: 44px !important; }
+  .opx-product-card .product-card-actions .btn {
+    min-height: 44px !important;
+  }
 }
 
 @media (max-width: 480px) {

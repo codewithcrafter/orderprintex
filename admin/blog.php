@@ -652,9 +652,329 @@ $posts = db_fetch_all($sql, $params);
   color: #D4AF37;
   font-weight: bold;
 }
+
+/* ==========================================================================
+   BLOG CMS LISTING TABLE - COMPACT, RESPONSIVE & ALIGNED
+   ========================================================================== */
+.admin-topbar.blog-topbar {
+  margin-bottom: 12px;
+}
+.blog-topbar .admin-page-title {
+  font-size: 1.35rem;
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+.blog-topbar .admin-page-subtitle {
+  font-size: 0.8rem;
+  color: var(--admin-text-muted, #94A3B8);
+  margin-bottom: 0;
+}
+
+/* Compact Filter Bar */
+.admin-filter-bar.blog-filter-bar {
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  gap: 8px;
+  background: var(--admin-bg-card, #131722) !important;
+  border: 1px solid var(--admin-border-card, rgba(212, 175, 55, 0.18)) !important;
+  border-radius: var(--admin-radius, 8px);
+}
+.blog-filter-bar .admin-tab-btn {
+  padding: 4px 9px !important;
+  font-size: 0.78rem !important;
+  border-radius: 5px;
+}
+.blog-filter-bar .admin-search-form {
+  gap: 6px;
+}
+.blog-filter-bar .admin-search-form input[type="text"] {
+  height: 31px !important;
+  min-height: 31px !important;
+  font-size: 0.78rem !important;
+  padding: 3px 10px !important;
+  width: 190px !important;
+  border-radius: 5px !important;
+}
+.blog-filter-bar .admin-search-form .btn {
+  height: 31px !important;
+  padding: 3px 10px !important;
+  font-size: 0.78rem !important;
+  border-radius: 5px !important;
+}
+
+/* Blog Table Card */
+.admin-card.blog-table-card {
+  background: var(--admin-bg-card, #131722);
+  border: 1px solid var(--admin-border-card, rgba(212, 175, 55, 0.18));
+  border-radius: var(--admin-radius, 8px);
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.22);
+  margin-bottom: 1rem;
+}
+
+/* Table Responsive wrapper */
+.table-responsive.blog-table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Table Architecture */
+table.admin-table.blog-admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  margin: 0;
+  background: transparent;
+}
+
+table.admin-table.blog-admin-table th {
+  padding: 8px 10px !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.05em;
+  background: #161A26 !important;
+  color: #94A3B8 !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+  white-space: nowrap;
+}
+
+table.admin-table.blog-admin-table td {
+  padding: 6px 10px !important;
+  font-size: 0.8rem !important;
+  vertical-align: middle !important;
+  border-bottom: 1px solid rgba(255,255,255,0.06) !important;
+  color: #E2E8F0 !important;
+  background: transparent;
+}
+
+table.admin-table.blog-admin-table tbody tr:hover td {
+  background-color: rgba(212, 175, 55, 0.04) !important;
+}
+
+/* Specific Column Sizing & Wrapping */
+table.admin-table.blog-admin-table th.col-thumb,
+table.admin-table.blog-admin-table td.col-thumb {
+  width: 48px;
+  min-width: 48px;
+  max-width: 48px;
+  padding: 6px 8px !important;
+  text-align: center;
+}
+
+.blog-thumb-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #171C2B;
+  border: 1px solid rgba(255,255,255,0.12);
+  display: block;
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+.blog-thumb-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+table.admin-table.blog-admin-table th.col-title,
+table.admin-table.blog-admin-table td.col-title {
+  min-width: 200px;
+  max-width: 420px;
+}
+
+.blog-item-title {
+  color: #F8FAFC !important;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 2px 0;
+  display: block;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.blog-item-slug {
+  font-size: 0.7rem;
+  color: #D4AF37;
+  line-height: 1.2;
+  display: block;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+  font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  opacity: 0.88;
+}
+
+.blog-item-tags {
+  margin-top: 2px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.blog-item-tag {
+  font-size: 0.65rem;
+  color: #94A3B8;
+  background: rgba(255,255,255,0.06);
+  padding: 1px 5px;
+  border-radius: 3px;
+  line-height: 1.2;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+table.admin-table.blog-admin-table th.col-category,
+table.admin-table.blog-admin-table td.col-category {
+  width: 110px;
+  white-space: nowrap;
+}
+
+table.admin-table.blog-admin-table th.col-status,
+table.admin-table.blog-admin-table td.col-status {
+  width: 95px;
+  white-space: nowrap;
+}
+
+table.admin-table.blog-admin-table th.col-type,
+table.admin-table.blog-admin-table td.col-type {
+  width: 72px;
+  white-space: nowrap;
+}
+
+table.admin-table.blog-admin-table th.col-readtime,
+table.admin-table.blog-admin-table td.col-readtime {
+  width: 78px;
+  white-space: nowrap;
+  color: #94A3B8 !important;
+  font-size: 0.76rem !important;
+}
+
+table.admin-table.blog-admin-table th.col-date,
+table.admin-table.blog-admin-table td.col-date {
+  width: 88px;
+  white-space: nowrap;
+  color: #94A3B8 !important;
+  font-size: 0.76rem !important;
+}
+
+table.admin-table.blog-admin-table th.col-actions,
+table.admin-table.blog-admin-table td.col-actions {
+  width: 195px;
+  min-width: 195px;
+  white-space: nowrap;
+  text-align: right;
+  padding-right: 12px !important;
+}
+
+/* Action Buttons strictly in 1 single row */
+.blog-actions-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.blog-actions-group .btn-action {
+  padding: 3px 7px !important;
+  font-size: 0.72rem !important;
+  line-height: 1.2 !important;
+  height: 24px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  border-radius: 4px !important;
+  flex-shrink: 0 !important;
+  text-decoration: none !important;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #CBD5E1;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.blog-actions-group .btn-action:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.3);
+  color: #FFFFFF;
+}
+
+.blog-actions-group .btn-action-view:hover {
+  border-color: #38BDF8;
+  color: #38BDF8;
+  background: rgba(56,189,248,0.1);
+}
+
+.blog-actions-group .btn-action-edit:hover {
+  border-color: #D4AF37;
+  color: #D4AF37;
+  background: rgba(212,175,55,0.1);
+}
+
+.blog-actions-group .btn-action-status:hover {
+  border-color: #FBBF24;
+  color: #FBBF24;
+  background: rgba(251,191,36,0.1);
+}
+
+.blog-actions-group .btn-action-del {
+  color: #F87171 !important;
+  border-color: rgba(248,113,113,0.3) !important;
+}
+
+.blog-actions-group .btn-action-del:hover {
+  background: rgba(239,68,68,0.15) !important;
+  border-color: #EF4444 !important;
+  color: #FCA5A5 !important;
+}
+
+.blog-actions-group form {
+  display: inline-flex !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+.blog-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  table.admin-table.blog-admin-table {
+    min-width: 820px;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-filter-bar.blog-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .blog-filter-bar .admin-search-form {
+    width: 100%;
+  }
+  .blog-filter-bar .admin-search-form input[type="text"] {
+    width: 100% !important;
+    flex: 1 1 auto;
+  }
+}
 </style>
 
-<div class="admin-topbar">
+<div class="admin-topbar blog-topbar">
     <div>
         <h1 class="admin-page-title">Blog CMS &amp; Editorial Suite</h1>
         <p class="admin-page-subtitle">Publish high-ranking technical guides, buyer guides, and case studies with schema, rich typography &amp; FAQs.</p>
@@ -1558,7 +1878,7 @@ $posts = db_fetch_all($sql, $params);
 
 <?php else: ?>
     <!-- ARTICLES LISTING TABLE -->
-    <div class="admin-filter-bar">
+    <div class="admin-filter-bar blog-filter-bar">
         <div class="admin-filter-tabs">
             <a href="<?= url('admin/blog.php') ?>" class="admin-tab-btn <?= (empty($categoryFilter) && empty($statusFilter)) ? 'active' : '' ?>">
                 All Articles (<?= count($posts) ?>)
@@ -1580,7 +1900,7 @@ $posts = db_fetch_all($sql, $params);
             <?php if ($categoryFilter): ?>
                 <input type="hidden" name="category" value="<?= $categoryFilter ?>">
             <?php endif; ?>
-            <input type="text" name="search" value="<?= e($searchTerm) ?>" placeholder="Search title or tag..." class="form-input form-input-sm" style="width: 220px;">
+            <input type="text" name="search" value="<?= e($searchTerm) ?>" placeholder="Search title or tag..." class="form-input form-input-sm">
             <button type="submit" class="btn btn-secondary btn-sm">Search</button>
             <?php if ($searchTerm || $categoryFilter || $statusFilter): ?>
                 <a href="<?= url('admin/blog.php') ?>" class="btn btn-outline btn-sm">Reset</a>
@@ -1588,97 +1908,97 @@ $posts = db_fetch_all($sql, $params);
         </form>
     </div>
 
-    <div class="admin-card">
-        <div class="table-responsive">
-            <table class="admin-table">
+    <div class="admin-card blog-table-card">
+        <div class="table-responsive blog-table-responsive">
+            <table class="admin-table blog-admin-table">
                 <thead>
                     <tr>
-                        <th style="width: 70px;">Media</th>
-                        <th>Article Title &amp; Slug</th>
-                        <th>Category</th>
-                        <th>Status</th>
-                        <th>Type</th>
-                        <th>Read Time</th>
-                        <th>Date</th>
-                        <th style="width: 150px;">Actions</th>
+                        <th class="col-thumb">Media</th>
+                        <th class="col-title">Article Title &amp; Slug</th>
+                        <th class="col-category">Category</th>
+                        <th class="col-status">Status</th>
+                        <th class="col-type">Type</th>
+                        <th class="col-readtime">Read Time</th>
+                        <th class="col-date">Date</th>
+                        <th class="col-actions">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php if (empty($posts)): ?>
                         <tr>
-                            <td colspan="8" style="text-align: center; padding: 40px; color: var(--color-text-muted);">
+                            <td colspan="8" style="text-align: center; padding: 32px; color: var(--color-text-muted);">
                                 No blog articles found matching your criteria.
                             </td>
                         </tr>
                     <?php else: ?>
                         <?php foreach ($posts as $p): ?>
                             <tr>
-                                <td>
-                                    <div style="width: 50px; height: 50px; border-radius: 4px; overflow: hidden; background: var(--admin-bg-card-secondary, #171C2B); border: 1px solid var(--color-border);">
+                                <td class="col-thumb">
+                                    <div class="blog-thumb-box">
                                         <img src="<?= asset_url($p['featured_image'] ?: 'assets/images/branding_stationery.jpg') ?>" 
-                                             alt="<?= e(!empty($p['featured_image_alt']) ? $p['featured_image_alt'] : $p['title']) ?>" 
-                                             style="width: 100%; height: 100%; object-fit: cover;">
+                                             alt="<?= e(!empty($p['featured_image_alt']) ? $p['featured_image_alt'] : $p['title']) ?>"
+                                             loading="lazy">
                                     </div>
                                 </td>
-                                <td>
-                                    <strong style="color: #F5F1E8; display: block; font-size: 0.9rem;">
+                                <td class="col-title">
+                                    <strong class="blog-item-title">
                                         <?= e($p['title']) ?>
                                     </strong>
-                                    <span style="font-size: 0.75rem; color: #D4AF37;">
+                                    <span class="blog-item-slug">
                                         /blog/<?= e($p['slug']) ?>/
                                     </span>
                                     <?php if (!empty($p['tags'])): ?>
-                                        <div style="margin-top: 3px;">
+                                        <div class="blog-item-tags">
                                             <?php foreach (array_slice(array_filter(array_map('trim', explode(',', $p['tags']))), 0, 3) as $t): ?>
-                                                <span style="font-size: 0.68rem; color: #94A3B8; background: rgba(255,255,255,0.05); padding: 1px 5px; border-radius: 3px; margin-right: 3px;">
+                                                <span class="blog-item-tag">
                                                     #<?= e($t) ?>
                                                 </span>
                                             <?php endforeach; ?>
                                         </div>
                                     <?php endif; ?>
                                 </td>
-                                <td>
-                                    <span class="badge badge-info" style="font-size: 0.75rem;"><?= e($p['category_name'] ?: 'General') ?></span>
+                                <td class="col-category">
+                                    <span class="badge badge-info blog-badge"><?= e($p['category_name'] ?: 'General') ?></span>
                                 </td>
-                                <td>
+                                <td class="col-status">
                                     <?php if ($p['status'] === 'published'): ?>
-                                        <span class="badge badge-success" style="font-size: 0.75rem;">● Published</span>
+                                        <span class="badge badge-success blog-badge">● Published</span>
                                     <?php else: ?>
-                                        <span class="badge badge-warning" style="font-size: 0.75rem;">○ Draft</span>
+                                        <span class="badge badge-warning blog-badge">○ Draft</span>
                                     <?php endif; ?>
                                 </td>
-                                <td>
+                                <td class="col-type">
                                     <?php if ($p['is_sample']): ?>
-                                        <span class="badge" style="background:rgba(245, 158, 11, 0.15); color:#FBBF24; font-size: 0.7rem; border:1px solid rgba(245, 158, 11, 0.3);">Sample</span>
+                                        <span class="badge blog-badge" style="background:rgba(245, 158, 11, 0.15); color:#FBBF24; border:1px solid rgba(245, 158, 11, 0.3);">Sample</span>
                                     <?php else: ?>
-                                        <span class="badge badge-info" style="font-size: 0.7rem;">Original</span>
+                                        <span class="badge badge-info blog-badge">Original</span>
                                     <?php endif; ?>
                                 </td>
-                                <td style="font-size: 0.8rem; color: var(--color-text-muted);"><?= e($p['read_time']) ?></td>
-                                <td style="font-size: 0.8rem; color: var(--color-text-muted);">
+                                <td class="col-readtime"><?= e($p['read_time']) ?></td>
+                                <td class="col-date">
                                     <?= !empty($p['published_at']) ? date('d M Y', strtotime($p['published_at'])) : date('d M Y', strtotime($p['created_at'])) ?>
                                 </td>
-                                <td>
-                                    <div style="display: flex; gap: 6px;">
-                                        <a href="<?= blog_url($p['slug']) ?>" target="_blank" class="btn btn-outline btn-xs" title="View live article">
+                                <td class="col-actions">
+                                    <div class="blog-actions-group">
+                                        <a href="<?= blog_url($p['slug']) ?>" target="_blank" class="btn-action btn-action-view" title="View live article">
                                             View ↗
                                         </a>
-                                        <a href="<?= url('admin/blog.php?edit_id=' . $p['id']) ?>" class="btn btn-outline btn-xs">
+                                        <a href="<?= url('admin/blog.php?edit_id=' . $p['id']) ?>" class="btn-action btn-action-edit" title="Edit article">
                                             Edit
                                         </a>
-                                        <form method="POST" action="<?= url('admin/blog.php') ?>" style="display: inline;">
+                                        <form method="POST" action="<?= url('admin/blog.php') ?>">
                                             <?= csrf_field() ?>
                                             <input type="hidden" name="action" value="toggle_status">
                                             <input type="hidden" name="post_id" value="<?= $p['id'] ?>">
-                                            <button type="submit" class="btn btn-outline btn-xs" title="<?= $p['status'] === 'published' ? 'Unpublish to draft' : 'Publish live' ?>">
+                                            <button type="submit" class="btn-action btn-action-status" title="<?= $p['status'] === 'published' ? 'Unpublish to draft' : 'Publish live' ?>">
                                                 <?= $p['status'] === 'published' ? 'Draft' : 'Publish' ?>
                                             </button>
                                         </form>
-                                        <form method="POST" action="<?= url('admin/blog.php') ?>" style="display: inline;">
+                                        <form method="POST" action="<?= url('admin/blog.php') ?>">
                                             <?= csrf_field() ?>
                                             <input type="hidden" name="action" value="delete_post">
                                             <input type="hidden" name="post_id" value="<?= $p['id'] ?>">
-                                            <button type="button" data-confirm="Are you sure you want to permanently delete this blog article?" data-confirm-title="Delete Article?" data-confirm-item="<?= e($p['title']) ?>" data-destructive="true" data-confirm-btn="Yes, Delete" class="btn btn-outline btn-xs" style="color: var(--color-crimson); border-color: rgba(168, 62, 60, 0.4);">
+                                            <button type="button" data-confirm="Are you sure you want to permanently delete this blog article?" data-confirm-title="Delete Article?" data-confirm-item="<?= e($p['title']) ?>" data-destructive="true" data-confirm-btn="Yes, Delete" class="btn-action btn-action-del" title="Delete article">
                                                 Del
                                             </button>
                                         </form>

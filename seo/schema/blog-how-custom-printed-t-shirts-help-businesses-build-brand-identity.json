@@ -90,31 +90,44 @@
             }
         },
         {
+            "@type": "WebPage",
+            "@id": "http://localhost/OrderPrintex/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity#webpage",
+            "url": "http://localhost/OrderPrintex/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity",
+            "name": "How Custom Printed T-Shirts Help Businesses Build Brand Identity | OrderPrintex Blog",
+            "description": "Walk into a busy café, an exhibition stall or a corporate office and notice what you remember afterwards. It is rarely the brochure on the counter. It is the person wearing the logo. Custom printed T-shirts for business turn everyday clothing into a small billboard that people see, remember and talk about.",
+            "isPartOf": {
+                "@id": "http://localhost/OrderPrintex/#website"
+            },
+            "about": {
+                "@id": "http://localhost/OrderPrintex/#organization"
+            },
+            "breadcrumb": {
+                "@id": "http://localhost/OrderPrintex/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity#breadcrumb"
+            },
+            "mainEntity": {
+                "@id": "http://localhost/OrderPrintex/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity#article"
+            }
+        },
+        {
             "@type": "BlogPosting",
             "@id": "http://localhost/OrderPrintex/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity#article",
             "headline": "How Custom Printed T-Shirts Help Businesses Build Brand Identity",
+            "url": "http://localhost/OrderPrintex/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity",
+            "mainEntityOfPage": {
+                "@id": "http://localhost/OrderPrintex/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity#webpage"
+            },
             "description": "Walk into a busy café, an exhibition stall or a corporate office and notice what you remember afterwards. It is rarely the brochure on the counter. It is the person wearing the logo. Custom printed T-shirts for business turn everyday clothing into a small billboard that people see, remember and talk about.",
             "image": [
                 "http://localhost/OrderPrintex/assets/images/custom_tshirt_apparel.jpg"
             ],
             "datePublished": "2026-11-12T13:42:25+05:30",
-            "dateModified": "2026-11-16T15:31:54+05:30",
+            "dateModified": "2026-11-18T14:51:11+05:30",
             "author": {
                 "@type": "Person",
                 "name": "By Printex"
             },
             "publisher": {
-                "@type": "Organization",
-                "@id": "http://localhost/OrderPrintex/#organization",
-                "name": "OrderPrintex",
-                "logo": {
-                    "@type": "ImageObject",
-                    "url": "http://localhost/OrderPrintex/assets/images/logo.png"
-                }
-            },
-            "mainEntityOfPage": {
-                "@type": "WebPage",
-                "@id": "http://localhost/OrderPrintex/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity"
+                "@id": "http://localhost/OrderPrintex/#organization"
             }
         },
         {

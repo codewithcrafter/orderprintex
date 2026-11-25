@@ -12,6 +12,20 @@ require_once __DIR__ . '/../includes/auth.php';
 $isAjax = (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest') || 
           (isset($_SERVER['CONTENT_TYPE']) && strpos($_SERVER['CONTENT_TYPE'], 'application/json') !== false);
 
+// Only return a form visitor to this site. HTTP_REFERER is user-controlled and
+// must never be used as an unrestricted Location header.
+function enquiry_return_url(): string {
+    $referer = $_SERVER['HTTP_REFERER'] ?? '';
+    $host = $_SERVER['HTTP_HOST'] ?? '';
+    $parts = $referer ? parse_url($referer) : false;
+    if (is_array($parts) && !empty($parts['host']) && strcasecmp($parts['host'], $host) === 0) {
+        $path = $parts['path'] ?? '/get-quote';
+        $query = !empty($parts['query']) ? '?' . $parts['query'] : '';
+        return $path . $query;
+    }
+    return url('get-quote');
+}
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     if ($isAjax) {
         header('Content-Type: application/json');
@@ -31,7 +45,7 @@ if (!csrf_verify()) {
         exit;
     }
     set_flash('error', $error);
-    header('Location: ' . ($_SERVER['HTTP_REFERER'] ?? url('get-quote.php')));
+    header('Location: ' . enquiry_return_url());
     exit;
 }
 
@@ -59,7 +73,7 @@ if (strtolower($service) === 'other' || !empty($customService)) {
             exit;
         }
         set_flash('error', $error);
-        header('Location: ' . ($_SERVER['HTTP_REFERER'] ?? url('get-quote.php')));
+        header('Location: ' . enquiry_return_url());
         exit;
     }
 }
@@ -77,7 +91,7 @@ if (strtolower($material) === 'other' || !empty($customMaterial)) {
             exit;
         }
         set_flash('error', $error);
-        header('Location: ' . ($_SERVER['HTTP_REFERER'] ?? url('get-quote.php')));
+        header('Location: ' . enquiry_return_url());
         exit;
     }
 }
@@ -110,7 +124,7 @@ if (empty($name) || empty($email) || empty($phone)) {
         exit;
     }
     set_flash('error', $error);
-    header('Location: ' . ($_SERVER['HTTP_REFERER'] ?? url('get-quote.php')));
+    header('Location: ' . enquiry_return_url());
     exit;
 }
 
@@ -142,7 +156,7 @@ foreach ($candidateUploadKeys as $uploadKey) {
                         exit;
                     }
                     set_flash('error', $fResult['error']);
-                    header('Location: ' . ($_SERVER['HTTP_REFERER'] ?? url('get-quote.php')));
+                    header('Location: ' . enquiry_return_url());
                     exit;
                 }
                 $uploadedFiles[] = $fResult;
@@ -158,7 +172,7 @@ foreach ($candidateUploadKeys as $uploadKey) {
                         exit;
                     }
                     set_flash('error', $fResult['error']);
-                    header('Location: ' . ($_SERVER['HTTP_REFERER'] ?? url('get-quote.php')));
+                    header('Location: ' . enquiry_return_url());
                     exit;
                 }
                 $uploadedFiles[] = $fResult;
@@ -233,9 +247,9 @@ try {
     set_flash('success', $successMsg);
     // If logged in, go to enquiries page; otherwise return with flash
     if ($currentUser) {
-        header('Location: ' . url('account/enquiries.php'));
+        header('Location: ' . url('account/enquiries'));
     } else {
-        header('Location: ' . url('contact.php?submitted=' . urlencode($refNumber)));
+        header('Location: ' . url('contact?submitted=' . urlencode($refNumber)));
     }
     exit;
 
@@ -247,6 +261,6 @@ try {
         exit;
     }
     set_flash('error', $error);
-    header('Location: ' . ($_SERVER['HTTP_REFERER'] ?? url('get-quote.php')));
+    header('Location: ' . enquiry_return_url());
     exit;
 }

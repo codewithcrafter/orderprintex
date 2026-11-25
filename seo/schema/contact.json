@@ -91,10 +91,16 @@
         },
         {
             "@type": "ContactPage",
-            "@id": "http://localhost/OrderPrintex/contact#contactpage",
+            "@id": "http://localhost/OrderPrintex/contact#webpage",
             "url": "http://localhost/OrderPrintex/contact",
             "name": "Contact OrderPrintex Delhi Production Studio",
             "description": "Get in touch with our New Delhi printing facility. Phone, WhatsApp, email, business hours, and directions to Pankha Road.",
+            "isPartOf": {
+                "@id": "http://localhost/OrderPrintex/#website"
+            },
+            "about": {
+                "@id": "http://localhost/OrderPrintex/#organization"
+            },
             "mainEntity": {
                 "@id": "http://localhost/OrderPrintex/#organization"
             },

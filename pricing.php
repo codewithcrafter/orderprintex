@@ -97,16 +97,16 @@ $products = get_catalog_products();
           <div style="background:#111111; border-radius:8px; padding:1.25rem; margin-bottom:1.5rem; border:1px solid #40351E;">
             <div style="font-size:0.8rem; font-weight:700; color:#E8C45A; text-transform:uppercase; margin-bottom:0.5rem;">Volume Pricing Tiers:</div>
             <div style="display:flex; justify-content:space-between; padding:0.4rem 0; border-bottom:1px dashed #40351E; font-size:0.88rem; color:#F5F1E8;">
-              <span>Sample / 1 – 3 Metres:</span>
-              <strong style="color:#F5F1E8;">₹449 / Metre</strong>
+              <span>Sample / 1 – 3 Sheets:</span>
+              <strong style="color:#F5F1E8;">₹349 / Sheet</strong>
             </div>
             <div style="display:flex; justify-content:space-between; padding:0.4rem 0; border-bottom:1px dashed #40351E; font-size:0.88rem; color:#F5F1E8;">
-              <span>Studio / 4 – 15 Metres:</span>
-              <strong style="color:#FFD76A;">₹389 / Metre</strong>
+              <span>Studio / 4 – 15 Sheets:</span>
+              <strong style="color:#FFD76A;">₹299 / Sheet</strong>
             </div>
             <div style="display:flex; justify-content:space-between; padding:0.4rem 0; font-size:0.88rem; color:#F5F1E8;">
-              <span>Agency / 16+ Metres:</span>
-              <strong style="color:#10B981;">₹329 / Metre</strong>
+              <span>Agency / 16+ Sheets:</span>
+              <strong style="color:#10B981;">₹249 / Sheet</strong>
             </div>
           </div>
 
@@ -138,15 +138,15 @@ $products = get_catalog_products();
             <div style="font-size:0.8rem; font-weight:700; color:#E8C45A; text-transform:uppercase; margin-bottom:0.5rem;">Volume Pricing Tiers:</div>
             <div style="display:flex; justify-content:space-between; padding:0.4rem 0; border-bottom:1px dashed #40351E; font-size:0.88rem; color:#F5F1E8;">
               <span>10 – 25 Pieces:</span>
-              <strong style="color:#F5F1E8;">₹549 / Tee</strong>
+              <strong style="color:#F5F1E8;">₹449 / Tee</strong>
             </div>
             <div style="display:flex; justify-content:space-between; padding:0.4rem 0; border-bottom:1px dashed #40351E; font-size:0.88rem; color:#F5F1E8;">
               <span>26 – 100 Pieces:</span>
-              <strong style="color:#FFD76A;">₹449 / Tee</strong>
+              <strong style="color:#FFD76A;">₹399 / Tee</strong>
             </div>
             <div style="display:flex; justify-content:space-between; padding:0.4rem 0; font-size:0.88rem; color:#F5F1E8;">
               <span>101+ Bulk Fleet:</span>
-              <strong style="color:#10B981;">₹389 / Tee</strong>
+              <strong style="color:#10B981;">₹349 / Tee</strong>
             </div>
           </div>
 
@@ -173,10 +173,10 @@ $products = get_catalog_products();
         </p>
       </div>
       <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-        <a href="<?= url('get-quote') ?>" class="btn btn-gold btn-lg">
+        <a href="<?= url('contact') ?>" class="btn btn-gold btn-lg">
           Upload Artwork &rarr;
         </a>
-        <a href="<?= url('contact/') ?>" class="btn btn-outline-white btn-lg">
+        <a href="<?= url('contact') ?>" class="btn btn-outline-white btn-lg">
           Contact Studio
         </a>
       </div>

@@ -117,9 +117,18 @@ function seo_get_curated_faqs(): array {
  * Return curated portfolio showcase specimens.
  */
 function seo_get_portfolio_items(): array {
-    $dbItems = db_fetch_all("SELECT * FROM gallery WHERE is_published = 1 ORDER BY display_order ASC, id ASC");
-    if (!empty($dbItems)) {
-        return $dbItems;
+    try {
+        $dbItems = db_fetch_all("SELECT * FROM gallery WHERE is_published = 1 ORDER BY display_order ASC, id ASC");
+        if (!empty($dbItems)) {
+            return $dbItems;
+        }
+    } catch (Throwable $e) {
+        try {
+            $dbItems = db_fetch_all("SELECT * FROM gallery ORDER BY display_order ASC, id ASC");
+            if (!empty($dbItems)) {
+                return $dbItems;
+            }
+        } catch (Throwable $e2) {}
     }
     return [
         [
@@ -183,35 +192,40 @@ function seo_get_portfolio_items(): array {
 
 /**
  * Canonical URL Helpers for Production SEO & AI Discovery Files
- * Strictly outputs the verified production domain https://orderprintex.com WITHOUT trailing slash
+ * Dynamically supports production domain: https://demo.orderprintex.com/
  */
+function seo_prod_base_domain(): string {
+    return 'https://demo.orderprintex.com';
+}
+
 function seo_prod_url(string $path = ''): string {
+    $base = 'https://demo.orderprintex.com';
     $trimmed = trim(ltrim($path, '/'));
     if ($trimmed === '' || $trimmed === '/') {
-        return 'https://orderprintex.com/';
+        return $base . '/';
     }
     if (strpos($trimmed, '#') === 0) {
-        return 'https://orderprintex.com/' . $trimmed;
+        return $base . '/' . $trimmed;
     }
-    return 'https://orderprintex.com/' . rtrim($trimmed, '/');
+    return $base . '/' . $trimmed;
 }
 function seo_prod_service_url(string $slug): string {
-    return 'https://orderprintex.com/services/' . trim($slug, '/');
+    return 'https://demo.orderprintex.com/services/' . trim($slug, '/');
 }
 function seo_prod_category_url(string $slug): string {
-    return 'https://orderprintex.com/product/category/' . trim($slug, '/');
+    return seo_prod_base_domain() . '/product/category/' . trim($slug, '/');
 }
 function seo_prod_product_url(string $slug): string {
-    return 'https://orderprintex.com/product/' . trim($slug, '/');
+    return seo_prod_base_domain() . '/product/' . trim($slug, '/');
 }
 function seo_prod_blog_url(string $slug = ''): string {
     if (empty($slug)) {
-        return 'https://orderprintex.com/blog';
+        return seo_prod_base_domain() . '/blog';
     }
-    return 'https://orderprintex.com/blog/' . trim($slug, '/');
+    return seo_prod_base_domain() . '/blog/' . trim($slug, '/');
 }
 function seo_prod_blog_category_url(string $slug): string {
-    return 'https://orderprintex.com/blog/category/' . trim($slug, '/');
+    return seo_prod_base_domain() . '/blog/category/' . trim($slug, '/');
 }
 
 /**
@@ -227,19 +241,19 @@ function seo_prod_blog_category_url(string $slug): string {
  * 3. WebSite with SearchAction (Entity ID: url('#website'))
  */
 function seo_get_base_graph_nodes(): array {
-    $siteUrl = url('');
-    $logoUrl = url('assets/images/logo.png');
-    $productionImg = url('assets/images/dtf_fabric_print.jpg');
+    $siteUrl = seo_prod_url('');
+    $logoUrl = seo_prod_url('assets/images/logo.png');
+    $productionImg = seo_prod_url('assets/images/dtf_fabric_print.jpg');
 
     $orgNode = [
         '@type' => 'Organization',
-        '@id' => url('#organization'),
+        '@id' => seo_prod_url('#organization'),
         'name' => 'OrderPrintex',
         'alternateName' => 'PRINTEX Delhi',
         'url' => $siteUrl,
         'logo' => [
             '@type' => 'ImageObject',
-            '@id' => url('#logo'),
+            '@id' => seo_prod_url('#logo'),
             'url' => $logoUrl,
             'caption' => 'OrderPrintex Logo'
         ],
@@ -264,7 +278,7 @@ function seo_get_base_graph_nodes(): array {
 
     $localBusinessNode = [
         '@type' => 'LocalBusiness',
-        '@id' => url('#localbusiness'),
+        '@id' => seo_prod_url('#localbusiness'),
         'name' => 'OrderPrintex Delhi Printing Facility',
         'image' => $productionImg,
         'url' => $siteUrl,
@@ -272,7 +286,7 @@ function seo_get_base_graph_nodes(): array {
         'email' => 'sales@orderprintex.com',
         'priceRange' => '₹₹',
         'parentOrganization' => [
-            '@id' => url('#organization')
+            '@id' => seo_prod_url('#organization')
         ],
         'address' => [
             '@type' => 'PostalAddress',
@@ -299,23 +313,90 @@ function seo_get_base_graph_nodes(): array {
 
     $webSiteNode = [
         '@type' => 'WebSite',
-        '@id' => url('#website'),
+        '@id' => seo_prod_url('#website'),
         'name' => 'OrderPrintex',
         'url' => $siteUrl,
         'publisher' => [
-            '@id' => url('#organization')
+            '@id' => seo_prod_url('#organization')
         ],
         'potentialAction' => [
             '@type' => 'SearchAction',
             'target' => [
                 '@type' => 'EntryPoint',
-                'urlTemplate' => url('products.php?search={search_term_string}')
+                'urlTemplate' => seo_prod_url('products.php?search={search_term_string}')
             ],
             'query-input' => 'required name=search_term_string'
         ]
     ];
 
     return [$orgNode, $localBusinessNode, $webSiteNode];
+}
+
+/**
+ * Master Services Schema: Exact BuzzSpire Media Reference Structure
+ * One main Service schema -> hasOfferCatalog -> Offer -> itemOffered -> Service
+ */
+function seo_get_master_services_schema_node(): array {
+    $domain = 'https://demo.orderprintex.com';
+
+    $allServices = [
+        [
+            'name' => 'DTF Printing Services',
+            'url' => $domain . '/services/dtf-printing'
+        ],
+        [
+            'name' => 'UV DTF Printing & 3D Gloss Decals',
+            'url' => $domain . '/services/uv-dtf-printing'
+        ],
+        [
+            'name' => 'Custom T-Shirt Printing',
+            'url' => $domain . '/services/t-shirt-printing'
+        ],
+        [
+            'name' => 'Corporate Printing & Swag Kits',
+            'url' => $domain . '/services/corporate-printing'
+        ],
+        [
+            'name' => 'Custom Hoodie & Sweatshirt Printing',
+            'url' => $domain . '/services/custom-hoodie-printing'
+        ],
+        [
+            'name' => 'Direct Flatbed UV Printing',
+            'url' => $domain . '/services/uv-printing'
+        ],
+        [
+            'name' => 'Mug, Cup & Drinkware Printing',
+            'url' => $domain . '/services/mug-cup-printing'
+        ]
+    ];
+
+    $catalogItems = [];
+    foreach ($allServices as $s) {
+        $catalogItems[] = [
+            '@type' => 'Offer',
+            'itemOffered' => [
+                '@type' => 'Service',
+                'name' => $s['name'],
+                'url' => $s['url']
+            ]
+        ];
+    }
+
+    return [
+        '@type' => 'Service',
+        '@id' => $domain . '/#service',
+        'name' => 'OrderPrintex Commercial Printing Services',
+        'url' => $domain . '/',
+        'areaServed' => [
+            '@type' => 'Country',
+            'name' => 'India'
+        ],
+        'hasOfferCatalog' => [
+            '@type' => 'OfferCatalog',
+            'name' => 'Printing Services',
+            'itemListElement' => $catalogItems
+        ]
+    ];
 }
 
 /**
@@ -329,35 +410,20 @@ function seo_get_page_nodes(string $key, array $data = []): array {
         case 'home':
         case 'index':
         case '':
-            $homeUrl = url('');
-            $services = db_fetch_all("SELECT slug, title, short_description, image_url FROM services WHERE is_active = 1 ORDER BY display_order ASC");
-            $listItems = [];
-            foreach ($services as $idx => $s) {
-                $sUrl = service_url($s['slug']);
-                $listItems[] = [
-                    '@type' => 'ListItem',
-                    'position' => $idx + 1,
-                    'name' => $s['title'],
-                    'item' => $sUrl
-                ];
-            }
+            $homeUrl = seo_prod_url('');
             $nodes[] = [
                 '@type' => 'WebPage',
                 '@id' => $homeUrl . '#webpage',
                 'url' => $homeUrl,
                 'name' => 'OrderPrintex — Commercial DTF & UV DTF Printing Facility in Delhi',
                 'description' => 'Direct-to-Film (DTF) transfers, UV DTF 3D tactile decals, custom apparel, and corporate merchandise manufactured at Pankha Road, New Delhi with nationwide delivery.',
-                'isPartOf' => ['@id' => url('#website')],
-                'about' => ['@id' => url('#organization')],
-                'mainEntity' => ['@id' => url('#services-list')]
+                'about' => [
+                    '@type' => 'Organization',
+                    'name' => 'OrderPrintex',
+                    'url' => $homeUrl
+                ]
             ];
-            $nodes[] = [
-                '@type' => 'ItemList',
-                '@id' => url('#services-list'),
-                'name' => 'OrderPrintex Commercial Printing Capabilities',
-                'description' => 'Commercial printing services, DTF transfers, UV decals, and custom apparel manufactured in Delhi.',
-                'itemListElement' => $listItems
-            ];
+            $nodes[] = seo_get_master_services_schema_node();
             break;
 
         case 'about':
@@ -384,41 +450,13 @@ function seo_get_page_nodes(string $key, array $data = []): array {
             break;
 
         case 'services':
-            $servicesUrl = url('services');
-            $services = db_fetch_all("SELECT slug, title, short_description, image_url FROM services WHERE is_active = 1 ORDER BY display_order ASC");
-            $listItems = [];
-            foreach ($services as $idx => $s) {
-                $sUrl = service_url($s['slug']);
-                $listItems[] = [
-                    '@type' => 'ListItem',
-                    'position' => $idx + 1,
-                    'name' => $s['title'],
-                    'item' => $sUrl
-                ];
-            }
-            $nodes[] = [
-                '@type' => 'CollectionPage',
-                '@id' => $servicesUrl . '#webpage',
-                'url' => $servicesUrl,
-                'name' => 'Industrial Printing & Manufacturing Services | OrderPrintex',
-                'description' => 'Explore our end-to-end commercial printing services: DTF fabric transfers, UV DTF decals, custom t-shirts, and corporate swag kits.',
-                'isPartOf' => ['@id' => url('#website')],
-                'about' => ['@id' => url('#organization')],
-                'breadcrumb' => ['@id' => $servicesUrl . '#breadcrumb'],
-                'mainEntity' => ['@id' => $servicesUrl . '#itemlist']
-            ];
-            $nodes[] = [
-                '@type' => 'ItemList',
-                '@id' => $servicesUrl . '#itemlist',
-                'name' => 'Printing Capabilities Directory',
-                'itemListElement' => $listItems
-            ];
+            $nodes[] = seo_get_master_services_schema_node();
             $nodes[] = [
                 '@type' => 'BreadcrumbList',
-                '@id' => $servicesUrl . '#breadcrumb',
+                '@id' => seo_prod_url('services#breadcrumb'),
                 'itemListElement' => [
-                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => url('')],
-                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Printing Services', 'item' => $servicesUrl]
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => seo_prod_url('')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Printing Services', 'item' => seo_prod_url('services')]
                 ]
             ];
             break;
@@ -540,7 +578,16 @@ function seo_get_page_nodes(string $key, array $data = []): array {
         case 'gallery':
         case 'portfolio':
             $galleryUrl = url('gallery');
-            $items = db_fetch_all("SELECT id, title, description, image_url FROM gallery WHERE is_published = 1 ORDER BY display_order ASC");
+            $items = [];
+            try {
+                $items = db_fetch_all("SELECT id, title, description, image_url FROM gallery WHERE is_published = 1 ORDER BY display_order ASC");
+            } catch (Throwable $e) {
+                try {
+                    $items = db_fetch_all("SELECT id, title, description, image_url FROM gallery ORDER BY display_order ASC");
+                } catch (Throwable $e2) {
+                    $items = [];
+                }
+            }
             $imageObjects = [];
             foreach ($items as $item) {
                 $imageObjects[] = [
@@ -904,10 +951,16 @@ function seo_get_page_nodes(string $key, array $data = []): array {
  */
 function seo_get_unified_page_graph(string $key = '', array $data = []): array {
     $base = seo_get_base_graph_nodes();
+    $cleanKey = strtolower(trim($key));
+    if (in_array($cleanKey, ['home', 'index', '', 'services'], true)) {
+        $base = array_values(array_filter($base, function($b) {
+            return ($b['@type'] ?? '') !== 'WebSite';
+        }));
+    }
     $page = seo_get_page_nodes($key, $data);
     return [
         '@context' => 'https://schema.org',
-        '@graph' => array_merge($base, $page)
+        '@graph' => array_values(array_merge($base, $page))
     ];
 }
 
@@ -966,23 +1019,64 @@ function seo_render_dynamic_schema(string $key, array $data = []): ?array {
 }
 
 /**
+ * Recursively strip pure @id cross-reference pointers (e.g. ['@id' => '...'])
+ * from schema entities so that Schema.org validator detects every entity
+ * as a separate independent top-level item (Option 2 - Flat Schema List).
+ */
+function seo_strip_id_pointers(mixed $data): mixed {
+    if (!is_array($data)) return $data;
+    $out = [];
+    foreach ($data as $k => $v) {
+        // Strip single pointer: ['@id' => '...']
+        if (is_array($v) && count($v) === 1 && isset($v['@id'])) {
+            continue;
+        }
+        // Strip array of pointers: [['@id' => '...'], ['@id' => '...']]
+        if (is_array($v) && !empty($v) && array_keys($v) === range(0, count($v) - 1)) {
+            $allIdOnly = true;
+            foreach ($v as $sub) {
+                if (!is_array($sub) || count($sub) !== 1 || !isset($sub['@id'])) {
+                    $allIdOnly = false;
+                    break;
+                }
+            }
+            if ($allIdOnly) {
+                continue;
+            }
+        }
+        if (is_array($v)) {
+            $out[$k] = seo_strip_id_pointers($v);
+        } else {
+            $out[$k] = $v;
+        }
+    }
+    return $out;
+}
+
+/**
  * Return array of independent top-level Schema.org entities for a page.
  * Each entity has '@context' => 'https://schema.org', '@type', and a stable '@id'.
- * Guarantees NO combined @graph wrapper.
+ * Guarantees NO combined @graph wrapper and flat decoupled entities.
  */
 function seo_get_page_schema_entities(string $key = '', array $data = []): array {
     $base = seo_get_base_graph_nodes();
+    $cleanKey = strtolower(trim($key));
+    if (in_array($cleanKey, ['home', 'index', '', 'services'], true)) {
+        $base = array_values(array_filter($base, function($b) {
+            return ($b['@type'] ?? '') !== 'WebSite';
+        }));
+    }
     $page = seo_get_page_nodes($key, $data);
 
     // Desired output order per user specification:
-    // 1. Page Entity: WebPage / AboutPage / CollectionPage / ContactPage / FAQPage / Blog
+    // 1. Page Entity: WebPage / AboutPage / CollectionPage / ContactPage / FAQPage / Blog / Combined Web
     // 2. Primary Content Entity: Service / Product / BlogPosting / ImageGallery
     // 3. Collection ItemList (for products/services catalog)
     // 4. Organization
     // 5. LocalBusiness
-    // 6. WebSite
+    // 6. WebSite (on internal pages where separate)
     // 7. BreadcrumbList
-    // 8. Auxiliary: Home ItemList, FAQPage (on services)
+    // 8. Auxiliary
 
     $pageEntities = [];
     $contentEntities = [];
@@ -996,7 +1090,10 @@ function seo_get_page_schema_entities(string $key = '', array $data = []): array
     foreach ($page as $node) {
         if (!is_array($node) || empty($node['@type'])) continue;
         $type = $node['@type'];
-        if ($type === 'BreadcrumbList') {
+        if (is_array($type)) {
+            // Combined Web schema: ['WebSite', 'WebPage']
+            $pageEntities[] = $node;
+        } elseif ($type === 'BreadcrumbList') {
             $breadcrumbs[] = $node;
         } elseif ($type === 'ItemList' && in_array($key, ['services', 'products'])) {
             $collectionLists[] = $node;
@@ -1020,7 +1117,7 @@ function seo_get_page_schema_entities(string $key = '', array $data = []): array
                 $entity[$k] = $v;
             }
         }
-        $entities[] = $entity;
+        $entities[] = seo_strip_id_pointers($entity);
     }
     return $entities;
 }
@@ -1033,7 +1130,7 @@ function seo_render_page_schemas(string $key = '', array $data = []): string {
     $entities = seo_get_page_schema_entities($key, $data);
     $blocks = [];
     foreach ($entities as $entity) {
-        $type = $entity['@type'] ?? 'StructuredData';
+        $type = is_array($entity['@type'] ?? null) ? implode(' / ', $entity['@type']) : ($entity['@type'] ?? 'StructuredData');
         $json = json_encode($entity, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
         $blocks[] = "  <!-- Schema.org: {$type} -->\n  <script type=\"application/ld+json\">\n{$json}\n  </script>";
     }
@@ -1083,35 +1180,109 @@ function seo_atomic_write(string $filePath, string $content): bool {
 /**
  * Convert HTML content to clean, readable Markdown
  */
-function seo_html_to_markdown(string $html): string {
-    $text = trim($html);
-    if ($text === '') {
-        return '';
-    }
-    // Headings
-    $text = preg_replace('/<h1[^>]*>(.*?)<\/h1>/is', "\n# $1\n", $text);
-    $text = preg_replace('/<h2[^>]*>(.*?)<\/h2>/is', "\n## $1\n", $text);
-    $text = preg_replace('/<h3[^>]*>(.*?)<\/h3>/is', "\n### $1\n", $text);
-    $text = preg_replace('/<h4[^>]*>(.*?)<\/h4>/is', "\n#### $1\n", $text);
-    // Bold / Italic
-    $text = preg_replace('/<(strong|b)[^>]*>(.*?)<\/(strong|b)>/is', '**$2**', $text);
-    $text = preg_replace('/<(em|i)[^>]*>(.*?)<\/(em|i)>/is', '*$2*', $text);
-    // Links
-    $text = preg_replace('/<a\s+[^>]*href=["\']([^"\']*)["\'][^>]*>(.*?)<\/a>/is', '[$2]($1)', $text);
-    // Lists
-    $text = preg_replace('/<li[^>]*>(.*?)<\/li>/is', "\n- $1", $text);
-    // Paragraphs and line breaks
-    $text = preg_replace('/<br\s*\/?>/is', "\n", $text);
-    $text = preg_replace('/<p[^>]*>(.*?)<\/p>/is', "\n$1\n", $text);
-    // Blockquotes
-    $text = preg_replace('/<blockquote[^>]*>(.*?)<\/blockquote>/is', "\n> $1\n", $text);
-    // Strip remaining tags
-    $text = strip_tags($text);
-    // Decode HTML entities
+/**
+ * Convert HTML content to clean, readable rich Markdown with tables and lists
+ */
+function seo_html_to_markdown_rich(string $html): string {
+    // 1. Remove unwanted elements: scripts, styles, svgs, forms, buttons, comments
+    $html = preg_replace('/<script\b[^>]*>(.*?)<\/script>/is', '', $html);
+    $html = preg_replace('/<style\b[^>]*>(.*?)<\/style>/is', '', $html);
+    $html = preg_replace('/<svg\b[^>]*>(.*?)<\/svg>/is', '', $html);
+    $html = preg_replace('/<!--.*?-->/s', '', $html);
+    $html = preg_replace('/<form\b[^>]*>(.*?)<\/form>/is', '', $html);
+    $html = preg_replace('/<button\b[^>]*>(.*?)<\/button>/is', '', $html);
+
+    // 2. Tables to Markdown
+    $html = preg_replace_callback('/<table\b[^>]*>(.*?)<\/table>/is', function($matches) {
+        $tableHtml = $matches[1];
+        $mdTable = "\n\n";
+        
+        // Extract headers
+        if (preg_match('/<thead\b[^>]*>(.*?)<\/thead>/is', $tableHtml, $thMatches)) {
+            preg_match_all('/<th\b[^>]*>(.*?)<\/th>/is', $thMatches[1], $headers);
+            if (!empty($headers[1])) {
+                $cols = array_map(function($h) { return trim(strip_tags($h)); }, $headers[1]);
+                $mdTable .= "| " . implode(" | ", $cols) . " |\n";
+                $mdTable .= "| " . implode(" | ", array_fill(0, count($cols), '---')) . " |\n";
+            }
+        }
+        
+        // Extract body rows
+        preg_match_all('/<tr\b[^>]*>(.*?)<\/tr>/is', $tableHtml, $rows);
+        foreach ($rows[1] as $row) {
+            preg_match_all('/<td\b[^>]*>(.*?)<\/td>/is', $row, $cells);
+            if (!empty($cells[1])) {
+                $cleanCells = array_map(function($c) { 
+                    $c = preg_replace('/\s+/', ' ', trim(strip_tags($c)));
+                    return str_replace('|', '/', $c);
+                }, $cells[1]);
+                $mdTable .= "| " . implode(" | ", $cleanCells) . " |\n";
+            }
+        }
+        return $mdTable . "\n";
+    }, $html);
+
+    // 3. Headings
+    $html = preg_replace('/<h1\b[^>]*>(.*?)<\/h1>/is', "\n\n# $1\n\n", $html);
+    $html = preg_replace('/<h2\b[^>]*>(.*?)<\/h2>/is', "\n\n## $1\n\n", $html);
+    $html = preg_replace('/<h3\b[^>]*>(.*?)<\/h3>/is', "\n\n### $1\n\n", $html);
+    $html = preg_replace('/<h4\b[^>]*>(.*?)<\/h4>/is', "\n\n#### $1\n\n", $html);
+    $html = preg_replace('/<h5\b[^>]*>(.*?)<\/h5>/is', "\n\n##### $1\n\n", $html);
+
+    // 4. Bold / Italic / Links
+    $html = preg_replace('/<(strong|b)\b[^>]*>(.*?)<\/(strong|b)>/is', '**$2**', $html);
+    $html = preg_replace('/<(em|i)\b[^>]*>(.*?)<\/(em|i)>/is', '*$2*', $html);
+    $html = preg_replace('/<a\b[^>]*href=["\']([^"\']*)["\'][^>]*>(.*?)<\/a>/is', '[$2]($1)', $html);
+
+    // 5. Lists
+    $html = preg_replace('/<li\b[^>]*>(.*?)<\/li>/is', "\n- $1", $html);
+    $html = preg_replace('/<\/(ul|ol)>/is', "\n\n", $html);
+
+    // 6. Paragraphs, breaks, blockquotes
+    $html = preg_replace('/<p\b[^>]*>(.*?)<\/p>/is', "\n\n$1\n\n", $html);
+    $html = preg_replace('/<br\s*\/?>/is', "\n", $html);
+    $html = preg_replace('/<blockquote\b[^>]*>(.*?)<\/blockquote>/is', "\n> $1\n", $html);
+
+    // 7. Strip remaining tags
+    $text = strip_tags($html);
     $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-    // Normalize excess blank lines
-    $text = preg_replace("/[\r\n]{3,}/", "\n\n", $text);
-    return trim($text);
+
+    // 8. Clean up whitespace
+    $lines = explode("\n", $text);
+    $cleanLines = [];
+    $prevBlank = false;
+    foreach ($lines as $line) {
+        $trimmed = trim($line);
+        if ($trimmed === '') {
+            if (!$prevBlank) {
+                $cleanLines[] = '';
+                $prevBlank = true;
+            }
+        } else {
+            $cleanLines[] = $trimmed;
+            $prevBlank = false;
+        }
+    }
+    return trim(implode("\n", $cleanLines));
+}
+
+function seo_fetch_live_route_html(string $route): string {
+    $port = 8000;
+    $url = "http://127.0.0.1:{$port}/" . ltrim($route, '/');
+    $ch = curl_init($url);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 3);
+    curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+    $html = curl_exec($ch);
+    $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    if ($code === 200 && $html) {
+        return $html;
+    }
+    return '';
+}
+
+function seo_html_to_markdown(string $html): string {
+    return seo_html_to_markdown_rich($html);
 }
 
 /**
@@ -1172,25 +1343,41 @@ function seo_generate_page_markdowns(string $rootDir, array $ctx): array {
     $homeMd .= "3. Approve the digital RIP proof in your customer dashboard.\n";
     $homeMd .= "4. Production runs within 24-48 hours with express nationwide tracking.\n";
 
-    seo_atomic_write($mdDir . '/home.md', $homeMd);
     seo_atomic_write($mdDir . '/index.md', $homeMd);
-    $created[] = 'home.md';
     $created[] = 'index.md';
+    if (file_exists($mdDir . '/home.md')) {
+        @unlink($mdDir . '/home.md');
+    }
 
-    // 2. About Markdown
-    $aboutMd = "# About OrderPrintex — Printing Facility & Prepress Studio\n\n";
-    $aboutMd .= "- **Canonical URL**: <" . seo_prod_url('about') . ">\n";
-    $aboutMd .= "- **Meta Description**: Learn about OrderPrintex: Delhi's leading commercial DTF and UV DTF printing studio with 10+ years of prepress expertise, serving 500+ brands across India.\n\n";
-    $aboutMd .= "## Our Operational Heritage\n\n";
-    $aboutMd .= "Founded with a mission to bring world-class digital garment and surface decoration technologies to Indian brands and print studios, OrderPrintex combines precision Japanese printheads, European TPU adhesives, and in-house prepress color calibration.\n\n";
-    $aboutMd .= "## Factory Metrics & Infrastructure\n\n";
-    $aboutMd .= "- **Heritage**: Over 10 years of prepress and textile printing experience.\n";
-    $aboutMd .= "- **Technology Focus**: Industrial DTF roll-to-roll and UV DTF cold transfers.\n";
-    $aboutMd .= "- **Prepress Guarantee**: Every customer file is manually audited for DPI, alpha channels, and color gamut before printing.\n";
-    $aboutMd .= "- **Pan-India Dispatch**: Daily shipments via Blue Dart, DTDC, Delhivery, and express cargo.\n";
-    $aboutMd .= "- **Facility Address**: " . $ctx['siteAddress'] . "\n";
+    // 2. About Markdown (Rich Live Page Extraction)
+    $aboutHtml = seo_fetch_live_route_html('about');
+    if ($aboutHtml && preg_match('/<\/header>(.*?)(?:<footer|\Z)/is', $aboutHtml, $m)) {
+        $aboutMd = "# About OrderPrintex — Commercial Printing Studio Delhi\n\n";
+        $aboutMd .= "- **Canonical URL**: <" . seo_prod_url('about') . ">\n";
+        $aboutMd .= "- **Meta Description**: Learn about OrderPrintex: Delhi's premier commercial DTF, UV DTF and garment printing studio with 10+ years of prepress expertise.\n";
+        $aboutMd .= "- **Facility Address**: " . $ctx['siteAddress'] . "\n";
+        $aboutMd .= "- **Contact**: " . $ctx['sitePhone'] . " | " . $ctx['siteEmail'] . "\n\n";
+        $aboutMd .= "---\n\n" . seo_html_to_markdown_rich($m[1]) . "\n\n";
+        $aboutMd .= "---\n\nPublished by [OrderPrintex Commercial Printing Studio](<" . seo_prod_url('') . ">).\n";
+    } else {
+        $aboutMd = "# About OrderPrintex — Printing Facility & Prepress Studio\n\n";
+        $aboutMd .= "- **Canonical URL**: <" . seo_prod_url('about') . ">\n";
+        $aboutMd .= "- **Meta Description**: Learn about OrderPrintex: Delhi's leading commercial DTF and UV DTF printing studio with 10+ years of prepress expertise, serving 500+ brands across India.\n\n";
+        $aboutMd .= "## Our Operational Heritage\n\n";
+        $aboutMd .= "Founded with a mission to bring world-class digital garment and surface decoration technologies to Indian brands and print studios, OrderPrintex combines precision Japanese printheads, European TPU adhesives, and in-house prepress color calibration.\n\n";
+        $aboutMd .= "## Factory Metrics & Infrastructure\n\n";
+        $aboutMd .= "- **Heritage**: Over 10 years of prepress and textile printing experience.\n";
+        $aboutMd .= "- **Technology Focus**: Industrial DTF roll-to-roll and UV DTF cold transfers.\n";
+        $aboutMd .= "- **Prepress Guarantee**: Every customer file is manually audited for DPI, alpha channels, and color gamut before printing.\n";
+        $aboutMd .= "- **Pan-India Dispatch**: Daily shipments via Blue Dart, DTDC, Delhivery, and express cargo.\n";
+        $aboutMd .= "- **Facility Address**: " . $ctx['siteAddress'] . "\n";
+    }
     seo_atomic_write($mdDir . '/about.md', $aboutMd);
+    seo_atomic_write($mdDir . '/page-about-us.md', $aboutMd);
+    seo_atomic_write($mdDir . '/about-us.md', $aboutMd);
     $created[] = 'about.md';
+    $created[] = 'page-about-us.md';
+    $created[] = 'about-us.md';
 
     // 3. Services Directory Markdown
     $servicesMd = "# Industrial Printing & Manufacturing Services | OrderPrintex\n\n";
@@ -1207,22 +1394,37 @@ function seo_generate_page_markdowns(string $rootDir, array $ctx): array {
     seo_atomic_write($mdDir . '/services.md', $servicesMd);
     $created[] = 'services.md';
 
-    // 4-7. Individual Services Markdowns (both services-{slug}.md and {slug}.md)
+    // 4-7. Individual Services Markdowns (both services-{slug}.md and {slug}.md) — Rich Full-Page Extraction
     foreach ($ctx['services'] as $srv) {
         $slug = seo_safe_slug($srv['slug']);
         $sFile = 'services-' . $slug . '.md';
         $aliasFile = $slug . '.md';
-        $sMd = "# {$srv['title']} | OrderPrintex\n\n";
-        $sMd .= "- **Canonical URL**: <" . seo_prod_service_url($slug) . ">\n";
-        $desc = !empty($srv['full_description']) ? strip_tags($srv['full_description']) : (!empty($srv['short_description']) ? strip_tags($srv['short_description']) : 'Commercial printing service.');
-        $sMd .= "- **Description**: {$desc}\n\n";
-        $sMd .= "## Service Specifications & Technical Capabilities\n\n";
-        $sMd .= "- **Turnaround**: 24-48 Hours standard.\n";
-        $sMd .= "- **File Formats**: 300 DPI Transparent PNG, vector PDF, AI, PSD.\n";
-        $sMd .= "- **Quality Standard**: OEKO-TEX certified inks, 1440x2880 DPI resolution.\n";
-        $sMd .= "- **Production Hub**: " . $ctx['siteAddress'] . "\n\n";
-        $sMd .= "## Direct Quote Request\n\n";
-        $sMd .= "Request a commercial quote for {$srv['title']} at <" . seo_prod_url('get-quote') . ">.\n";
+        $canonicalUrl = seo_prod_service_url($slug);
+        
+        $html = seo_fetch_live_route_html('services/' . $slug);
+        if ($html && preg_match('/<\/header>(.*?)(?:<footer|\Z)/is', $html, $m)) {
+            $bodyMd = seo_html_to_markdown_rich($m[1]);
+            $sMd = "# {$srv['title']} | OrderPrintex\n\n";
+            $sMd .= "- **Canonical URL**: <{$canonicalUrl}>\n";
+            $sMd .= "- **Meta Description**: " . (!empty($srv['short_description']) ? strip_tags($srv['short_description']) : 'Commercial printing services in Delhi.') . "\n";
+            $sMd .= "- **Operating Facility**: " . $ctx['siteAddress'] . "\n";
+            $sMd .= "- **Direct Hotline**: " . $ctx['sitePhone'] . " | " . $ctx['siteEmail'] . "\n\n";
+            $sMd .= "---\n\n";
+            $sMd .= $bodyMd . "\n\n";
+            $sMd .= "---\n\nPublished by [OrderPrintex Commercial Printing Studio](<" . seo_prod_url('') . ">).\n";
+        } else {
+            $desc = !empty($srv['full_description']) ? strip_tags($srv['full_description']) : (!empty($srv['short_description']) ? strip_tags($srv['short_description']) : 'Commercial printing service.');
+            $sMd = "# {$srv['title']} | OrderPrintex\n\n";
+            $sMd .= "- **Canonical URL**: <{$canonicalUrl}>\n";
+            $sMd .= "- **Description**: {$desc}\n\n";
+            $sMd .= "## Service Specifications & Technical Capabilities\n\n";
+            $sMd .= "- **Turnaround**: 24-48 Hours standard.\n";
+            $sMd .= "- **File Formats**: 300 DPI Transparent PNG, vector PDF, AI, PSD.\n";
+            $sMd .= "- **Quality Standard**: OEKO-TEX certified inks, 1440x2880 DPI resolution.\n";
+            $sMd .= "- **Production Hub**: " . $ctx['siteAddress'] . "\n\n";
+            $sMd .= "## Direct Quote Request\n\n";
+            $sMd .= "Request a commercial quote for {$srv['title']} at <" . seo_prod_url('get-quote') . ">.\n";
+        }
         
         seo_atomic_write($mdDir . '/' . $sFile, $sMd);
         seo_atomic_write($mdDir . '/' . $aliasFile, $sMd);
@@ -1251,32 +1453,51 @@ function seo_generate_page_markdowns(string $rootDir, array $ctx): array {
     seo_atomic_write($mdDir . '/products.md', $prodCatalogMd);
     $created[] = 'products.md';
 
-    // 9. Pricing Markdown
-    $pricingMd = "# Trade Pricing & Volume Discount Tiers | OrderPrintex\n\n";
-    $pricingMd .= "- **Canonical URL**: <" . seo_prod_url('pricing') . ">\n";
-    $pricingMd .= "- **Meta Description**: Transparent commercial pricing for DTF gang sheets, UV decals, and apparel. Wholesale discount tiers for brands, screen printers, and volume resellers.\n\n";
-    $pricingMd .= "## B2B Commercial Pricing Structure\n\n";
-    $pricingMd .= "OrderPrintex offers transparent per-meter and per-unit tiered pricing. As print volume increases, per-unit rates decrease significantly.\n\n";
-    $pricingMd .= "### DTF Transfer Rolls (22-Inch Width)\n";
-    $pricingMd .= "- **1 to 5 Linear Meters**: Standard retail/sample tier.\n";
-    $pricingMd .= "- **6 to 20 Linear Meters**: Brand & studio discount tier (10% - 15% off).\n";
-    $pricingMd .= "- **21 to 50 Linear Meters**: Bulk trade tier (20% - 25% off).\n";
-    $pricingMd .= "- **50+ Linear Meters**: Master wholesale roll pricing (up to 35% off).\n\n";
-    $pricingMd .= "### Quotation Details\n";
-    $pricingMd .= "- All invoices comply with 18% GST.\n";
-    $pricingMd .= "- Transparent linear yield calculations with zero hidden plate or setup charges.\n";
+    // 9. Pricing Markdown (Rich Live Page Extraction)
+    $pricingHtml = seo_fetch_live_route_html('pricing');
+    if ($pricingHtml && preg_match('/<\/header>(.*?)(?:<footer|\Z)/is', $pricingHtml, $m)) {
+        $pricingMd = "# Trade Pricing & Volume Discount Tiers | OrderPrintex\n\n";
+        $pricingMd .= "- **Canonical URL**: <" . seo_prod_url('pricing') . ">\n";
+        $pricingMd .= "- **Meta Description**: Transparent commercial pricing for DTF gang sheets, UV decals, and apparel. Wholesale discount tiers for brands, screen printers, and volume resellers.\n";
+        $pricingMd .= "- **Facility**: " . $ctx['siteAddress'] . "\n\n";
+        $pricingMd .= "---\n\n" . seo_html_to_markdown_rich($m[1]) . "\n\n";
+        $pricingMd .= "---\n\nPublished by [OrderPrintex Commercial Printing Studio](<" . seo_prod_url('') . ">).\n";
+    } else {
+        $pricingMd = "# Trade Pricing & Volume Discount Tiers | OrderPrintex\n\n";
+        $pricingMd .= "- **Canonical URL**: <" . seo_prod_url('pricing') . ">\n";
+        $pricingMd .= "- **Meta Description**: Transparent commercial pricing for DTF gang sheets, UV decals, and apparel. Wholesale discount tiers for brands, screen printers, and volume resellers.\n\n";
+        $pricingMd .= "## B2B Commercial Pricing Structure\n\n";
+        $pricingMd .= "OrderPrintex offers transparent per-meter and per-unit tiered pricing. As print volume increases, per-unit rates decrease significantly.\n\n";
+        $pricingMd .= "### DTF Transfer Rolls (22-Inch Width)\n";
+        $pricingMd .= "- **1 to 5 Linear Meters**: Standard retail/sample tier.\n";
+        $pricingMd .= "- **6 to 20 Linear Meters**: Brand & studio discount tier (10% - 15% off).\n";
+        $pricingMd .= "- **21 to 50 Linear Meters**: Bulk trade tier (20% - 25% off).\n";
+        $pricingMd .= "- **50+ Linear Meters**: Master wholesale roll pricing (up to 35% off).\n\n";
+        $pricingMd .= "### Quotation Details\n";
+        $pricingMd .= "- All invoices comply with 18% GST.\n";
+        $pricingMd .= "- Transparent linear yield calculations with zero hidden plate or setup charges.\n";
+    }
     seo_atomic_write($mdDir . '/pricing.md', $pricingMd);
     $created[] = 'pricing.md';
 
     // 10. Gallery Markdown
-    $galleryMd = "# Production Portfolio & Specimen Gallery | OrderPrintex\n\n";
-    $galleryMd .= "- **Canonical URL**: <" . seo_prod_url('gallery') . ">\n";
-    $galleryMd .= "- **Meta Description**: High-resolution photographs of commercial production runs: DTF prints on dark garments, UV DTF on glassware, luxury unboxing packaging, and merchandise.\n\n";
-    $galleryMd .= "## Showcase Specimens\n\n";
-    foreach ($ctx['portfolioItems'] as $item) {
-        $galleryMd .= "### {$item['title']} (" . strtoupper($item['category']) . ")\n";
-        $galleryMd .= "- **Description**: {$item['description']}\n";
-        $galleryMd .= "- **Image Asset**: <" . seo_prod_url($item['image_url']) . ">\n\n";
+    $galleryHtml = seo_fetch_live_route_html('gallery');
+    if ($galleryHtml && preg_match('/<\/header>(.*?)(?:<footer|\Z)/is', $galleryHtml, $m)) {
+        $galleryMd = "# Production Portfolio & Specimen Gallery | OrderPrintex\n\n";
+        $galleryMd .= "- **Canonical URL**: <" . seo_prod_url('gallery') . ">\n";
+        $galleryMd .= "- **Meta Description**: High-resolution photographs of commercial production runs: DTF prints on dark garments, UV DTF on glassware, luxury unboxing packaging, and merchandise.\n\n";
+        $galleryMd .= "---\n\n" . seo_html_to_markdown_rich($m[1]) . "\n\n";
+        $galleryMd .= "---\n\nPublished by [OrderPrintex Commercial Printing Studio](<" . seo_prod_url('') . ">).\n";
+    } else {
+        $galleryMd = "# Production Portfolio & Specimen Gallery | OrderPrintex\n\n";
+        $galleryMd .= "- **Canonical URL**: <" . seo_prod_url('gallery') . ">\n";
+        $galleryMd .= "- **Meta Description**: High-resolution photographs of commercial production runs: DTF prints on dark garments, UV DTF on glassware, luxury unboxing packaging, and merchandise.\n\n";
+        $galleryMd .= "## Showcase Specimens\n\n";
+        foreach ($ctx['portfolioItems'] as $item) {
+            $galleryMd .= "### {$item['title']} (" . strtoupper($item['category']) . ")\n";
+            $galleryMd .= "- **Description**: {$item['description']}\n";
+            $galleryMd .= "- **Image Asset**: <" . seo_prod_url($item['image_url']) . ">\n\n";
+        }
     }
     seo_atomic_write($mdDir . '/gallery.md', $galleryMd);
     $created[] = 'gallery.md';
@@ -1295,21 +1516,54 @@ function seo_generate_page_markdowns(string $rootDir, array $ctx): array {
     seo_atomic_write($mdDir . '/blog.md', $blogMd);
     $created[] = 'blog.md';
 
-    // 12. FAQ Markdown
-    $faqMd = "# Frequently Asked Questions | OrderPrintex\n\n";
-    $faqMd .= "- **Canonical URL**: <" . seo_prod_url('faq') . ">\n";
-    $faqMd .= "- **Meta Description**: Comprehensive answers covering artwork upload formats, DTF press settings, wash care instructions, UV DTF adhesion, minimum order quantities, and turnaround.\n\n";
-    $faqMd .= "## Knowledge Base Q&As\n\n";
-    foreach ($ctx['faqs'] as $idx => $f) {
-        $num = $idx + 1;
-        $faqMd .= "### Q{$num}. [{$f['category']}] {$f['question']}\n\n";
-        $faqMd .= "{$f['answer']}\n\n";
+    // 12. FAQ Markdown (Rich Live Page Extraction with All Technical Q&As)
+    $faqHtml = seo_fetch_live_route_html('faq');
+    if ($faqHtml && preg_match('/<\/header>(.*?)(?:<footer|\Z)/is', $faqHtml, $m)) {
+        $faqMd = "# Frequently Asked Questions & Technical Guides | OrderPrintex\n\n";
+        $faqMd .= "- **Canonical URL**: <" . seo_prod_url('faq') . ">\n";
+        $faqMd .= "- **Meta Description**: Comprehensive answers covering artwork upload formats, DTF press settings, wash care instructions, UV DTF adhesion, minimum order quantities, and turnaround.\n\n";
+        $faqMd .= "---\n\n" . seo_html_to_markdown_rich($m[1]) . "\n\n";
+        $faqMd .= "---\n\nPublished by [OrderPrintex Commercial Printing Studio](<" . seo_prod_url('') . ">).\n";
+    } else {
+        $faqMd = "# Frequently Asked Questions | OrderPrintex\n\n";
+        $faqMd .= "- **Canonical URL**: <" . seo_prod_url('faq') . ">\n";
+        $faqMd .= "- **Meta Description**: Comprehensive answers covering artwork upload formats, DTF press settings, wash care instructions, UV DTF adhesion, minimum order quantities, and turnaround.\n\n";
+        $faqMd .= "## Knowledge Base Q&As\n\n";
+        foreach ($ctx['faqs'] as $idx => $f) {
+            $num = $idx + 1;
+            $faqMd .= "### Q{$num}. [{$f['category']}] {$f['question']}\n\n";
+            $faqMd .= "{$f['answer']}\n\n";
+        }
     }
     seo_atomic_write($mdDir . '/faq.md', $faqMd);
     $created[] = 'faq.md';
 
-    // 13. Contact Markdown
-    $contactMd = "# Contact & Factory Location | OrderPrintex\n\n";
+    // 13. Contact Markdown (Rich Live Page Extraction)
+    $contactHtml = seo_fetch_live_route_html('contact');
+    if ($contactHtml && preg_match('/<\/header>(.*?)(?:<footer|\Z)/is', $contactHtml, $m)) {
+        $contactMd = "# Contact & Factory Location | OrderPrintex Delhi\n\n";
+        $contactMd .= "- **Canonical URL**: <" . seo_prod_url('contact') . ">\n";
+        $contactMd .= "- **Meta Description**: Get in touch with our New Delhi printing facility. Phone, WhatsApp, email, business hours, and directions to Pankha Road, Sitapuri Part 1.\n";
+        $contactMd .= "- **Operating Headquarters**: " . $ctx['siteAddress'] . "\n";
+        $contactMd .= "- **Phone / WhatsApp**: " . $ctx['sitePhone'] . " | " . $ctx['siteEmail'] . "\n\n";
+        $contactMd .= "---\n\n" . seo_html_to_markdown_rich($m[1]) . "\n\n";
+        $contactMd .= "---\n\nPublished by [OrderPrintex Commercial Printing Studio](<" . seo_prod_url('') . ">).\n";
+    } else {
+        $contactMd = "# Contact & Factory Location | OrderPrintex\n\n";
+        $contactMd .= "- **Canonical URL**: <" . seo_prod_url('contact') . ">\n";
+        $contactMd .= "- **Meta Description**: Get in touch with our New Delhi printing facility. Phone, WhatsApp, email, business hours, and directions to Pankha Road, Sitapuri Part 1.\n\n";
+        $contactMd .= "## Manufacturing Facility & Direct Channels\n\n";
+        $contactMd .= "- **Company Name**: " . $ctx['siteName'] . "\n";
+        $contactMd .= "- **Address**: " . $ctx['siteAddress'] . "\n";
+        $contactMd .= "- **Phone / WhatsApp**: " . $ctx['sitePhone'] . " (<https://wa.me/919354028199>)\n";
+        $contactMd .= "- **Email**: " . $ctx['siteEmail'] . "\n";
+        $contactMd .= "- **Working Hours**: " . $ctx['siteHours'] . "\n";
+        $contactMd .= "- **Coordinates**: 28.6180° N, 77.0805° E (Near 40 Feet Road, Pankha Road, Sitapuri Part 1, Rani Bagh, Delhi 110059)\n";
+    }
+    seo_atomic_write($mdDir . '/contact.md', $contactMd);
+    seo_atomic_write($mdDir . '/page-contact.md', $contactMd);
+    $created[] = 'contact.md';
+    $created[] = 'page-contact.md';
     $contactMd .= "- **Canonical URL**: <" . seo_prod_url('contact') . ">\n";
     $contactMd .= "- **Meta Description**: Get in touch with our New Delhi printing facility. Phone, WhatsApp, email, business hours, and directions to Pankha Road, Sitapuri Part 1.\n\n";
     $contactMd .= "## Manufacturing Facility & Direct Channels\n\n";
@@ -1509,7 +1763,7 @@ function seo_generate_page_markdowns(string $rootDir, array $ctx): array {
         seo_atomic_write($mdDir . '/' . $spFile, $spMd);
         $created[] = $spFile;
         // Also write direct clean alias if not already a core file
-        if (!in_array($spSlug . '.md', ['about.md', 'contact.md', 'products.md', 'services.md', 'blog.md', 'faq.md', 'pricing.md', 'gallery.md', 'get-quote.md', 'home.md', 'index.md'], true)) {
+        if (!in_array($spSlug . '.md', ['about.md', 'contact.md', 'products.md', 'services.md', 'blog.md', 'faq.md', 'pricing.md', 'gallery.md', 'get-quote.md', 'index.md'], true)) {
             seo_atomic_write($mdDir . '/' . $spSlug . '.md', $spMd);
             $created[] = $spSlug . '.md';
         }
@@ -1760,7 +2014,6 @@ function seo_sync_all(): array {
             ['loc' => seo_prod_url('products'),     'lastmod' => $today, 'changefreq' => 'daily',   'priority' => '0.95'],
             ['loc' => seo_prod_url('services'),     'lastmod' => $today, 'changefreq' => 'weekly',  'priority' => '0.95'],
             ['loc' => seo_prod_url('pricing'),      'lastmod' => $today, 'changefreq' => 'weekly',  'priority' => '0.90'],
-            ['loc' => seo_prod_url('get-quote'),    'lastmod' => $today, 'changefreq' => 'weekly',  'priority' => '0.90'],
             ['loc' => seo_prod_url('gallery'),      'lastmod' => $today, 'changefreq' => 'weekly',  'priority' => '0.85'],
             ['loc' => seo_prod_url('blog'),         'lastmod' => $today, 'changefreq' => 'daily',   'priority' => '0.90'],
             ['loc' => seo_prod_url('about'),        'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.85'],
@@ -1890,7 +2143,7 @@ function seo_sync_all(): array {
         $llms .= "This file indexes official published pages and their plain Markdown versions on OrderPrintex, providing structured access for AI and LLM assistants.\n\n";
 
         $llms .= "## Home\n";
-        $llms .= "- [OrderPrintex Home](https://orderprintex.com/) ([Markdown](https://orderprintex.com/home.md)) - Commercial printing studio homepage introducing DTF transfers, product catalog, and order workflow.\n\n";
+        $llms .= "- [OrderPrintex Home](https://orderprintex.com/) - Commercial printing studio homepage introducing DTF transfers, product catalog, and order workflow.\n\n";
 
         $llms .= "## Company\n";
         $llms .= "- [About Us](https://orderprintex.com/about) ([Markdown](https://orderprintex.com/about.md)) - Background on OrderPrintex, manufacturing infrastructure, printing capabilities, and company profile.\n";
@@ -2219,8 +2472,8 @@ function seo_sync_all(): array {
         $schemaTmp = $rootDir . '/schema.json.tmp';
         file_put_contents($schemaTmp, $schemaJson, LOCK_EX);
         if (file_exists($schemaTmp)) {
-            @unlink($schemaPath);
-            rename($schemaTmp, $schemaPath);
+            @copy($schemaTmp, $schemaPath);
+            @unlink($schemaTmp);
         }
 
         // -------------------------------------------------------------

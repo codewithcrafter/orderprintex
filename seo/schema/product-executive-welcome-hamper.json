@@ -90,11 +90,34 @@
             }
         },
         {
+            "@type": "WebPage",
+            "@id": "http://localhost/OrderPrintex/product/executive-welcome-hamper#webpage",
+            "url": "http://localhost/OrderPrintex/product/executive-welcome-hamper",
+            "name": "Corporate Welcome Gift Kit | OrderPrintex",
+            "description": "A ready gift set with branded items for new joiners and clients, packed neatly.",
+            "isPartOf": {
+                "@id": "http://localhost/OrderPrintex/#website"
+            },
+            "about": {
+                "@id": "http://localhost/OrderPrintex/#organization"
+            },
+            "breadcrumb": {
+                "@id": "http://localhost/OrderPrintex/product/executive-welcome-hamper#breadcrumb"
+            },
+            "mainEntity": {
+                "@id": "http://localhost/OrderPrintex/product/executive-welcome-hamper#product"
+            }
+        },
+        {
             "@type": "Product",
             "@id": "http://localhost/OrderPrintex/product/executive-welcome-hamper#product",
             "name": "Corporate Welcome Gift Kit",
+            "url": "http://localhost/OrderPrintex/product/executive-welcome-hamper",
+            "mainEntityOfPage": {
+                "@id": "http://localhost/OrderPrintex/product/executive-welcome-hamper#webpage"
+            },
             "image": [
-                "http://localhost/OrderPrintex/assets/images/branding_stationery.jpg"
+                "http://localhost/OrderPrintex/assets/images/corporate_swag_kit.jpg"
             ],
             "description": "A ready gift set with branded items for new joiners and clients, packed neatly.",
             "sku": "HMP-001",

@@ -7,7 +7,7 @@ Website: https://orderprintex.com/
 This file indexes official published pages and their plain Markdown versions on OrderPrintex, providing structured access for AI and LLM assistants.
 
 ## Home
-- [OrderPrintex Home](https://orderprintex.com/) ([Markdown](https://orderprintex.com/home.md)) - Commercial printing studio homepage introducing DTF transfers, product catalog, and order workflow.
+- [OrderPrintex Home](https://orderprintex.com/) - Commercial printing studio homepage introducing DTF transfers, product catalog, and order workflow.
 
 ## Company
 - [About Us](https://orderprintex.com/about) ([Markdown](https://orderprintex.com/about.md)) - Background on OrderPrintex, manufacturing infrastructure, printing capabilities, and company profile.

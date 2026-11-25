@@ -11,11 +11,12 @@
 - **[Packaging & Boxes](<https://orderprintex.com/product/category/packaging>)**: Custom rigid and corrugated shipping mailer boxes
 - **[Custom Stickers](<https://orderprintex.com/product/category/custom-stickers>)**: Holographic, die-cut, and vinyl labels
 - **[Custom Stationery](<https://orderprintex.com/product/category/custom-stationery>)**: Bookmarks, flyers, brochures, and business cards
+- **[Automated Test Category](<https://orderprintex.com/product/category/automated-test-category>)**: Created by automated test runner to verify full-width layout.
 
 ## Products Directory
 
 ### [DTF Gang Sheet (22" Wide)](<https://orderprintex.com/product/custom-dtf-gang-sheet>)
-- **SKU**: `DTF-001` | **Category**: Printing | **Base Price**: ₹249.00
+- **SKU**: `OP-PRD-1` | **Category**: Printing | **Base Price**: ₹249.00
 - **Summary**: Ready-to-press transfers with bright color and a soft feel. Works on cotton, polyester and blends.
 
 ### [3D Gloss UV DTF Decal Sheet](<https://orderprintex.com/product/custom-uv-dtf-decal-sheet>)

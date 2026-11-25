@@ -80,7 +80,7 @@ require_once __DIR__ . '/../includes/header.php';
 
               <div class="product-pricing-row" style="margin-top:auto; padding-top:0.75rem; border-top:1px solid #28221b; display:flex; justify-content:space-between; align-items:baseline;">
                 <div class="product-price-box">
-                  <span class="price-val" style="color:#FFD76A; font-weight:800; font-size:1.15rem;"><?= e($p['starting_price'] ?? '₹249') ?></span>
+                  <span class="price-val" style="color:#FFD76A; font-weight:800; font-size:1.15rem;"><?= format_product_price($p['starting_price']) ?></span>
                   <span class="price-unit" style="color:#B8B1A3; font-size:0.8rem;"><?= e($p['price_unit'] ?? '') ?></span>
                 </div>
                 <?php if (!empty($p['min_order'])): ?>
@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     </h3>
                     <div class="product-pricing-row" style="margin-top:auto; padding-top:0.75rem; border-top:1px solid #28221b; display:flex; justify-content:space-between; align-items:baseline;">
                       <div class="product-price-box">
-                        <span class="price-val" style="color:#FFD76A; font-weight:800; font-size:1.15rem;">${p.starting_price}</span>
+                        <span class="price-val" style="color:#FFD76A; font-weight:800; font-size:1.15rem;">${p.starting_price.toString().startsWith('₹') ? p.starting_price : '₹' + parseFloat(p.starting_price).toFixed(parseFloat(p.starting_price) % 1 === 0 ? 0 : 2)}</span>
                         <span class="price-unit" style="color:#B8B1A3; font-size:0.8rem;">${p.price_unit}</span>
                       </div>
                       <span class="product-min-order" style="font-size:0.75rem; color:#B8B1A3;">${p.min_order}</span>

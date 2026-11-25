@@ -54,7 +54,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['action'])) {
         $imageUrl = null;
         if ($hasImageCol) {
             if (!empty($_FILES['category_image']['name'])) {
-                $uploadResult = handle_file_upload($_FILES['category_image']);
+                $uploadResult = handle_file_upload($_FILES['category_image'], UPLOADS_PATH, ['jpg', 'jpeg', 'png', 'webp']);
                 if ($uploadResult['success']) {
                     $imageUrl = $uploadResult['file_path'];
                 }

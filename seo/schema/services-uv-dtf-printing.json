@@ -93,24 +93,33 @@
             "@type": "WebPage",
             "@id": "http://localhost/OrderPrintex/services/uv-dtf-printing#webpage",
             "url": "http://localhost/OrderPrintex/services/uv-dtf-printing",
-            "name": "2. UV DTF Printing - A Popular Choice | OrderPrintex",
+            "name": "UV DTF Printing Services in Delhi | OrderPrintex",
             "description": "Industrial-grade UV-cured transfer decals for glass, metal, wood, and acrylic.",
             "isPartOf": {
                 "@id": "http://localhost/OrderPrintex/#website"
             },
+            "about": {
+                "@id": "http://localhost/OrderPrintex/#organization"
+            },
             "breadcrumb": {
                 "@id": "http://localhost/OrderPrintex/services/uv-dtf-printing#breadcrumb"
+            },
+            "mainEntity": {
+                "@id": "http://localhost/OrderPrintex/services/uv-dtf-printing#service"
             }
         },
         {
             "@type": "Service",
             "@id": "http://localhost/OrderPrintex/services/uv-dtf-printing#service",
-            "name": "2. UV DTF Printing - A Popular Choice",
+            "name": "UV DTF Printing Services in Delhi",
             "url": "http://localhost/OrderPrintex/services/uv-dtf-printing",
+            "mainEntityOfPage": {
+                "@id": "http://localhost/OrderPrintex/services/uv-dtf-printing#webpage"
+            },
             "serviceType": "UV DTF Decal & Sticker Printing",
             "description": "Industrial-grade UV-cured transfer decals for glass, metal, wood, and acrylic.",
             "provider": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "http://localhost/OrderPrintex/#localbusiness"
             },
             "areaServed": {
                 "@type": "Country",
@@ -137,7 +146,7 @@
                 {
                     "@type": "ListItem",
                     "position": 3,
-                    "name": "2. UV DTF Printing - A Popular Choice",
+                    "name": "UV DTF Printing Services in Delhi",
                     "item": "http://localhost/OrderPrintex/services/uv-dtf-printing"
                 }
             ]
@@ -146,7 +155,7 @@
             "@type": "FAQPage",
             "@id": "http://localhost/OrderPrintex/services/uv-dtf-printing#faqpage",
             "url": "http://localhost/OrderPrintex/services/uv-dtf-printing",
-            "name": "2. UV DTF Printing - A Popular Choice FAQs",
+            "name": "UV DTF Printing Services in Delhi FAQs",
             "mainEntity": [
                 {
                     "@type": "Question",

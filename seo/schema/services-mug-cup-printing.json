@@ -93,30 +93,39 @@
             "@type": "WebPage",
             "@id": "http://localhost/OrderPrintex/services/mug-cup-printing#webpage",
             "url": "http://localhost/OrderPrintex/services/mug-cup-printing",
-            "name": "Custom Mug & Cup Printing Studio | OrderPrintex",
+            "name": "Custom Mug & Cup Printing in Delhi | OrderPrintex",
             "description": "Full-color ceramic coffee mugs, stainless steel tumblers, travel cups, and enamel mugs with high-gloss sublimation and rotary UV printing. Microwave safe, dishwasher safe, and ideal for corporate gifting.",
             "isPartOf": {
                 "@id": "http://localhost/OrderPrintex/#website"
             },
+            "about": {
+                "@id": "http://localhost/OrderPrintex/#organization"
+            },
             "breadcrumb": {
                 "@id": "http://localhost/OrderPrintex/services/mug-cup-printing#breadcrumb"
+            },
+            "mainEntity": {
+                "@id": "http://localhost/OrderPrintex/services/mug-cup-printing#service"
             }
         },
         {
             "@type": "Service",
             "@id": "http://localhost/OrderPrintex/services/mug-cup-printing#service",
-            "name": "Custom Mug & Cup Printing Studio",
+            "name": "Custom Mug & Cup Printing in Delhi",
             "url": "http://localhost/OrderPrintex/services/mug-cup-printing",
+            "mainEntityOfPage": {
+                "@id": "http://localhost/OrderPrintex/services/mug-cup-printing#webpage"
+            },
             "serviceType": "Custom Mug & Drinkware Printing",
             "description": "Full-color ceramic coffee mugs, stainless steel tumblers, travel cups, and enamel mugs with high-gloss sublimation and rotary UV printing. Microwave safe, dishwasher safe, and ideal for corporate gifting.",
             "provider": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "http://localhost/OrderPrintex/#localbusiness"
             },
             "areaServed": {
                 "@type": "Country",
                 "name": "India"
             },
-            "image": "http://localhost/OrderPrintex/assets/images/corporate_merch_box.jpg"
+            "image": "http://localhost/OrderPrintex/assets/images/uv_dtf_drinkware.jpg"
         },
         {
             "@type": "BreadcrumbList",
@@ -137,7 +146,7 @@
                 {
                     "@type": "ListItem",
                     "position": 3,
-                    "name": "Custom Mug & Cup Printing Studio",
+                    "name": "Custom Mug & Cup Printing in Delhi",
                     "item": "http://localhost/OrderPrintex/services/mug-cup-printing"
                 }
             ]
@@ -146,7 +155,7 @@
             "@type": "FAQPage",
             "@id": "http://localhost/OrderPrintex/services/mug-cup-printing#faqpage",
             "url": "http://localhost/OrderPrintex/services/mug-cup-printing",
-            "name": "Custom Mug & Cup Printing Studio FAQs",
+            "name": "Custom Mug & Cup Printing in Delhi FAQs",
             "mainEntity": [
                 {
                     "@type": "Question",

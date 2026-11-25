@@ -90,11 +90,34 @@
             }
         },
         {
+            "@type": "WebPage",
+            "@id": "http://localhost/OrderPrintex/product/thermal-sipper-bottle#webpage",
+            "url": "http://localhost/OrderPrintex/product/thermal-sipper-bottle",
+            "name": "Custom Steel Thermal Bottle (750 ml) | OrderPrintex",
+            "description": "A double-wall steel bottle with your logo printed on it. Good for gifts and team kits.",
+            "isPartOf": {
+                "@id": "http://localhost/OrderPrintex/#website"
+            },
+            "about": {
+                "@id": "http://localhost/OrderPrintex/#organization"
+            },
+            "breadcrumb": {
+                "@id": "http://localhost/OrderPrintex/product/thermal-sipper-bottle#breadcrumb"
+            },
+            "mainEntity": {
+                "@id": "http://localhost/OrderPrintex/product/thermal-sipper-bottle#product"
+            }
+        },
+        {
             "@type": "Product",
             "@id": "http://localhost/OrderPrintex/product/thermal-sipper-bottle#product",
             "name": "Custom Steel Thermal Bottle (750 ml)",
+            "url": "http://localhost/OrderPrintex/product/thermal-sipper-bottle",
+            "mainEntityOfPage": {
+                "@id": "http://localhost/OrderPrintex/product/thermal-sipper-bottle#webpage"
+            },
             "image": [
-                "http://localhost/OrderPrintex/assets/images/corporate_swag_kit.jpg"
+                "http://localhost/OrderPrintex/assets/images/uv_dtf_drinkware.jpg"
             ],
             "description": "A double-wall steel bottle with your logo printed on it. Good for gifts and team kits.",
             "sku": "BTL-001",

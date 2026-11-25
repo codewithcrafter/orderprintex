@@ -93,24 +93,33 @@
             "@type": "WebPage",
             "@id": "http://localhost/OrderPrintex/services/uv-printing#webpage",
             "url": "http://localhost/OrderPrintex/services/uv-printing",
-            "name": "Direct UV Flatbed Printing Services | OrderPrintex",
+            "name": "Direct Flatbed UV Printing Services | OrderPrintex",
             "description": "Industrial direct UV flatbed printing on rigid surfaces including acrylic, wood, glass, metal, leather, and foam boards. High-precision CMYK + White + Varnish printing with instant UV LED curing and tactile embossed textures.",
             "isPartOf": {
                 "@id": "http://localhost/OrderPrintex/#website"
             },
+            "about": {
+                "@id": "http://localhost/OrderPrintex/#organization"
+            },
             "breadcrumb": {
                 "@id": "http://localhost/OrderPrintex/services/uv-printing#breadcrumb"
+            },
+            "mainEntity": {
+                "@id": "http://localhost/OrderPrintex/services/uv-printing#service"
             }
         },
         {
             "@type": "Service",
             "@id": "http://localhost/OrderPrintex/services/uv-printing#service",
-            "name": "Direct UV Flatbed Printing Services",
+            "name": "Direct Flatbed UV Printing Services",
             "url": "http://localhost/OrderPrintex/services/uv-printing",
+            "mainEntityOfPage": {
+                "@id": "http://localhost/OrderPrintex/services/uv-printing#webpage"
+            },
             "serviceType": "Direct UV Flatbed Printing",
             "description": "Industrial direct UV flatbed printing on rigid surfaces including acrylic, wood, glass, metal, leather, and foam boards. High-precision CMYK + White + Varnish printing with instant UV LED curing and tactile embossed textures.",
             "provider": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "http://localhost/OrderPrintex/#localbusiness"
             },
             "areaServed": {
                 "@type": "Country",
@@ -137,7 +146,7 @@
                 {
                     "@type": "ListItem",
                     "position": 3,
-                    "name": "Direct UV Flatbed Printing Services",
+                    "name": "Direct Flatbed UV Printing Services",
                     "item": "http://localhost/OrderPrintex/services/uv-printing"
                 }
             ]
@@ -146,7 +155,7 @@
             "@type": "FAQPage",
             "@id": "http://localhost/OrderPrintex/services/uv-printing#faqpage",
             "url": "http://localhost/OrderPrintex/services/uv-printing",
-            "name": "Direct UV Flatbed Printing Services FAQs",
+            "name": "Direct Flatbed UV Printing Services FAQs",
             "mainEntity": [
                 {
                     "@type": "Question",

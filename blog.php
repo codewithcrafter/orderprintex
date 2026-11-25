@@ -245,10 +245,10 @@ require_once __DIR__ . '/includes/header.php';
       Send us your design and our team will check the lines, colors and background for free. There’s no obligation to order.
     </p>
     <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
-      <a href="<?= url('get-quote') ?>" class="btn btn-primary btn-lg">
+      <a href="<?= url('contact') ?>" class="btn btn-primary btn-lg">
         <span>Upload Your Design</span> &rarr;
       </a>
-      <a href="<?= url('products/') ?>" class="btn btn-navy btn-lg">
+      <a href="<?= url('products') ?>" class="btn btn-navy btn-lg">
         <span>See Our Products</span>
       </a>
     </div>
