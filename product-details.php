@@ -49,6 +49,9 @@ if (!$product) {
 
 $productId = (int)($product['id'] ?? 1);
 
+// "Price on Request" lead mode: site shows On Request, schema keeps the starting price
+$priceOnRequest = !empty($product['price_on_request']);
+
 // Standardize SKU safely to prevent undefined array key warnings
 $productSku = trim($product['sku'] ?? '');
 if ($productSku === '') {
@@ -315,6 +318,42 @@ foreach ($supplementalImages as $sImg) {
           <?= e($product['short_desc']) ?>
         </p>
 
+        <?php if ($priceOnRequest): ?>
+        <!-- Price on Request (Lead Mode) -->
+        <style>
+          .por-card{display:block;text-decoration:none;cursor:pointer;transition:border-color .2s,transform .2s;position:relative;margin-bottom:1.5rem;padding:1.25rem 1.4rem;border:1px solid #5a4823;border-radius:12px;background:linear-gradient(135deg,rgba(212,175,55,.12) 0%,rgba(24,24,24,.9) 55%);box-shadow:0 6px 22px rgba(0,0,0,.55);overflow:hidden}
+          .por-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#FFD76A,#B8902B)}
+          .por-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+          .por-eyebrow{font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#D4AF37;margin-bottom:.2rem}
+          .por-title{font-size:clamp(1.5rem,2.4vw,1.9rem);font-weight:800;color:#FFD76A;line-height:1.15;white-space:nowrap}
+          .por-card:hover{border-color:#D4AF37;transform:translateY(-1px)}
+          .por-cta{display:inline-flex;align-items:center;padding:.6rem 1.1rem;border-radius:8px;background:linear-gradient(135deg,#FFD76A,#C9A23A);color:#111;font-weight:800;font-size:.9rem;white-space:nowrap}
+          .por-note{font-size:.85rem;color:#B8B1A3;line-height:1.55;margin:.85rem 0 .9rem}
+          .por-perks{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+          .por-perks li{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:600;color:#F5F1E8;background:#111;border:1px solid #40351E;border-radius:999px;padding:.3rem .7rem}
+          .por-perks li::before{content:"✓";color:#10B981;font-weight:800}
+          .por-quote-hint{display:flex;gap:.85rem;align-items:flex-start;margin-top:1.25rem;padding:1rem 1.1rem;border:1px solid #40351E;border-radius:8px;background:#111}
+          .por-quote-hint .por-ico{flex:0 0 36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(212,175,55,.15);color:#FFD76A;font-size:1.05rem}
+          .por-quote-hint b{display:block;color:#F5F1E8;font-size:.92rem;margin-bottom:.15rem}
+          .por-quote-hint p{margin:0;font-size:.82rem;color:#B8B1A3;line-height:1.55}
+          @media (max-width:560px){.por-card{padding:1.1rem 1.1rem 1.1rem 1.25rem}}
+        </style>
+        <a href="#quote-form" class="por-card" onclick="syncQuoteForm()">
+          <div class="por-top">
+            <div>
+              <div class="por-eyebrow">Custom Quote Pricing</div>
+              <div class="por-title">Price on Request</div>
+            </div>
+            <span class="por-cta">Get Price &rarr;</span>
+          </div>
+          <p class="por-note">Price depends on quantity, size &amp; artwork. Share your requirement and get the best price for your order.</p>
+          <ul class="por-perks">
+            <li>Volume pricing for bulk</li>
+            <li>Free prepress check</li>
+            <li>Quote on WhatsApp / email</li>
+          </ul>
+        </a>
+        <?php else: ?>
         <!-- Product Starting Price Badge -->
         <div class="product-price-box" style="margin-bottom:1.5rem; display:flex; align-items:baseline; gap:0.5rem;">
           <span class="price-label" style="font-size:0.95rem; color:#B8B1A3; font-weight:600;">Starting at</span>
@@ -323,6 +362,7 @@ foreach ($supplementalImages as $sImg) {
             <span class="price-unit" style="font-size:0.9rem; color:#B8B1A3; font-weight:500;"><?= e($product['price_unit']) ?></span>
           <?php endif; ?>
         </div>
+        <?php endif; ?>
 
         <!-- ============================================================== -->
         <!-- DYNAMIC PRICING & VARIATION WORKBENCH -->
@@ -392,7 +432,9 @@ foreach ($supplementalImages as $sImg) {
                       <label class="size-choice-label <?= $sIdx === 0 ? 'is-selected' : '' ?>">
                         <input type="radio" name="selected_size" value="<?= $s['id'] ?>" data-price="<?= $s['base_price'] ?>" <?= $sIdx === 0 ? 'checked' : '' ?> style="display:none;" onchange="updateLivePrice()">
                         <span style="font-size:0.85rem; font-weight:700; color:#F5F1E8;"><?= e($s['size_label']) ?></span>
+                        <?php if (!$priceOnRequest): ?>
                         <span class="size-base-price" style="font-size:0.75rem; margin-top:2px;">₹<?= number_format($s['base_price'], 2) ?> base</span>
+                        <?php endif; ?>
                       </label>
                     <?php endforeach; ?>
                   </div>
@@ -413,7 +455,7 @@ foreach ($supplementalImages as $sImg) {
                           <?= e($pOpt['option_name']) ?>
                         </span>
                         <span style="font-weight:700; color:#D4AF37; font-size:0.8rem;">
-                          <?= $pOpt['additional_price'] > 0 ? '+₹' . number_format($pOpt['additional_price'], 2) . '/pc' : 'Included' ?>
+                          <?= $priceOnRequest ? '' : ($pOpt['additional_price'] > 0 ? '+₹' . number_format($pOpt['additional_price'], 2) . '/pc' : 'Included') ?>
                         </span>
                       </label>
                     <?php endforeach; ?>
@@ -453,7 +495,7 @@ foreach ($supplementalImages as $sImg) {
                         <?= e($fOpt['option_name']) ?>
                       </span>
                       <span style="font-weight:700; color:#D4AF37; font-size:0.8rem;">
-                        <?= $fOpt['additional_price'] > 0 ? '+₹' . number_format($fOpt['additional_price'], 2) . '/pc' : 'Standard' ?>
+                        <?= $priceOnRequest ? '' : ($fOpt['additional_price'] > 0 ? '+₹' . number_format($fOpt['additional_price'], 2) . '/pc' : 'Standard') ?>
                       </span>
                     </label>
                   <?php endforeach; ?>
@@ -461,8 +503,18 @@ foreach ($supplementalImages as $sImg) {
               </div>
             <?php endif; ?>
 
+            <?php if ($priceOnRequest): ?>
+            <div class="por-quote-hint">
+              <span class="por-ico" aria-hidden="true">₹</span>
+              <div>
+                <b>Your price is calculated for your order</b>
+                <p>Select size &amp; quantity above, then tap <strong style="color:#FFD76A;">Get Best Price</strong>. Our team will send your quote on WhatsApp / email.</p>
+              </div>
+            </div>
+            <?php endif; ?>
+
             <!-- Live Calculated Price Summary Display -->
-            <div class="product-price-summary-box">
+            <div class="product-price-summary-box"<?= $priceOnRequest ? ' style="display:none;" aria-hidden="true"' : '' ?>>
               <div class="summary-row">
                 <span>Effective Unit Price:</span>
                 <div style="display:flex; align-items:baseline; gap:0.5rem;">
@@ -489,7 +541,7 @@ foreach ($supplementalImages as $sImg) {
         <!-- Order Action Buttons -->
         <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:1.5rem;">
           <a href="#quote-form" class="btn btn-primary btn-lg" style="flex:1; min-width:240px;" onclick="syncQuoteForm()">
-            <span>Upload Artwork &amp; Order Now</span> &darr;
+            <span><?= $priceOnRequest ? 'Get Best Price &ndash; Request Quote' : 'Upload Artwork &amp; Order Now' ?></span> &darr;
           </a>
           <a href="<?= $waQuoteUrl ?>" target="_blank" rel="noopener" class="btn btn-navy btn-lg">
             <span>WhatsApp Prepress Desk</span>
@@ -949,11 +1001,7 @@ foreach ($supplementalImages as $sImg) {
             <p class="product-desc"><?= e($relProd['short_desc']) ?></p>
             
             <div class="product-pricing-row">
-              <div class="product-price-box">
-                <span class="price-label">Starting at</span>
-                <span class="price-val"><?= format_product_price($relProd['starting_price']) ?></span>
-                <span class="price-unit"><?= e($relProd['price_unit'] ?? '') ?></span>
-              </div>
+              <?= render_card_price($relProd) ?>
               <?php if (!empty($relProd['min_order'])): ?>
                 <span class="product-min-order"><?= e($relProd['min_order']) ?></span>
               <?php endif; ?>
@@ -998,9 +1046,9 @@ foreach ($supplementalImages as $sImg) {
     </div>
   </div>
   <div class="sticky-cart-actions">
-    <div class="sticky-cart-price" id="stickyPrice"><?= format_product_price($product['starting_price']) ?></div>
+    <div class="sticky-cart-price" id="stickyPrice"><?= $priceOnRequest ? 'Price on Request' : format_product_price($product['starting_price']) ?></div>
     <button type="button" class="btn btn-primary sticky-order-btn" onclick="submitStickyPurchase()">
-      Request Quote &darr;
+      <?= $priceOnRequest ? 'Get Best Price' : 'Request Quote' ?> &darr;
     </button>
   </div>
 </div>
@@ -1031,7 +1079,8 @@ const VARIATIONS_DATA = <?= json_encode($variationData) ?>;
 const PRODUCT_ATTRIBUTES = <?= json_encode($productAttributes) ?>;
 const PRICING_TIERS = <?= json_encode($tiers) ?>;
 const BASE_PRODUCT_SKU = <?= json_encode($productSku) ?>;
-const BASE_STARTING_PRICE = <?= (float)preg_replace('/[^0-9.]/', '', $product['starting_price'] ?? '249') ?>;
+const PRICE_ON_REQUEST = <?= json_encode($priceOnRequest) ?>;
+const BASE_STARTING_PRICE =<?= (float)preg_replace('/[^0-9.]/', '', $product['starting_price'] ?? '249') ?>;
 
 let currentMatchedVariation = null;
 
@@ -1249,7 +1298,7 @@ function updateLivePrice() {
   document.getElementById('displayQuantity').textContent = qty + (qty === 1 ? ' unit' : ' units');
   document.getElementById('displayGrandTotal').textContent = '₹' + grandTotal.toFixed(2);
   const stickyPrice = document.getElementById('stickyPrice');
-  if (stickyPrice) stickyPrice.textContent = '₹' + grandTotal.toFixed(2);
+  if (stickyPrice && !PRICE_ON_REQUEST) stickyPrice.textContent = '₹' + grandTotal.toFixed(2);
 }
 
 // ==============================================================
@@ -1398,7 +1447,7 @@ document.addEventListener('DOMContentLoaded', () => {
       slug: <?= json_encode($product['slug']) ?>,
       url: <?= json_encode(product_url($product['slug'])) ?>,
       image_url: <?= json_encode(url(e($product['image_url']))) ?>,
-      price: <?= json_encode($product['starting_price'] ?? '₹249') ?>,
+      price: <?= json_encode($priceOnRequest ? 'On Request' : ($product['starting_price'] ?? '₹249')) ?>,
       category: <?= json_encode($product['category_name']) ?>
     };
 
@@ -1430,7 +1479,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <a href="${item.url}" style="color:#F5F1E8; text-decoration:none;">${item.title}</a>
               </h4>
               <div style="margin-top:auto; display:flex; justify-content:space-between; align-items:baseline; padding-top:0.5rem; border-top:1px solid #28221b;">
-                <span style="color:#FFD76A; font-weight:800; font-size:1.05rem;">From ${item.price}</span>
+                <span style="color:#FFD76A; font-weight:800; font-size:1.05rem;">${item.price === 'On Request' ? 'Price on Request' : 'From ' + item.price}</span>
                 <a href="${item.url}" class="btn btn-outline btn-xs" style="border-color:#40351E; color:#D4AF37;">View</a>
               </div>
             </div>

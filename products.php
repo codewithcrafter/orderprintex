@@ -181,11 +181,7 @@ $products = get_catalog_products($categorySlug, $searchTerm);
 
               <!-- Pricing Row -->
               <div class="product-pricing-row">
-                <div class="product-price-box">
-                  <span class="price-label">Starting at</span>
-                  <span class="price-val"><?= format_product_price($prod['starting_price']) ?></span>
-                  <span class="price-unit"><?= e($prod['price_unit'] ?? '') ?></span>
-                </div>
+                <?= render_card_price($prod) ?>
                 <?php if (!empty($prod['min_order'])): ?>
                   <span class="product-min-order"><?= e($prod['min_order']) ?></span>
                 <?php endif; ?>

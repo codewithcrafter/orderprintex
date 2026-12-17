@@ -852,8 +852,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
     // Fetch live product data mapped strictly by exact product slug to guarantee correct routing
     $showcaseDb = [];
     $rawShowcase = db_fetch_all("
-        SELECT p.id, p.sku, p.title, p.slug, p.short_desc, p.image_url, p.badge,
-               p.starting_price, p.price_unit, p.min_order, c.name as category_name
+        SELECT p.*, c.name as category_name
         FROM products p
         LEFT JOIN categories c ON p.category_id = c.id
         WHERE p.slug IN ('custom-dtf-gang-sheet', 'custom-uv-dtf-decal-sheet', 'streetwear-oversized-tee')
@@ -941,11 +940,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
 
             <!-- Starting Price Row -->
             <div class="product-pricing-row">
-              <div class="product-price-box">
-                <span class="price-label">Starting at</span>
-                <span class="price-val"><?= format_product_price($prod['starting_price']) ?></span>
-                <span class="price-unit"><?= e($prod['price_unit']) ?></span>
-              </div>
+              <?= render_card_price($prod + ['price_on_request' => $showcaseDb[$prod['slug']]['price_on_request'] ?? 0]) ?>
               <span class="product-min-order"><?= e($prod['min_order']) ?></span>
             </div>
 

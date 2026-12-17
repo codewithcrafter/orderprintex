@@ -236,6 +236,20 @@ function format_price(float $amount): string {
 /**
  * Format Product Price for Cards & Badges (e.g. ₹249 or ₹1.50)
  */
+/**
+ * Price box for product cards. Products in "Price on Request" mode show no price
+ * (their starting price is still sent to Google via the Product schema).
+ */
+function render_card_price(array $p): string {
+    if (!empty($p['price_on_request'])) {
+        return '<div class="product-price-box"><span class="price-label">Price</span>'
+             . '<span class="price-val">On Request</span></div>';
+    }
+    return '<div class="product-price-box"><span class="price-label">Starting at</span>'
+         . '<span class="price-val">' . format_product_price($p['starting_price'] ?? '') . '</span>'
+         . '<span class="price-unit">' . e($p['price_unit'] ?? '') . '</span></div>';
+}
+
 function format_product_price($amount): string {
     if ($amount === null || $amount === '') {
         return '₹0';
