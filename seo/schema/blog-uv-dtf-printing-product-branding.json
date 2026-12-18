@@ -3,17 +3,17 @@
     "@graph": [
         {
             "@type": "Organization",
-            "@id": "http://localhost/OrderPrintex/#organization",
+            "@id": "https://demo.orderprintex.com/#organization",
             "name": "OrderPrintex",
             "alternateName": "PRINTEX Delhi",
-            "url": "http://localhost/OrderPrintex/",
+            "url": "https://demo.orderprintex.com/",
             "logo": {
                 "@type": "ImageObject",
-                "@id": "http://localhost/OrderPrintex/#logo",
-                "url": "http://localhost/OrderPrintex/assets/images/logo.png",
+                "@id": "https://demo.orderprintex.com/#logo",
+                "url": "https://demo.orderprintex.com/assets/images/logo.png",
                 "caption": "OrderPrintex Logo"
             },
-            "image": "http://localhost/OrderPrintex/assets/images/dtf_fabric_print.jpg",
+            "image": "https://demo.orderprintex.com/assets/images/dtf_fabric_print.jpg",
             "telephone": "+919354028199",
             "email": "sales@orderprintex.com",
             "address": {
@@ -33,15 +33,15 @@
         },
         {
             "@type": "LocalBusiness",
-            "@id": "http://localhost/OrderPrintex/#localbusiness",
+            "@id": "https://demo.orderprintex.com/#localbusiness",
             "name": "OrderPrintex Delhi Printing Facility",
-            "image": "http://localhost/OrderPrintex/assets/images/dtf_fabric_print.jpg",
-            "url": "http://localhost/OrderPrintex/",
+            "image": "https://demo.orderprintex.com/assets/images/dtf_fabric_print.jpg",
+            "url": "https://demo.orderprintex.com/",
             "telephone": "+919354028199",
             "email": "sales@orderprintex.com",
             "priceRange": "₹₹",
             "parentOrganization": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "https://demo.orderprintex.com/#organization"
             },
             "address": {
                 "@type": "PostalAddress",
@@ -74,83 +74,83 @@
         },
         {
             "@type": "WebSite",
-            "@id": "http://localhost/OrderPrintex/#website",
+            "@id": "https://demo.orderprintex.com/#website",
             "name": "OrderPrintex",
-            "url": "http://localhost/OrderPrintex/",
+            "url": "https://demo.orderprintex.com/",
             "publisher": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "https://demo.orderprintex.com/#organization"
             },
             "potentialAction": {
                 "@type": "SearchAction",
                 "target": {
                     "@type": "EntryPoint",
-                    "urlTemplate": "http://localhost/OrderPrintex/products.php?search={search_term_string}"
+                    "urlTemplate": "https://demo.orderprintex.com/products.php?search={search_term_string}"
                 },
                 "query-input": "required name=search_term_string"
             }
         },
         {
             "@type": "WebPage",
-            "@id": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding#webpage",
-            "url": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding",
+            "@id": "http://localhost/orderprintex/blog/uv-dtf-printing-product-branding#webpage",
+            "url": "http://localhost/orderprintex/blog/uv-dtf-printing-product-branding",
             "name": "UV DTF Printing: How It Works and Its Applications in Product Branding | OrderPrintex Blog",
             "description": "Pick up a premium-looking water bottle or a café mug these days and run your thumb over the logo. Chances are it feels slightly raised, glossy, and almost moulded into the surface. Most people assume that kind of finish needs expensive manufacturing. In reality, it is often UV DTF printing, a method that has quietly changed how small and mid-sized brands put their name on products.",
             "isPartOf": {
-                "@id": "http://localhost/OrderPrintex/#website"
+                "@id": "http://localhost/orderprintex/#website"
             },
             "about": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "http://localhost/orderprintex/#organization"
             },
             "breadcrumb": {
-                "@id": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding#breadcrumb"
+                "@id": "http://localhost/orderprintex/blog/uv-dtf-printing-product-branding#breadcrumb"
             },
             "mainEntity": {
-                "@id": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding#article"
+                "@id": "http://localhost/orderprintex/blog/uv-dtf-printing-product-branding#article"
             }
         },
         {
             "@type": "BlogPosting",
-            "@id": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding#article",
+            "@id": "http://localhost/orderprintex/blog/uv-dtf-printing-product-branding#article",
             "headline": "UV DTF Printing: How It Works and Its Applications in Product Branding",
-            "url": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding",
+            "url": "http://localhost/orderprintex/blog/uv-dtf-printing-product-branding",
             "mainEntityOfPage": {
-                "@id": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding#webpage"
+                "@id": "http://localhost/orderprintex/blog/uv-dtf-printing-product-branding#webpage"
             },
             "description": "Pick up a premium-looking water bottle or a café mug these days and run your thumb over the logo. Chances are it feels slightly raised, glossy, and almost moulded into the surface. Most people assume that kind of finish needs expensive manufacturing. In reality, it is often UV DTF printing, a method that has quietly changed how small and mid-sized brands put their name on products.",
             "image": [
-                "http://localhost/OrderPrintex/assets/images/uv_dtf_drinkware.jpg"
+                "http://localhost/orderprintex/assets/images/uv_dtf_drinkware.jpg"
             ],
-            "datePublished": "2026-11-02T08:55:04+05:30",
-            "dateModified": "2026-11-18T14:51:12+05:30",
+            "datePublished": "2026-11-02T03:25:04+05:30",
+            "dateModified": "2026-12-17T17:35:07+05:30",
             "author": {
                 "@type": "Person",
                 "name": "OrderPrintex Editorial Team"
             },
             "publisher": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "http://localhost/orderprintex/#organization"
             }
         },
         {
             "@type": "BreadcrumbList",
-            "@id": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding#breadcrumb",
+            "@id": "http://localhost/orderprintex/blog/uv-dtf-printing-product-branding#breadcrumb",
             "itemListElement": [
                 {
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "http://localhost/OrderPrintex/"
+                    "item": "http://localhost/orderprintex/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Blog",
-                    "item": "http://localhost/OrderPrintex/blog"
+                    "item": "http://localhost/orderprintex/blog"
                 },
                 {
                     "@type": "ListItem",
                     "position": 3,
                     "name": "UV DTF Printing: How It Works and Its Applications in Product Branding",
-                    "item": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding"
+                    "item": "http://localhost/orderprintex/blog/uv-dtf-printing-product-branding"
                 }
             ]
         }

@@ -2020,9 +2020,9 @@ textarea.form-control {
 
 .product-badge-tag.badge-gold,
 .product-tag.badge-gold {
-  background: #101B30;
-  color: var(--beige);
-  border-color: rgba(237, 225, 210, 0.4);
+  background: var(--bg-surface-elevated);
+  color: var(--bright-gold);
+  border: 1px solid var(--border-gold);
 }
 
 .product-badge-tag.badge-blue,

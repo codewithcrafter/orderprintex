@@ -167,6 +167,12 @@ $pendingReviewsCount = (int) (db_fetch_one("SELECT COUNT(*) as cnt FROM product_
         </svg>
         <span>Portfolio Management</span>
       </a>
+      <a href="<?= url('admin/home-applications.php') ?>" class="sidebar-link <?= ($activeRoute === 'home-applications.php') ? 'active' : '' ?>">
+        <svg class="sidebar-link-icon" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M3 4a1 1 0 011-1h4a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm8 0a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1h-4a1 1 0 01-1-1V4zm0 9a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1h-4a1 1 0 01-1-1v-3z"/>
+        </svg>
+        <span>Home: Printing Solutions</span>
+      </a>
       <?php endif; ?>
 
       <?php if (has_permission('blog.view')): ?>

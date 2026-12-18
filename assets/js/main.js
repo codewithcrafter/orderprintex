@@ -595,7 +595,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Delegated click listener for gallery links and external open buttons
     document.addEventListener('click', function(e) {
-      const trigger = e.target.closest('.gallery-panel-link, [data-open-contact-modal]');
+      // Gallery items set to "Open link" in admin (data-direct-link) navigate normally
+      const trigger = e.target.closest('.gallery-panel-link:not([data-direct-link]), [data-open-contact-modal]');
       if (trigger) {
         e.preventDefault();
         e.stopPropagation();

@@ -1,6 +1,6 @@
 # Contact Us | OrderPrintex
 
-- **Canonical URL**: <https://orderprintex.com/contact>
+- **Canonical URL**: <https://demo.orderprintex.com/contact>
 - **Published Date**: 2026-11-03
 
 ## Page Content
@@ -9,4 +9,4 @@ Get in touch with our prepress technicians for custom volume quotes, sample kits
 
 ---
 
-Published by [OrderPrintex Commercial Printing Studio](<https://orderprintex.com/>).
+Published by [OrderPrintex Commercial Printing Studio](<https://demo.orderprintex.com/>).

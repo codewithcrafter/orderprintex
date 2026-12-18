@@ -13,20 +13,51 @@ require_once __DIR__ . '/../includes/seo_helper.php';
 require_permission('products.view');
 $adminUser = auth_user();
 
-// Ensure the "Price on Request" column exists (auto-upgrade for live DB)
-try {
-    if (Database::getActiveDriver() === 'mysql') {
-        if (!db_fetch_one("SHOW COLUMNS FROM products LIKE 'price_on_request'")) {
-            db_query("ALTER TABLE products ADD COLUMN price_on_request TINYINT(1) NOT NULL DEFAULT 0 AFTER starting_price");
+// Ensure newer product columns exist (auto-upgrade for live DB)
+$opxProductColumns = [
+    'price_on_request'       => ['TINYINT(1) NOT NULL DEFAULT 0', 'INTEGER NOT NULL DEFAULT 0'],
+    'artwork_cards_json'     => ['TEXT NULL', 'TEXT'],
+    'application_cards_json' => ['TEXT NULL', 'TEXT'],
+    'section_headings_json'  => ['TEXT NULL', 'TEXT'],
+];
+foreach ($opxProductColumns as $opxCol => [$opxMysqlType, $opxSqliteType]) {
+    try {
+        if (Database::getActiveDriver() === 'mysql') {
+            if (!db_fetch_one("SHOW COLUMNS FROM products LIKE '{$opxCol}'")) {
+                db_query("ALTER TABLE products ADD COLUMN {$opxCol} {$opxMysqlType}");
+            }
+        } else {
+            $hasCol = array_filter(db_fetch_all("PRAGMA table_info(products)"), fn($c) => $c['name'] === $opxCol);
+            if (!$hasCol) {
+                db_query("ALTER TABLE products ADD COLUMN {$opxCol} {$opxSqliteType}");
+            }
         }
-    } else {
-        $hasCol = array_filter(db_fetch_all("PRAGMA table_info(products)"), fn($c) => $c['name'] === 'price_on_request');
-        if (!$hasCol) {
-            db_query("ALTER TABLE products ADD COLUMN price_on_request INTEGER NOT NULL DEFAULT 0");
-        }
+    } catch (Throwable $e) {
+        // Non-fatal: product pages fall back to defaults when a column is missing
     }
-} catch (Throwable $e) {
-    // Non-fatal: product pages treat a missing column as "price shown"
+}
+
+/**
+ * Build the JSON stored for Section 3 / Section 4 info cards from the posted form.
+ */
+function opx_cards_json_from_post(string $type): ?string {
+    $post = $_POST[$type . '_cards'] ?? null;
+    if (!is_array($post)) {
+        return null;
+    }
+    $mode = in_array($post['mode'] ?? '', ['default', 'custom', 'hide'], true) ? $post['mode'] : 'default';
+    if ($mode !== 'custom') {
+        return json_encode(['mode' => $mode], JSON_UNESCAPED_UNICODE);
+    }
+    $cards = [];
+    foreach ((array)($post['cards'] ?? []) as $c) {
+        $cards[] = [
+            'title' => trim((string)($c['title'] ?? '')),
+            'value' => trim((string)($c['value'] ?? '')),
+            'desc'  => trim((string)($c['desc'] ?? '')),
+        ];
+    }
+    return json_encode(['mode' => 'custom', 'cards' => $cards], JSON_UNESCAPED_UNICODE);
 }
 
 // Helper for SKU abbreviation
@@ -227,6 +258,27 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['action'])) {
 
         if ($imageUrl) {
             $productData['image_url'] = $imageUrl;
+        }
+
+        // Section 3 / Section 4 info cards (only when the main form sent them)
+        foreach (['artwork', 'application'] as $cardType) {
+            $cardsJson = opx_cards_json_from_post($cardType);
+            if ($cardsJson !== null) {
+                $productData[$cardType . '_cards_json'] = $cardsJson;
+            }
+        }
+
+        // Editable section headings (eyebrow + title); blank fields fall back to the defaults
+        if (isset($_POST['section_headings']) && is_array($_POST['section_headings'])) {
+            $headings = [];
+            foreach (array_keys(product_section_heading_defaults()) as $hKey) {
+                $eyebrow = trim((string)($_POST['section_headings'][$hKey]['eyebrow'] ?? ''));
+                $hTitle  = trim((string)($_POST['section_headings'][$hKey]['title'] ?? ''));
+                if ($eyebrow !== '' || $hTitle !== '') {
+                    $headings[$hKey] = ['eyebrow' => $eyebrow, 'title' => $hTitle];
+                }
+            }
+            $productData['section_headings_json'] = $headings ? json_encode($headings, JSON_UNESCAPED_UNICODE) : null;
         }
 
         if ($productId > 0) {
@@ -999,9 +1051,28 @@ require_once __DIR__ . '/header.php';
             </div>
 
             <div>
+              <?php
+              /**
+               * Eyebrow + heading inputs for one product-page section. Blank = default text (shown as placeholder).
+               */
+              $renderHeadingFields = function (string $key) use ($editProduct) {
+                  $defaults = product_section_heading_defaults()[$key];
+                  $saved = json_decode((string)($editProduct['section_headings_json'] ?? ''), true);
+                  $saved = is_array($saved[$key] ?? null) ? $saved[$key] : [];
+                  ?>
+                  <div style="display:grid; grid-template-columns:minmax(160px, 1fr) minmax(220px, 2fr); gap:0.5rem; margin-bottom:0.5rem;">
+                    <input type="text" name="section_headings[<?= $key ?>][eyebrow]" class="form-control" style="font-size:0.8rem; text-transform:uppercase;" maxlength="60"
+                           placeholder="Chhota upar wala text: <?= e($defaults['eyebrow']) ?>" title="Eyebrow (khaali = default)" value="<?= e($saved['eyebrow'] ?? '') ?>">
+                    <input type="text" name="section_headings[<?= $key ?>][title]" class="form-control" style="font-size:0.85rem; font-weight:700;" maxlength="120"
+                           placeholder="Heading: <?= e($defaults['title']) ?>" title="Section heading (khaali = default)" value="<?= e($saved['title'] ?? '') ?>">
+                  </div>
+                  <?php
+              };
+              ?>
               <label style="display:block; font-size:0.85rem; font-weight:700; color:var(--navy); margin-bottom:0.35rem;">
                 Section 2: Technical Specifications &amp; Calibrated Parameters
               </label>
+              <?php $renderHeadingFields('specs'); ?>
               <textarea name="specifications" class="form-control" rows="3" placeholder="Resolution: 2400 x 1200 DPI&#10;Substrate: 100% Combed Cotton&#10;Longevity: 50+ Wash Cycles"><?= e($editProduct['specifications'] ?? '') ?></textarea>
             </div>
 
@@ -1009,20 +1080,64 @@ require_once __DIR__ . '/header.php';
               <label style="display:block; font-size:0.85rem; font-weight:700; color:var(--navy); margin-bottom:0.35rem;">
                 Section 3: Artwork &amp; File Guidelines
               </label>
+              <?php $renderHeadingFields('artwork'); ?>
               <textarea name="artwork_notes" class="form-control" rows="3" placeholder="Provide transparent PNG at 300 DPI. CMYK or RGB color profile..."><?= e($editProduct['artwork_notes'] ?? '') ?></textarea>
+              <?php
+              /**
+               * Editor for the 4 info cards shown under Section 3 / Section 4 on the product page.
+               */
+              $renderCardsEditor = function (string $type, string $heading, bool $withValue) use ($editProduct) {
+                  $state = product_info_cards($editProduct ?? [], $type);
+                  $mode = $state['mode'];
+                  // Pre-fill: saved custom cards, else the defaults (so editing starts from current text)
+                  $cards = $mode === 'custom' ? $state['cards'] : product_info_card_defaults($type);
+                  $cards = array_pad(array_slice($cards, 0, 4), 4, ['title' => '', 'value' => '', 'desc' => '']);
+                  $uid = 'cards_' . $type;
+                  ?>
+                  <div class="opx-cards-editor" style="margin-top:0.75rem; padding:0.9rem 1rem; border:1px dashed var(--border-color); border-radius:8px; background:rgba(20,35,60,0.025);">
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap;">
+                      <strong style="font-size:0.82rem; color:var(--navy);"><?= e($heading) ?></strong>
+                      <select name="<?= $type ?>_cards[mode]" class="form-control" style="width:auto; min-width:230px; height:34px; font-size:0.82rem;"
+                              onchange="document.getElementById('<?= $uid ?>').style.display = this.value === 'custom' ? 'grid' : 'none'">
+                        <option value="default" <?= $mode === 'default' ? 'selected' : '' ?>>Default cards (sab products jaise)</option>
+                        <option value="custom" <?= $mode === 'custom' ? 'selected' : '' ?>>Custom cards (is product ke liye)</option>
+                        <option value="hide" <?= $mode === 'hide' ? 'selected' : '' ?>>Cards mat dikhao</option>
+                      </select>
+                    </div>
+                    <div id="<?= $uid ?>" style="display:<?= $mode === 'custom' ? 'grid' : 'none' ?>; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.75rem; margin-top:0.85rem;">
+                      <?php foreach ($cards as $i => $c): ?>
+                        <div style="padding:0.7rem; border:1px solid var(--border-color); border-radius:6px; background:var(--bg-surface);">
+                          <div style="font-size:0.72rem; font-weight:800; color:var(--text-muted,#64748b); margin-bottom:0.35rem;">CARD <?= $i + 1 ?></div>
+                          <input type="text" name="<?= $type ?>_cards[cards][<?= $i ?>][title]" class="form-control" style="margin-bottom:0.4rem; font-size:0.82rem;" placeholder="Title (e.g. <?= $withValue ? '1. Temperature' : 'Accepted Formats' ?>)" value="<?= e($c['title']) ?>">
+                          <?php if ($withValue): ?>
+                          <input type="text" name="<?= $type ?>_cards[cards][<?= $i ?>][value]" class="form-control" style="margin-bottom:0.4rem; font-size:0.82rem; font-weight:700;" placeholder="Big value (e.g. 155°C – 165°C, No Heat)" value="<?= e($c['value']) ?>">
+                          <?php endif; ?>
+                          <textarea name="<?= $type ?>_cards[cards][<?= $i ?>][desc]" class="form-control" rows="2" style="font-size:0.82rem;" placeholder="Short description"><?= e($c['desc']) ?></textarea>
+                        </div>
+                      <?php endforeach; ?>
+                    </div>
+                    <small style="display:block; margin-top:0.5rem; color:var(--text-muted,#64748b); font-size:0.74rem;">Khaali card page par nahi dikhega. Upar wala textbox khaali ho to poora section chhup jata hai.</small>
+                  </div>
+                  <?php
+              };
+              $renderCardsEditor('artwork', 'Section 3 ke neeche 4 cards', false);
+              ?>
             </div>
 
             <div>
               <label style="display:block; font-size:0.85rem; font-weight:700; color:var(--navy); margin-bottom:0.35rem;">
                 Section 4: Application &amp; Heat Press Guide
               </label>
+              <?php $renderHeadingFields('application'); ?>
               <textarea name="application_guide" class="form-control" rows="3" placeholder="Press at 160°C for 15 seconds under medium-high pressure. Cold peel..."><?= e($editProduct['application_guide'] ?? '') ?></textarea>
+              <?php $renderCardsEditor('application', 'Section 4 ke neeche 4 cards (Temperature, Pressure...)', true); ?>
             </div>
 
             <div>
               <label style="display:block; font-size:0.85rem; font-weight:700; color:var(--navy); margin-bottom:0.35rem;">
                 Section 6: Turnaround &amp; PAN-India Shipping Info
               </label>
+              <?php $renderHeadingFields('shipping'); ?>
               <textarea name="shipping_info" class="form-control" rows="3" placeholder="Digital prepress proof confirmed within 2–4 hours. 24–48H fast dispatch..."><?= e($editProduct['shipping_info'] ?? '') ?></textarea>
             </div>
           </div>

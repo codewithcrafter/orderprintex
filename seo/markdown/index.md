@@ -1,6 +1,6 @@
 # OrderPrintex — Commercial DTF & UV DTF Printing Studio Delhi
 
-- **Canonical URL**: <https://orderprintex.com/>
+- **Canonical URL**: <https://demo.orderprintex.com/>
 - **Meta Description**: OrderPrintex is India's premier bulk manufacturer of DTF apparel transfers, UV DTF decals, custom streetwear t-shirts, and corporate merchandise with pan-India express dispatch.
 - **Operating Headquarters**: Shop E-6, Chanakya Palace, Street No 21, Pankha Rd, near 40 Feet Road, Block C, Sitapuri Part 1, Rani Bagh, Delhi, 110059
 - **Primary Contact**: +91 93540 28199 | sales@orderprintex.com
@@ -27,7 +27,7 @@ OrderPrintex is a high-capacity industrial digital printing facility based in Ne
 
 ## How to Order & Prepress Workflow
 
-1. Visit <https://orderprintex.com/get-quote> or upload artwork via the homepage.
+1. Visit <https://demo.orderprintex.com/get-quote> or upload artwork via the homepage.
 2. Prepress engineers audit your resolution (300 DPI transparent PNG/PDF) and send a formal commercial quotation.
 3. Approve the digital RIP proof in your customer dashboard.
 4. Production runs within 24-48 hours with express nationwide tracking.

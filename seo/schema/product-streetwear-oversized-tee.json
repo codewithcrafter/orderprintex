@@ -3,17 +3,17 @@
     "@graph": [
         {
             "@type": "Organization",
-            "@id": "http://localhost/OrderPrintex/#organization",
+            "@id": "https://demo.orderprintex.com/#organization",
             "name": "OrderPrintex",
             "alternateName": "PRINTEX Delhi",
-            "url": "http://localhost/OrderPrintex/",
+            "url": "https://demo.orderprintex.com/",
             "logo": {
                 "@type": "ImageObject",
-                "@id": "http://localhost/OrderPrintex/#logo",
-                "url": "http://localhost/OrderPrintex/assets/images/logo.png",
+                "@id": "https://demo.orderprintex.com/#logo",
+                "url": "https://demo.orderprintex.com/assets/images/logo.png",
                 "caption": "OrderPrintex Logo"
             },
-            "image": "http://localhost/OrderPrintex/assets/images/dtf_fabric_print.jpg",
+            "image": "https://demo.orderprintex.com/assets/images/dtf_fabric_print.jpg",
             "telephone": "+919354028199",
             "email": "sales@orderprintex.com",
             "address": {
@@ -33,15 +33,15 @@
         },
         {
             "@type": "LocalBusiness",
-            "@id": "http://localhost/OrderPrintex/#localbusiness",
+            "@id": "https://demo.orderprintex.com/#localbusiness",
             "name": "OrderPrintex Delhi Printing Facility",
-            "image": "http://localhost/OrderPrintex/assets/images/dtf_fabric_print.jpg",
-            "url": "http://localhost/OrderPrintex/",
+            "image": "https://demo.orderprintex.com/assets/images/dtf_fabric_print.jpg",
+            "url": "https://demo.orderprintex.com/",
             "telephone": "+919354028199",
             "email": "sales@orderprintex.com",
             "priceRange": "₹₹",
             "parentOrganization": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "https://demo.orderprintex.com/#organization"
             },
             "address": {
                 "@type": "PostalAddress",
@@ -74,50 +74,50 @@
         },
         {
             "@type": "WebSite",
-            "@id": "http://localhost/OrderPrintex/#website",
+            "@id": "https://demo.orderprintex.com/#website",
             "name": "OrderPrintex",
-            "url": "http://localhost/OrderPrintex/",
+            "url": "https://demo.orderprintex.com/",
             "publisher": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "https://demo.orderprintex.com/#organization"
             },
             "potentialAction": {
                 "@type": "SearchAction",
                 "target": {
                     "@type": "EntryPoint",
-                    "urlTemplate": "http://localhost/OrderPrintex/products.php?search={search_term_string}"
+                    "urlTemplate": "https://demo.orderprintex.com/products.php?search={search_term_string}"
                 },
                 "query-input": "required name=search_term_string"
             }
         },
         {
             "@type": "WebPage",
-            "@id": "http://localhost/OrderPrintex/product/streetwear-oversized-tee#webpage",
-            "url": "http://localhost/OrderPrintex/product/streetwear-oversized-tee",
+            "@id": "http://localhost/orderprintex/product/streetwear-oversized-tee#webpage",
+            "url": "http://localhost/orderprintex/product/streetwear-oversized-tee",
             "name": "Oversized Streetwear T-Shirt (240 GSM) | OrderPrintex",
             "description": "A heavy drop-shoulder tee with your design printed in DTF. Roomy fit and a soft feel.",
             "isPartOf": {
-                "@id": "http://localhost/OrderPrintex/#website"
+                "@id": "http://localhost/orderprintex/#website"
             },
             "about": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "http://localhost/orderprintex/#organization"
             },
             "breadcrumb": {
-                "@id": "http://localhost/OrderPrintex/product/streetwear-oversized-tee#breadcrumb"
+                "@id": "http://localhost/orderprintex/product/streetwear-oversized-tee#breadcrumb"
             },
             "mainEntity": {
-                "@id": "http://localhost/OrderPrintex/product/streetwear-oversized-tee#product"
+                "@id": "http://localhost/orderprintex/product/streetwear-oversized-tee#product"
             }
         },
         {
             "@type": "Product",
-            "@id": "http://localhost/OrderPrintex/product/streetwear-oversized-tee#product",
+            "@id": "http://localhost/orderprintex/product/streetwear-oversized-tee#product",
             "name": "Oversized Streetwear T-Shirt (240 GSM)",
-            "url": "http://localhost/OrderPrintex/product/streetwear-oversized-tee",
+            "url": "http://localhost/orderprintex/product/streetwear-oversized-tee",
             "mainEntityOfPage": {
-                "@id": "http://localhost/OrderPrintex/product/streetwear-oversized-tee#webpage"
+                "@id": "http://localhost/orderprintex/product/streetwear-oversized-tee#webpage"
             },
             "image": [
-                "http://localhost/OrderPrintex/assets/images/streetwear_tee.jpg"
+                "http://localhost/orderprintex/assets/images/streetwear_tee.jpg"
             ],
             "description": "A heavy drop-shoulder tee with your design printed in DTF. Roomy fit and a soft feel.",
             "sku": "STR-001",
@@ -126,48 +126,48 @@
                 "name": "OrderPrintex"
             },
             "manufacturer": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "http://localhost/orderprintex/#organization"
             },
             "offers": {
                 "@type": "Offer",
-                "url": "http://localhost/OrderPrintex/product/streetwear-oversized-tee",
+                "url": "http://localhost/orderprintex/product/streetwear-oversized-tee",
                 "priceCurrency": "INR",
                 "price": 449,
                 "priceValidUntil": "2027-12-31",
                 "availability": "https://schema.org/InStock",
                 "itemCondition": "https://schema.org/NewCondition",
                 "seller": {
-                    "@id": "http://localhost/OrderPrintex/#organization"
+                    "@id": "http://localhost/orderprintex/#organization"
                 }
             }
         },
         {
             "@type": "BreadcrumbList",
-            "@id": "http://localhost/OrderPrintex/product/streetwear-oversized-tee#breadcrumb",
+            "@id": "http://localhost/orderprintex/product/streetwear-oversized-tee#breadcrumb",
             "itemListElement": [
                 {
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "http://localhost/OrderPrintex/"
+                    "item": "http://localhost/orderprintex/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Products",
-                    "item": "http://localhost/OrderPrintex/products"
+                    "item": "http://localhost/orderprintex/products"
                 },
                 {
                     "@type": "ListItem",
                     "position": 3,
                     "name": "Custom T-Shirts",
-                    "item": "http://localhost/OrderPrintex/product/category/custom-tshirts"
+                    "item": "http://localhost/orderprintex/product/category/custom-tshirts"
                 },
                 {
                     "@type": "ListItem",
                     "position": 4,
                     "name": "Oversized Streetwear T-Shirt (240 GSM)",
-                    "item": "http://localhost/OrderPrintex/product/streetwear-oversized-tee"
+                    "item": "http://localhost/orderprintex/product/streetwear-oversized-tee"
                 }
             ]
         }

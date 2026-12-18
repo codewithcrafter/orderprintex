@@ -3,12 +3,12 @@
     "@graph": [
         {
             "@type": "ProfessionalService",
-            "@id": "https://orderprintex.com/#organization",
+            "@id": "https://demo.orderprintex.com/#organization",
             "name": "OrderPrintex",
             "legalName": "OrderPrintex Commercial Printing Studio",
-            "url": "https://orderprintex.com/",
-            "logo": "https://orderprintex.com/assets/images/logo.png",
-            "image": "https://orderprintex.com/assets/images/logo.png",
+            "url": "https://demo.orderprintex.com/",
+            "logo": "https://demo.orderprintex.com/assets/images/logo.png",
+            "image": "https://demo.orderprintex.com/assets/images/logo.png",
             "description": "OrderPrintex is India's premier bulk manufacturer of DTF apparel transfers, UV DTF decals, custom streetwear t-shirts, and corporate merchandise with pan-India express dispatch.",
             "email": "sales@orderprintex.com",
             "telephone": "+91 93540 28199",
@@ -70,26 +70,26 @@
         },
         {
             "@type": "WebSite",
-            "@id": "https://orderprintex.com/#website",
+            "@id": "https://demo.orderprintex.com/#website",
             "name": "OrderPrintex",
-            "url": "https://orderprintex.com/",
+            "url": "https://demo.orderprintex.com/",
             "description": "OrderPrintex is India's premier bulk manufacturer of DTF apparel transfers, UV DTF decals, custom streetwear t-shirts, and corporate merchandise with pan-India express dispatch.",
             "publisher": {
-                "@id": "https://orderprintex.com/#organization"
+                "@id": "https://demo.orderprintex.com/#organization"
             },
             "potentialAction": {
                 "@type": "SearchAction",
-                "target": "https://orderprintex.com/products?search={search_term_string}",
+                "target": "https://demo.orderprintex.com/products?search={search_term_string}",
                 "query-input": "required name=search_term_string"
             }
         },
         {
             "@type": "WebPage",
-            "@id": "https://orderprintex.com/#webpage",
-            "url": "https://orderprintex.com/",
+            "@id": "https://demo.orderprintex.com/#webpage",
+            "url": "https://demo.orderprintex.com/",
             "name": "OrderPrintex",
             "isPartOf": {
-                "@id": "https://orderprintex.com/#website"
+                "@id": "https://demo.orderprintex.com/#website"
             },
             "breadcrumb": {
                 "@type": "BreadcrumbList",
@@ -98,24 +98,24 @@
                         "@type": "ListItem",
                         "position": 1,
                         "name": "Home",
-                        "item": "https://orderprintex.com/"
+                        "item": "https://demo.orderprintex.com/"
                     },
                     {
                         "@type": "ListItem",
                         "position": 2,
                         "name": "OrderPrintex",
-                        "item": "https://orderprintex.com/"
+                        "item": "https://demo.orderprintex.com/"
                     }
                 ]
             }
         },
         {
             "@type": "WebPage",
-            "@id": "https://orderprintex.com/products#webpage",
-            "url": "https://orderprintex.com/products",
+            "@id": "https://demo.orderprintex.com/products#webpage",
+            "url": "https://demo.orderprintex.com/products",
             "name": "Commercial Print Product Catalog | OrderPrintex",
             "isPartOf": {
-                "@id": "https://orderprintex.com/#website"
+                "@id": "https://demo.orderprintex.com/#website"
             },
             "breadcrumb": {
                 "@type": "BreadcrumbList",
@@ -124,24 +124,24 @@
                         "@type": "ListItem",
                         "position": 1,
                         "name": "Home",
-                        "item": "https://orderprintex.com/"
+                        "item": "https://demo.orderprintex.com/"
                     },
                     {
                         "@type": "ListItem",
                         "position": 2,
                         "name": "Commercial Print Product Catalog | OrderPrintex",
-                        "item": "https://orderprintex.com/products"
+                        "item": "https://demo.orderprintex.com/products"
                     }
                 ]
             }
         },
         {
             "@type": "WebPage",
-            "@id": "https://orderprintex.com/services#webpage",
-            "url": "https://orderprintex.com/services",
+            "@id": "https://demo.orderprintex.com/services#webpage",
+            "url": "https://demo.orderprintex.com/services",
             "name": "Printing & Manufacturing Services | OrderPrintex",
             "isPartOf": {
-                "@id": "https://orderprintex.com/#website"
+                "@id": "https://demo.orderprintex.com/#website"
             },
             "breadcrumb": {
                 "@type": "BreadcrumbList",
@@ -150,24 +150,24 @@
                         "@type": "ListItem",
                         "position": 1,
                         "name": "Home",
-                        "item": "https://orderprintex.com/"
+                        "item": "https://demo.orderprintex.com/"
                     },
                     {
                         "@type": "ListItem",
                         "position": 2,
                         "name": "Printing & Manufacturing Services | OrderPrintex",
-                        "item": "https://orderprintex.com/services"
+                        "item": "https://demo.orderprintex.com/services"
                     }
                 ]
             }
         },
         {
             "@type": "WebPage",
-            "@id": "https://orderprintex.com/pricing#webpage",
-            "url": "https://orderprintex.com/pricing",
+            "@id": "https://demo.orderprintex.com/pricing#webpage",
+            "url": "https://demo.orderprintex.com/pricing",
             "name": "Trade Pricing & Volume Discount Tiers | OrderPrintex",
             "isPartOf": {
-                "@id": "https://orderprintex.com/#website"
+                "@id": "https://demo.orderprintex.com/#website"
             },
             "breadcrumb": {
                 "@type": "BreadcrumbList",
@@ -176,24 +176,24 @@
                         "@type": "ListItem",
                         "position": 1,
                         "name": "Home",
-                        "item": "https://orderprintex.com/"
+                        "item": "https://demo.orderprintex.com/"
                     },
                     {
                         "@type": "ListItem",
                         "position": 2,
                         "name": "Trade Pricing & Volume Discount Tiers | OrderPrintex",
-                        "item": "https://orderprintex.com/pricing"
+                        "item": "https://demo.orderprintex.com/pricing"
                     }
                 ]
             }
         },
         {
             "@type": "WebPage",
-            "@id": "https://orderprintex.com/gallery#webpage",
-            "url": "https://orderprintex.com/gallery",
+            "@id": "https://demo.orderprintex.com/gallery#webpage",
+            "url": "https://demo.orderprintex.com/gallery",
             "name": "Production Portfolio & Showcase | OrderPrintex",
             "isPartOf": {
-                "@id": "https://orderprintex.com/#website"
+                "@id": "https://demo.orderprintex.com/#website"
             },
             "breadcrumb": {
                 "@type": "BreadcrumbList",
@@ -202,24 +202,24 @@
                         "@type": "ListItem",
                         "position": 1,
                         "name": "Home",
-                        "item": "https://orderprintex.com/"
+                        "item": "https://demo.orderprintex.com/"
                     },
                     {
                         "@type": "ListItem",
                         "position": 2,
                         "name": "Production Portfolio & Showcase | OrderPrintex",
-                        "item": "https://orderprintex.com/gallery"
+                        "item": "https://demo.orderprintex.com/gallery"
                     }
                 ]
             }
         },
         {
             "@type": "WebPage",
-            "@id": "https://orderprintex.com/blog#webpage",
-            "url": "https://orderprintex.com/blog",
+            "@id": "https://demo.orderprintex.com/blog#webpage",
+            "url": "https://demo.orderprintex.com/blog",
             "name": "Printing Knowledge Base & Prepress Guides | OrderPrintex",
             "isPartOf": {
-                "@id": "https://orderprintex.com/#website"
+                "@id": "https://demo.orderprintex.com/#website"
             },
             "breadcrumb": {
                 "@type": "BreadcrumbList",
@@ -228,24 +228,24 @@
                         "@type": "ListItem",
                         "position": 1,
                         "name": "Home",
-                        "item": "https://orderprintex.com/"
+                        "item": "https://demo.orderprintex.com/"
                     },
                     {
                         "@type": "ListItem",
                         "position": 2,
                         "name": "Printing Knowledge Base & Prepress Guides | OrderPrintex",
-                        "item": "https://orderprintex.com/blog"
+                        "item": "https://demo.orderprintex.com/blog"
                     }
                 ]
             }
         },
         {
             "@type": "WebPage",
-            "@id": "https://orderprintex.com/about#webpage",
-            "url": "https://orderprintex.com/about",
+            "@id": "https://demo.orderprintex.com/about#webpage",
+            "url": "https://demo.orderprintex.com/about",
             "name": "About Our Facility & Printing Studio | OrderPrintex",
             "isPartOf": {
-                "@id": "https://orderprintex.com/#website"
+                "@id": "https://demo.orderprintex.com/#website"
             },
             "breadcrumb": {
                 "@type": "BreadcrumbList",
@@ -254,24 +254,24 @@
                         "@type": "ListItem",
                         "position": 1,
                         "name": "Home",
-                        "item": "https://orderprintex.com/"
+                        "item": "https://demo.orderprintex.com/"
                     },
                     {
                         "@type": "ListItem",
                         "position": 2,
                         "name": "About Our Facility & Printing Studio | OrderPrintex",
-                        "item": "https://orderprintex.com/about"
+                        "item": "https://demo.orderprintex.com/about"
                     }
                 ]
             }
         },
         {
             "@type": "WebPage",
-            "@id": "https://orderprintex.com/faq#webpage",
-            "url": "https://orderprintex.com/faq",
+            "@id": "https://demo.orderprintex.com/faq#webpage",
+            "url": "https://demo.orderprintex.com/faq",
             "name": "Frequently Asked Questions | OrderPrintex",
             "isPartOf": {
-                "@id": "https://orderprintex.com/#website"
+                "@id": "https://demo.orderprintex.com/#website"
             },
             "breadcrumb": {
                 "@type": "BreadcrumbList",
@@ -280,24 +280,24 @@
                         "@type": "ListItem",
                         "position": 1,
                         "name": "Home",
-                        "item": "https://orderprintex.com/"
+                        "item": "https://demo.orderprintex.com/"
                     },
                     {
                         "@type": "ListItem",
                         "position": 2,
                         "name": "Frequently Asked Questions | OrderPrintex",
-                        "item": "https://orderprintex.com/faq"
+                        "item": "https://demo.orderprintex.com/faq"
                     }
                 ]
             }
         },
         {
             "@type": "WebPage",
-            "@id": "https://orderprintex.com/contact#webpage",
-            "url": "https://orderprintex.com/contact",
+            "@id": "https://demo.orderprintex.com/contact#webpage",
+            "url": "https://demo.orderprintex.com/contact",
             "name": "Contact & Factory Location | OrderPrintex",
             "isPartOf": {
-                "@id": "https://orderprintex.com/#website"
+                "@id": "https://demo.orderprintex.com/#website"
             },
             "breadcrumb": {
                 "@type": "BreadcrumbList",
@@ -306,25 +306,25 @@
                         "@type": "ListItem",
                         "position": 1,
                         "name": "Home",
-                        "item": "https://orderprintex.com/"
+                        "item": "https://demo.orderprintex.com/"
                     },
                     {
                         "@type": "ListItem",
                         "position": 2,
                         "name": "Contact & Factory Location | OrderPrintex",
-                        "item": "https://orderprintex.com/contact"
+                        "item": "https://demo.orderprintex.com/contact"
                     }
                 ]
             }
         },
         {
             "@type": "Service",
-            "@id": "https://orderprintex.com/services/dtf-printing#service",
-            "name": "DTF Printing Services in Delhi",
-            "url": "https://orderprintex.com/services/dtf-printing",
+            "@id": "https://demo.orderprintex.com/services/dtf-printing#service",
+            "name": "1.DTF Printing in Delhi",
+            "url": "https://demo.orderprintex.com/services/dtf-printing",
             "serviceType": "Commercial Printing",
             "provider": {
-                "@id": "https://orderprintex.com/#organization"
+                "@id": "https://demo.orderprintex.com/#organization"
             },
             "description": "Industrial printing service.",
             "areaServed": {
@@ -334,12 +334,12 @@
         },
         {
             "@type": "Service",
-            "@id": "https://orderprintex.com/services/uv-dtf-printing#service",
-            "name": "UV DTF Printing Services in Delhi",
-            "url": "https://orderprintex.com/services/uv-dtf-printing",
+            "@id": "https://demo.orderprintex.com/services/uv-dtf-printing#service",
+            "name": "2. UV DTF Printing - A Popular Choice",
+            "url": "https://demo.orderprintex.com/services/uv-dtf-printing",
             "serviceType": "Commercial Printing",
             "provider": {
-                "@id": "https://orderprintex.com/#organization"
+                "@id": "https://demo.orderprintex.com/#organization"
             },
             "description": "Industrial printing service.",
             "areaServed": {
@@ -349,12 +349,12 @@
         },
         {
             "@type": "Service",
-            "@id": "https://orderprintex.com/services/t-shirt-printing#service",
-            "name": "Custom T-Shirt Printing Studio in Delhi",
-            "url": "https://orderprintex.com/services/t-shirt-printing",
+            "@id": "https://demo.orderprintex.com/services/t-shirt-printing#service",
+            "name": "Delhi's Custom T-Shirt Printing Studio - Where Art Meets Fabric",
+            "url": "https://demo.orderprintex.com/services/t-shirt-printing",
             "serviceType": "Commercial Printing",
             "provider": {
-                "@id": "https://orderprintex.com/#organization"
+                "@id": "https://demo.orderprintex.com/#organization"
             },
             "description": "Industrial printing service.",
             "areaServed": {
@@ -364,57 +364,12 @@
         },
         {
             "@type": "Service",
-            "@id": "https://orderprintex.com/services/corporate-printing#service",
-            "name": "Corporate Printing Services in Delhi",
-            "url": "https://orderprintex.com/services/corporate-printing",
+            "@id": "https://demo.orderprintex.com/services/corporate-printing#service",
+            "name": "4. Corporate Printing Services for Businesses",
+            "url": "https://demo.orderprintex.com/services/corporate-printing",
             "serviceType": "Commercial Printing",
             "provider": {
-                "@id": "https://orderprintex.com/#organization"
-            },
-            "description": "Industrial printing service.",
-            "areaServed": {
-                "@type": "Country",
-                "name": "India"
-            }
-        },
-        {
-            "@type": "Service",
-            "@id": "https://orderprintex.com/services/custom-hoodie-printing#service",
-            "name": "Custom Hoodie Printing in Delhi",
-            "url": "https://orderprintex.com/services/custom-hoodie-printing",
-            "serviceType": "Commercial Printing",
-            "provider": {
-                "@id": "https://orderprintex.com/#organization"
-            },
-            "description": "Industrial printing service.",
-            "areaServed": {
-                "@type": "Country",
-                "name": "India"
-            }
-        },
-        {
-            "@type": "Service",
-            "@id": "https://orderprintex.com/services/uv-printing#service",
-            "name": "Direct Flatbed UV Printing Services",
-            "url": "https://orderprintex.com/services/uv-printing",
-            "serviceType": "Commercial Printing",
-            "provider": {
-                "@id": "https://orderprintex.com/#organization"
-            },
-            "description": "Industrial printing service.",
-            "areaServed": {
-                "@type": "Country",
-                "name": "India"
-            }
-        },
-        {
-            "@type": "Service",
-            "@id": "https://orderprintex.com/services/mug-cup-printing#service",
-            "name": "Custom Mug & Cup Printing in Delhi",
-            "url": "https://orderprintex.com/services/mug-cup-printing",
-            "serviceType": "Commercial Printing",
-            "provider": {
-                "@id": "https://orderprintex.com/#organization"
+                "@id": "https://demo.orderprintex.com/#organization"
             },
             "description": "Industrial printing service.",
             "areaServed": {
@@ -424,22 +379,22 @@
         },
         {
             "@type": "Product",
-            "@id": "https://orderprintex.com/product/custom-dtf-gang-sheet#product",
-            "name": "DTF Gang Sheet (22\" Wide)",
-            "url": "https://orderprintex.com/product/custom-dtf-gang-sheet",
-            "image": "https://orderprintex.com/assets/images/dtf_fabric_print.jpg",
-            "description": "Ready-to-press transfers with bright color and a soft feel. Works on cotton, polyester and blends.",
-            "sku": "OP-PRD-1",
-            "category": "Printing",
+            "@id": "https://demo.orderprintex.com/product/uv-dtf-brand-logo-sticker-567#product",
+            "name": "UV DTF Brand Logo Stickers",
+            "url": "https://demo.orderprintex.com/product/uv-dtf-brand-logo-sticker-567",
+            "image": "https://demo.orderprintex.com/assets/images/gallery_1.jpg",
+            "description": "Premium UV DTF Brand Logo Stickers with bright colours, glossy finish, sharp details, and strong adhesion. Ideal for custom branding on mugs, bottles, glass, packaging, and other smooth surfaces. Easy to apply without heat.",
+            "sku": "UV-001-31",
+            "category": "UV DTF Decals",
             "brand": {
                 "@type": "Brand",
                 "name": "OrderPrintex"
             },
             "offers": {
                 "@type": "Offer",
-                "url": "https://orderprintex.com/product/custom-dtf-gang-sheet",
+                "url": "https://demo.orderprintex.com/product/uv-dtf-brand-logo-sticker-567",
                 "priceCurrency": "INR",
-                "price": "249.00",
+                "price": "699.00",
                 "availability": "https://schema.org/InStock",
                 "itemCondition": "https://schema.org/NewCondition"
             },
@@ -458,11 +413,79 @@
         },
         {
             "@type": "Product",
-            "@id": "https://orderprintex.com/product/custom-uv-dtf-decal-sheet#product",
-            "name": "3D Gloss UV DTF Decal Sheet",
-            "url": "https://orderprintex.com/product/custom-uv-dtf-decal-sheet",
-            "image": "https://orderprintex.com/assets/images/uv_dtf_drinkware.jpg",
-            "description": "Raised, glossy decals that peel and stick on glass, steel, acrylic and plastic. Waterproof once applied.",
+            "@id": "https://demo.orderprintex.com/product/product-label-stickers#product",
+            "name": "Product Label Stickers",
+            "url": "https://demo.orderprintex.com/product/product-label-stickers",
+            "image": "https://demo.orderprintex.com/assets/images/gallery_1.jpg",
+            "description": "Custom Product Label Stickers with high-quality printing, bright colours, and durable adhesive, perfect for product branding and packaging.",
+            "sku": "PL-01",
+            "category": "Custom Stickers",
+            "brand": {
+                "@type": "Brand",
+                "name": "OrderPrintex"
+            },
+            "offers": {
+                "@type": "Offer",
+                "url": "https://demo.orderprintex.com/product/product-label-stickers",
+                "priceCurrency": "INR",
+                "price": "0.00",
+                "availability": "https://schema.org/InStock",
+                "itemCondition": "https://schema.org/NewCondition"
+            },
+            "additionalProperty": [
+                {
+                    "@type": "PropertyValue",
+                    "name": "Lead Time",
+                    "value": "24-48 Hours"
+                },
+                {
+                    "@type": "PropertyValue",
+                    "name": "Minimum Order Quantity",
+                    "value": "1"
+                }
+            ]
+        },
+        {
+            "@type": "Product",
+            "@id": "https://demo.orderprintex.com/product/custom-dtf-gang-sheet#product",
+            "name": "Custom DTF Gang Sheet",
+            "url": "https://demo.orderprintex.com/product/custom-dtf-gang-sheet",
+            "image": "https://demo.orderprintex.com/assets/images/dtf_fabric_print.jpg",
+            "description": "Premium DTF transfers featuring rich colours, clear print details, and a soft, comfortable finish. Designed to work on cotton, polyester, and blended fabrics for long-lasting results.",
+            "sku": "SDBBHW",
+            "category": "UV DTF Decals",
+            "brand": {
+                "@type": "Brand",
+                "name": "OrderPrintex"
+            },
+            "offers": {
+                "@type": "Offer",
+                "url": "https://demo.orderprintex.com/product/custom-dtf-gang-sheet",
+                "priceCurrency": "INR",
+                "price": "699.00",
+                "availability": "https://schema.org/InStock",
+                "itemCondition": "https://schema.org/NewCondition"
+            },
+            "additionalProperty": [
+                {
+                    "@type": "PropertyValue",
+                    "name": "Lead Time",
+                    "value": "24-48 Hours"
+                },
+                {
+                    "@type": "PropertyValue",
+                    "name": "Minimum Order Quantity",
+                    "value": "1"
+                }
+            ]
+        },
+        {
+            "@type": "Product",
+            "@id": "https://demo.orderprintex.com/product/uv-dtf-tumbler-bottle-wraps#product",
+            "name": "UV DTF Tumbler & Bottle Wrap",
+            "url": "https://demo.orderprintex.com/product/uv-dtf-tumbler-bottle-wraps",
+            "image": "https://demo.orderprintex.com/assets/images/uv_dtf_drinkware.jpg",
+            "description": "Custom UV DTF Tumbler & Bottle Wraps with bright colours, a glossy finish, and durable adhesion. Perfect for personalising tumblers, bottles, and other smooth surfaces.",
             "sku": "UV-001",
             "category": "UV DTF Decals",
             "brand": {
@@ -471,7 +494,7 @@
             },
             "offers": {
                 "@type": "Offer",
-                "url": "https://orderprintex.com/product/custom-uv-dtf-decal-sheet",
+                "url": "https://demo.orderprintex.com/product/uv-dtf-tumbler-bottle-wraps",
                 "priceCurrency": "INR",
                 "price": "0.00",
                 "availability": "https://schema.org/InStock",
@@ -492,181 +515,11 @@
         },
         {
             "@type": "Product",
-            "@id": "https://orderprintex.com/product/streetwear-oversized-tee#product",
-            "name": "Oversized Streetwear T-Shirt (240 GSM)",
-            "url": "https://orderprintex.com/product/streetwear-oversized-tee",
-            "image": "https://orderprintex.com/assets/images/streetwear_tee.jpg",
-            "description": "A heavy drop-shoulder tee with your design printed in DTF. Roomy fit and a soft feel.",
-            "sku": "STR-001",
-            "category": "Custom T-Shirts",
-            "brand": {
-                "@type": "Brand",
-                "name": "OrderPrintex"
-            },
-            "offers": {
-                "@type": "Offer",
-                "url": "https://orderprintex.com/product/streetwear-oversized-tee",
-                "priceCurrency": "INR",
-                "price": "0.00",
-                "availability": "https://schema.org/InStock",
-                "itemCondition": "https://schema.org/NewCondition"
-            },
-            "additionalProperty": [
-                {
-                    "@type": "PropertyValue",
-                    "name": "Lead Time",
-                    "value": "24-48 Hours"
-                },
-                {
-                    "@type": "PropertyValue",
-                    "name": "Minimum Order Quantity",
-                    "value": "1"
-                }
-            ]
-        },
-        {
-            "@type": "Product",
-            "@id": "https://orderprintex.com/product/thermal-sipper-bottle#product",
-            "name": "Custom Steel Thermal Bottle (750 ml)",
-            "url": "https://orderprintex.com/product/thermal-sipper-bottle",
-            "image": "https://orderprintex.com/assets/images/uv_dtf_drinkware.jpg",
-            "description": "A double-wall steel bottle with your logo printed on it. Good for gifts and team kits.",
-            "sku": "BTL-001",
-            "category": "Corporate Merchandise",
-            "brand": {
-                "@type": "Brand",
-                "name": "OrderPrintex"
-            },
-            "offers": {
-                "@type": "Offer",
-                "url": "https://orderprintex.com/product/thermal-sipper-bottle",
-                "priceCurrency": "INR",
-                "price": "0.00",
-                "availability": "https://schema.org/InStock",
-                "itemCondition": "https://schema.org/NewCondition"
-            },
-            "additionalProperty": [
-                {
-                    "@type": "PropertyValue",
-                    "name": "Lead Time",
-                    "value": "24-48 Hours"
-                },
-                {
-                    "@type": "PropertyValue",
-                    "name": "Minimum Order Quantity",
-                    "value": "1"
-                }
-            ]
-        },
-        {
-            "@type": "Product",
-            "@id": "https://orderprintex.com/product/apparel-mailer-box#product",
-            "name": "Branded Apparel Mailer Box",
-            "url": "https://orderprintex.com/product/apparel-mailer-box",
-            "image": "https://orderprintex.com/assets/images/packaging_box.jpg",
-            "description": "A sturdy matte black box with your logo in gold foil and gloss detail. Made for shipping apparel.",
-            "sku": "BOX-001",
-            "category": "Packaging & Boxes",
-            "brand": {
-                "@type": "Brand",
-                "name": "OrderPrintex"
-            },
-            "offers": {
-                "@type": "Offer",
-                "url": "https://orderprintex.com/product/apparel-mailer-box",
-                "priceCurrency": "INR",
-                "price": "0.00",
-                "availability": "https://schema.org/InStock",
-                "itemCondition": "https://schema.org/NewCondition"
-            },
-            "additionalProperty": [
-                {
-                    "@type": "PropertyValue",
-                    "name": "Lead Time",
-                    "value": "24-48 Hours"
-                },
-                {
-                    "@type": "PropertyValue",
-                    "name": "Minimum Order Quantity",
-                    "value": "1"
-                }
-            ]
-        },
-        {
-            "@type": "Product",
-            "@id": "https://orderprintex.com/product/holographic-stickers#product",
-            "name": "Custom Die-Cut Sticker Pack",
-            "url": "https://orderprintex.com/product/holographic-stickers",
-            "image": "https://orderprintex.com/assets/images/custom_stickers.jpg",
-            "description": "Stickers cut to your shape, in holographic and UV DTF finishes. Great for brands and giveaways.",
-            "sku": "STK-001",
-            "category": "Custom Stickers",
-            "brand": {
-                "@type": "Brand",
-                "name": "OrderPrintex"
-            },
-            "offers": {
-                "@type": "Offer",
-                "url": "https://orderprintex.com/product/holographic-stickers",
-                "priceCurrency": "INR",
-                "price": "0.00",
-                "availability": "https://schema.org/InStock",
-                "itemCondition": "https://schema.org/NewCondition"
-            },
-            "additionalProperty": [
-                {
-                    "@type": "PropertyValue",
-                    "name": "Lead Time",
-                    "value": "24-48 Hours"
-                },
-                {
-                    "@type": "PropertyValue",
-                    "name": "Minimum Order Quantity",
-                    "value": "1"
-                }
-            ]
-        },
-        {
-            "@type": "Product",
-            "@id": "https://orderprintex.com/product/bio-washed-cotton-tee#product",
-            "name": "Everyday Cotton T-Shirt (180 GSM)",
-            "url": "https://orderprintex.com/product/bio-washed-cotton-tee",
-            "image": "https://orderprintex.com/assets/images/custom_tshirt_apparel.jpg",
-            "description": "A breathable combed cotton crewneck with a soft printed design. Easy to wear all day.",
-            "sku": "TEE-001",
-            "category": "Custom T-Shirts",
-            "brand": {
-                "@type": "Brand",
-                "name": "OrderPrintex"
-            },
-            "offers": {
-                "@type": "Offer",
-                "url": "https://orderprintex.com/product/bio-washed-cotton-tee",
-                "priceCurrency": "INR",
-                "price": "0.00",
-                "availability": "https://schema.org/InStock",
-                "itemCondition": "https://schema.org/NewCondition"
-            },
-            "additionalProperty": [
-                {
-                    "@type": "PropertyValue",
-                    "name": "Lead Time",
-                    "value": "24-48 Hours"
-                },
-                {
-                    "@type": "PropertyValue",
-                    "name": "Minimum Order Quantity",
-                    "value": "1"
-                }
-            ]
-        },
-        {
-            "@type": "Product",
-            "@id": "https://orderprintex.com/product/executive-welcome-hamper#product",
+            "@id": "https://demo.orderprintex.com/product/executive-welcome-hamper#product",
             "name": "Corporate Welcome Gift Kit",
-            "url": "https://orderprintex.com/product/executive-welcome-hamper",
-            "image": "https://orderprintex.com/assets/images/corporate_swag_kit.jpg",
-            "description": "A ready gift set with branded items for new joiners and clients, packed neatly.",
+            "url": "https://demo.orderprintex.com/product/executive-welcome-hamper",
+            "image": "https://demo.orderprintex.com/assets/images/branding_stationery.jpg",
+            "description": "Make every new employee or client feel special with a corporate gift. A useful gift that has your business logo, name, tagline, and more makes it perfect for welcoming new employees and creating a lasting first impression.",
             "sku": "HMP-001",
             "category": "Custom Stationery",
             "brand": {
@@ -675,66 +528,11 @@
             },
             "offers": {
                 "@type": "Offer",
-                "url": "https://orderprintex.com/product/executive-welcome-hamper",
+                "url": "https://demo.orderprintex.com/product/executive-welcome-hamper",
                 "priceCurrency": "INR",
                 "price": "0.00",
                 "availability": "https://schema.org/InStock",
                 "itemCondition": "https://schema.org/NewCondition"
-            },
-            "additionalProperty": [
-                {
-                    "@type": "PropertyValue",
-                    "name": "Lead Time",
-                    "value": "24-48 Hours"
-                },
-                {
-                    "@type": "PropertyValue",
-                    "name": "Minimum Order Quantity",
-                    "value": "1"
-                }
-            ]
-        },
-        {
-            "@type": "Product",
-            "@id": "https://orderprintex.com/product/bookmark-03#product",
-            "name": "Custom Printed Bookmarks",
-            "url": "https://orderprintex.com/product/bookmark-03",
-            "image": "https://orderprintex.com/assets/images/branding_stationery.jpg",
-            "description": "Double-sided bookmarks on thick card, with a soft-touch finish. Good for brands, bookstores and event giveaways.",
-            "sku": "BKM-001",
-            "category": "Custom Stationery",
-            "brand": {
-                "@type": "Brand",
-                "name": "OrderPrintex"
-            },
-            "offers": {
-                "@type": "Offer",
-                "url": "https://orderprintex.com/product/bookmark-03",
-                "priceCurrency": "INR",
-                "price": "0.00",
-                "availability": "https://schema.org/InStock",
-                "itemCondition": "https://schema.org/NewCondition"
-            },
-            "review": [
-                {
-                    "@type": "Review",
-                    "reviewRating": {
-                        "@type": "Rating",
-                        "ratingValue": "5",
-                        "bestRating": "5"
-                    },
-                    "author": {
-                        "@type": "Person",
-                        "name": "Aarav Mehta"
-                    },
-                    "reviewBody": "The 350 GSM cardstock with matte lamination feels ultra premium. Fast delivery to Mumbai."
-                }
-            ],
-            "aggregateRating": {
-                "@type": "AggregateRating",
-                "ratingValue": "5",
-                "reviewCount": "1",
-                "bestRating": "5"
             },
             "additionalProperty": [
                 {
@@ -751,177 +549,150 @@
         },
         {
             "@type": "BlogPosting",
-            "@id": "https://orderprintex.com/blog/dtf-vs-screen-printing-differences-benefits-applications#article",
+            "@id": "https://demo.orderprintex.com/blog/dtf-vs-screen-printing-differences-benefits-applications#article",
             "headline": "DTF vs Screen Printing: Understanding the Differences, Benefits and Applications",
-            "url": "https://orderprintex.com/blog/dtf-vs-screen-printing-differences-benefits-applications",
-            "image": "https://orderprintex.com/assets/images/dtf_fabric_print.jpg",
+            "url": "https://demo.orderprintex.com/blog/dtf-vs-screen-printing-differences-benefits-applications",
+            "image": "https://demo.orderprintex.com/assets/images/dtf_fabric_print.jpg",
             "description": "Sooner or later, everyone who orders custom T-shirts runs into the same question: DTF vs screen printing, which one should I go for? Both methods can give you a sharp, good-looking print, but they work very differently, cost differently and suit different kinds of orders.",
-            "datePublished": "2026-11-12T13:42:25+05:30",
-            "dateModified": "2026-11-18T14:51:10+05:30",
+            "datePublished": "2026-11-12T08:12:25+05:30",
+            "dateModified": "2026-12-17T17:36:53+05:30",
             "author": {
                 "@type": "Person",
                 "name": "Printex Team"
             },
             "publisher": {
-                "@id": "https://orderprintex.com/#organization"
+                "@id": "https://demo.orderprintex.com/#organization"
             },
             "mainEntityOfPage": {
                 "@type": "WebPage",
-                "@id": "https://orderprintex.com/blog/dtf-vs-screen-printing-differences-benefits-applications"
+                "@id": "https://demo.orderprintex.com/blog/dtf-vs-screen-printing-differences-benefits-applications"
             }
         },
         {
             "@type": "BlogPosting",
-            "@id": "https://orderprintex.com/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity#article",
+            "@id": "https://demo.orderprintex.com/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity#article",
             "headline": "How Custom Printed T-Shirts Help Businesses Build Brand Identity",
-            "url": "https://orderprintex.com/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity",
-            "image": "https://orderprintex.com/assets/images/custom_tshirt_apparel.jpg",
+            "url": "https://demo.orderprintex.com/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity",
+            "image": "https://demo.orderprintex.com/assets/images/custom_tshirt_apparel.jpg",
             "description": "Walk into a busy café, an exhibition stall or a corporate office and notice what you remember afterwards. It is rarely the brochure on the counter. It is the person wearing the logo. Custom printed T-shirts for business turn everyday clothing into a small billboard that people see, remember and talk about.",
-            "datePublished": "2026-11-12T13:42:25+05:30",
-            "dateModified": "2026-11-18T14:51:11+05:30",
+            "datePublished": "2026-11-12T08:12:25+05:30",
+            "dateModified": "2026-12-17T17:14:55+05:30",
             "author": {
                 "@type": "Person",
                 "name": "By Printex"
             },
             "publisher": {
-                "@id": "https://orderprintex.com/#organization"
+                "@id": "https://demo.orderprintex.com/#organization"
             },
             "mainEntityOfPage": {
                 "@type": "WebPage",
-                "@id": "https://orderprintex.com/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity"
+                "@id": "https://demo.orderprintex.com/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity"
             }
         },
         {
             "@type": "BlogPosting",
-            "@id": "https://orderprintex.com/blog/dtf-printing-technology-custom-apparel#article",
+            "@id": "https://demo.orderprintex.com/blog/dtf-printing-technology-custom-apparel#article",
             "headline": "How DTF Printing Technology Is Transforming the Custom Apparel Industry",
-            "url": "https://orderprintex.com/blog/dtf-printing-technology-custom-apparel",
-            "image": "https://orderprintex.com/assets/images/dtf_fabric_print.jpg",
+            "url": "https://demo.orderprintex.com/blog/dtf-printing-technology-custom-apparel",
+            "image": "https://demo.orderprintex.com/assets/images/dtf_fabric_print.jpg",
             "description": "Ask anyone who has tried to start a small clothing brand a few years back, and you will hear the same story. The designs were ready, the idea was solid, but the printing costs ate everything. Screen printing wanted big quantities, and most other options either looked dull or washed out after a few cycles.",
-            "datePublished": "2026-11-02T08:55:04+05:30",
-            "dateModified": "2026-11-18T14:51:11+05:30",
+            "datePublished": "2026-11-02T03:25:04+05:30",
+            "dateModified": "2026-12-17T17:44:46+05:30",
             "author": {
                 "@type": "Person",
                 "name": "OrderPrintex Editorial Team"
             },
             "publisher": {
-                "@id": "https://orderprintex.com/#organization"
+                "@id": "https://demo.orderprintex.com/#organization"
             },
             "mainEntityOfPage": {
                 "@type": "WebPage",
-                "@id": "https://orderprintex.com/blog/dtf-printing-technology-custom-apparel"
+                "@id": "https://demo.orderprintex.com/blog/dtf-printing-technology-custom-apparel"
             }
         },
         {
             "@type": "BlogPosting",
-            "@id": "https://orderprintex.com/blog/uv-dtf-printing-product-branding#article",
+            "@id": "https://demo.orderprintex.com/blog/uv-dtf-printing-product-branding#article",
             "headline": "UV DTF Printing: How It Works and Its Applications in Product Branding",
-            "url": "https://orderprintex.com/blog/uv-dtf-printing-product-branding",
-            "image": "https://orderprintex.com/assets/images/uv_dtf_drinkware.jpg",
+            "url": "https://demo.orderprintex.com/blog/uv-dtf-printing-product-branding",
+            "image": "https://demo.orderprintex.com/assets/images/uv_dtf_drinkware.jpg",
             "description": "Pick up a premium-looking water bottle or a café mug these days and run your thumb over the logo. Chances are it feels slightly raised, glossy, and almost moulded into the surface. Most people assume that kind of finish needs expensive manufacturing. In reality, it is often UV DTF printing, a method that has quietly changed how small and mid-sized brands put their name on products.",
-            "datePublished": "2026-11-02T08:55:04+05:30",
-            "dateModified": "2026-11-18T14:51:12+05:30",
+            "datePublished": "2026-11-02T03:25:04+05:30",
+            "dateModified": "2026-12-17T17:35:07+05:30",
             "author": {
                 "@type": "Person",
                 "name": "OrderPrintex Editorial Team"
             },
             "publisher": {
-                "@id": "https://orderprintex.com/#organization"
+                "@id": "https://demo.orderprintex.com/#organization"
             },
             "mainEntityOfPage": {
                 "@type": "WebPage",
-                "@id": "https://orderprintex.com/blog/uv-dtf-printing-product-branding"
+                "@id": "https://demo.orderprintex.com/blog/uv-dtf-printing-product-branding"
             }
         },
         {
             "@type": "BlogPosting",
-            "@id": "https://orderprintex.com/blog/different-t-shirt-printing-techniques#article",
+            "@id": "https://demo.orderprintex.com/blog/different-t-shirt-printing-techniques#article",
             "headline": "Different T-Shirt Printing Techniques: A Complete Guide for Businesses",
-            "url": "https://orderprintex.com/blog/different-t-shirt-printing-techniques",
-            "image": "https://orderprintex.com/assets/images/custom_tshirt_apparel.jpg",
+            "url": "https://demo.orderprintex.com/blog/different-t-shirt-printing-techniques",
+            "image": "https://demo.orderprintex.com/assets/images/custom_tshirt_apparel.jpg",
             "description": "If you run a business, sooner or later you will need printed T-shirts. Maybe it is a uniform for your staff, merchandise for a launch, gifts for a corporate event, or a small clothing line of your own. And the moment you start asking for quotes, you run into a confusing list: screen printing, DTF, DTG, heat transfer, sublimation, vinyl, embroidery. Every printer swears by a different one, which makes choosing between T-shirt printing techniques harder than it should be.",
-            "datePublished": "2026-11-02T08:55:04+05:30",
-            "dateModified": "2026-11-18T14:51:13+05:30",
+            "datePublished": "2026-11-02T03:25:04+05:30",
+            "dateModified": "2026-12-17T17:14:53+05:30",
             "author": {
                 "@type": "Person",
                 "name": "By Printex"
             },
             "publisher": {
-                "@id": "https://orderprintex.com/#organization"
+                "@id": "https://demo.orderprintex.com/#organization"
             },
             "mainEntityOfPage": {
                 "@type": "WebPage",
-                "@id": "https://orderprintex.com/blog/different-t-shirt-printing-techniques"
+                "@id": "https://demo.orderprintex.com/blog/different-t-shirt-printing-techniques"
             }
         },
         {
             "@type": "CreativeWork",
             "name": "Detailed DTF Print on a Dark T-Shirt",
-            "image": "https://orderprintex.com/assets/images/dtf_fabric_print.jpg",
+            "image": "https://demo.orderprintex.com/assets/images/dtf_fabric_print.jpg",
             "description": "A DTF transfer with smooth color blends, a bright white base and a soft, stretchy feel that doesn’t turn stiff.",
             "creator": {
-                "@id": "https://orderprintex.com/#organization"
+                "@id": "https://demo.orderprintex.com/#organization"
             }
         },
         {
             "@type": "CreativeWork",
             "name": "UV DTF Decals on Glass & Tumbler Curved Surfaces",
-            "image": "https://orderprintex.com/assets/images/uv_dtf_drinkware.jpg",
+            "image": "https://demo.orderprintex.com/assets/images/uv_dtf_drinkware.jpg",
             "description": "Industrial-adhesion 3D tactile UV DTF stickers applied seamlessly onto curved stainless steel bottles and glassware with spot gloss varnish.",
             "creator": {
-                "@id": "https://orderprintex.com/#organization"
+                "@id": "https://demo.orderprintex.com/#organization"
             }
         },
         {
             "@type": "CreativeWork",
             "name": "Heavyweight 240 GSM Streetwear Graphic Tee",
-            "image": "https://orderprintex.com/assets/images/streetwear_tee.jpg",
+            "image": "https://demo.orderprintex.com/assets/images/streetwear_tee.jpg",
             "description": "Vintage washed boxy drop-shoulder t-shirt with photographic DTF chest graphic, double-needle stitched seams, and tight retail ribbing.",
             "creator": {
-                "@id": "https://orderprintex.com/#organization"
-            }
-        },
-        {
-            "@type": "CreativeWork",
-            "name": "Luxury Apparel Unboxing Mailer Packaging Box",
-            "image": "https://orderprintex.com/assets/images/packaging_box.jpg",
-            "description": "Custom matte black corrugated mailer box with hot-stamped gold foil logo, spot UV accents, and inner branded tissue wrap.",
-            "creator": {
-                "@id": "https://orderprintex.com/#organization"
+                "@id": "https://demo.orderprintex.com/#organization"
             }
         },
         {
             "@type": "CreativeWork",
             "name": "Custom Die-Cut & Holographic Decal Collection",
-            "image": "https://orderprintex.com/assets/images/custom_stickers.jpg",
+            "image": "https://demo.orderprintex.com/assets/images/custom_stickers.jpg",
             "description": "Multi-surface peel-and-stick vinyl decals with embossed gloss spot varnish, iridescent light reflection, and permanent acrylic bond.",
             "creator": {
-                "@id": "https://orderprintex.com/#organization"
-            }
-        },
-        {
-            "@type": "CreativeWork",
-            "name": "Executive Corporate Swag & Client Gifting Kit",
-            "image": "https://orderprintex.com/assets/images/corporate_swag_kit.jpg",
-            "description": "Turnkey corporate onboarding kit runs featuring customized insulated drinkware, embossed diary, and stylus pen in a bespoke gift hamper.",
-            "creator": {
-                "@id": "https://orderprintex.com/#organization"
-            }
-        },
-        {
-            "@type": "CreativeWork",
-            "name": "Luxury Embossed Branding Collateral & Stationery",
-            "image": "https://orderprintex.com/assets/images/branding_stationery.jpg",
-            "description": "Thick crimson red and warm beige business cards with edge gilding, debossed linen corporate journal, and executive presentation folders.",
-            "creator": {
-                "@id": "https://orderprintex.com/#organization"
+                "@id": "https://demo.orderprintex.com/#organization"
             }
         },
         {
             "@type": "FAQPage",
-            "@id": "https://orderprintex.com/faq#faqpage",
+            "@id": "https://demo.orderprintex.com/faq#faqpage",
             "name": "OrderPrintex Frequently Asked Questions",
-            "url": "https://orderprintex.com/faq",
+            "url": "https://demo.orderprintex.com/faq",
             "mainEntity": [
                 {
                     "@type": "Question",

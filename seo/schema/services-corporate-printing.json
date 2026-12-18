@@ -3,17 +3,17 @@
     "@graph": [
         {
             "@type": "Organization",
-            "@id": "http://localhost/OrderPrintex/#organization",
+            "@id": "https://demo.orderprintex.com/#organization",
             "name": "OrderPrintex",
             "alternateName": "PRINTEX Delhi",
-            "url": "http://localhost/OrderPrintex/",
+            "url": "https://demo.orderprintex.com/",
             "logo": {
                 "@type": "ImageObject",
-                "@id": "http://localhost/OrderPrintex/#logo",
-                "url": "http://localhost/OrderPrintex/assets/images/logo.png",
+                "@id": "https://demo.orderprintex.com/#logo",
+                "url": "https://demo.orderprintex.com/assets/images/logo.png",
                 "caption": "OrderPrintex Logo"
             },
-            "image": "http://localhost/OrderPrintex/assets/images/dtf_fabric_print.jpg",
+            "image": "https://demo.orderprintex.com/assets/images/dtf_fabric_print.jpg",
             "telephone": "+919354028199",
             "email": "sales@orderprintex.com",
             "address": {
@@ -33,15 +33,15 @@
         },
         {
             "@type": "LocalBusiness",
-            "@id": "http://localhost/OrderPrintex/#localbusiness",
+            "@id": "https://demo.orderprintex.com/#localbusiness",
             "name": "OrderPrintex Delhi Printing Facility",
-            "image": "http://localhost/OrderPrintex/assets/images/dtf_fabric_print.jpg",
-            "url": "http://localhost/OrderPrintex/",
+            "image": "https://demo.orderprintex.com/assets/images/dtf_fabric_print.jpg",
+            "url": "https://demo.orderprintex.com/",
             "telephone": "+919354028199",
             "email": "sales@orderprintex.com",
             "priceRange": "₹₹",
             "parentOrganization": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "https://demo.orderprintex.com/#organization"
             },
             "address": {
                 "@type": "PostalAddress",
@@ -74,88 +74,88 @@
         },
         {
             "@type": "WebSite",
-            "@id": "http://localhost/OrderPrintex/#website",
+            "@id": "https://demo.orderprintex.com/#website",
             "name": "OrderPrintex",
-            "url": "http://localhost/OrderPrintex/",
+            "url": "https://demo.orderprintex.com/",
             "publisher": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "https://demo.orderprintex.com/#organization"
             },
             "potentialAction": {
                 "@type": "SearchAction",
                 "target": {
                     "@type": "EntryPoint",
-                    "urlTemplate": "http://localhost/OrderPrintex/products.php?search={search_term_string}"
+                    "urlTemplate": "https://demo.orderprintex.com/products.php?search={search_term_string}"
                 },
                 "query-input": "required name=search_term_string"
             }
         },
         {
             "@type": "WebPage",
-            "@id": "http://localhost/OrderPrintex/services/corporate-printing#webpage",
-            "url": "http://localhost/OrderPrintex/services/corporate-printing",
-            "name": "Corporate Printing Services in Delhi | OrderPrintex",
+            "@id": "http://localhost/orderprintex/services/corporate-printing#webpage",
+            "url": "http://localhost/orderprintex/services/corporate-printing",
+            "name": "4. Corporate Printing Services for Businesses | OrderPrintex",
             "description": "End-to-end branded merchandise, drinkware, and executive employee welcome kits.",
             "isPartOf": {
-                "@id": "http://localhost/OrderPrintex/#website"
+                "@id": "http://localhost/orderprintex/#website"
             },
             "about": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "http://localhost/orderprintex/#organization"
             },
             "breadcrumb": {
-                "@id": "http://localhost/OrderPrintex/services/corporate-printing#breadcrumb"
+                "@id": "http://localhost/orderprintex/services/corporate-printing#breadcrumb"
             },
             "mainEntity": {
-                "@id": "http://localhost/OrderPrintex/services/corporate-printing#service"
+                "@id": "http://localhost/orderprintex/services/corporate-printing#service"
             }
         },
         {
             "@type": "Service",
-            "@id": "http://localhost/OrderPrintex/services/corporate-printing#service",
-            "name": "Corporate Printing Services in Delhi",
-            "url": "http://localhost/OrderPrintex/services/corporate-printing",
+            "@id": "http://localhost/orderprintex/services/corporate-printing#service",
+            "name": "4. Corporate Printing Services for Businesses",
+            "url": "http://localhost/orderprintex/services/corporate-printing",
             "mainEntityOfPage": {
-                "@id": "http://localhost/OrderPrintex/services/corporate-printing#webpage"
+                "@id": "http://localhost/orderprintex/services/corporate-printing#webpage"
             },
             "serviceType": "Corporate Merchandise & Kits",
             "description": "End-to-end branded merchandise, drinkware, and executive employee welcome kits.",
             "provider": {
-                "@id": "http://localhost/OrderPrintex/#localbusiness"
+                "@id": "http://localhost/orderprintex/#localbusiness"
             },
             "areaServed": {
                 "@type": "Country",
                 "name": "India"
             },
-            "image": "http://localhost/OrderPrintex/assets/images/corporate_swag_kit.jpg"
+            "image": "http://localhost/orderprintex/assets/images/corporate_swag_kit.jpg"
         },
         {
             "@type": "BreadcrumbList",
-            "@id": "http://localhost/OrderPrintex/services/corporate-printing#breadcrumb",
+            "@id": "http://localhost/orderprintex/services/corporate-printing#breadcrumb",
             "itemListElement": [
                 {
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "http://localhost/OrderPrintex/"
+                    "item": "http://localhost/orderprintex/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Printing Services",
-                    "item": "http://localhost/OrderPrintex/services"
+                    "item": "http://localhost/orderprintex/services"
                 },
                 {
                     "@type": "ListItem",
                     "position": 3,
-                    "name": "Corporate Printing Services in Delhi",
-                    "item": "http://localhost/OrderPrintex/services/corporate-printing"
+                    "name": "4. Corporate Printing Services for Businesses",
+                    "item": "http://localhost/orderprintex/services/corporate-printing"
                 }
             ]
         },
         {
             "@type": "FAQPage",
-            "@id": "http://localhost/OrderPrintex/services/corporate-printing#faqpage",
-            "url": "http://localhost/OrderPrintex/services/corporate-printing",
-            "name": "Corporate Printing Services in Delhi FAQs",
+            "@id": "http://localhost/orderprintex/services/corporate-printing#faqpage",
+            "url": "http://localhost/orderprintex/services/corporate-printing",
+            "name": "4. Corporate Printing Services for Businesses FAQs",
             "mainEntity": [
                 {
                     "@type": "Question",

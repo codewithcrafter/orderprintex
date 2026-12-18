@@ -3,17 +3,17 @@
     "@graph": [
         {
             "@type": "Organization",
-            "@id": "http://localhost/OrderPrintex/#organization",
+            "@id": "https://demo.orderprintex.com/#organization",
             "name": "OrderPrintex",
             "alternateName": "PRINTEX Delhi",
-            "url": "http://localhost/OrderPrintex/",
+            "url": "https://demo.orderprintex.com/",
             "logo": {
                 "@type": "ImageObject",
-                "@id": "http://localhost/OrderPrintex/#logo",
-                "url": "http://localhost/OrderPrintex/assets/images/logo.png",
+                "@id": "https://demo.orderprintex.com/#logo",
+                "url": "https://demo.orderprintex.com/assets/images/logo.png",
                 "caption": "OrderPrintex Logo"
             },
-            "image": "http://localhost/OrderPrintex/assets/images/dtf_fabric_print.jpg",
+            "image": "https://demo.orderprintex.com/assets/images/dtf_fabric_print.jpg",
             "telephone": "+919354028199",
             "email": "sales@orderprintex.com",
             "address": {
@@ -33,15 +33,15 @@
         },
         {
             "@type": "LocalBusiness",
-            "@id": "http://localhost/OrderPrintex/#localbusiness",
+            "@id": "https://demo.orderprintex.com/#localbusiness",
             "name": "OrderPrintex Delhi Printing Facility",
-            "image": "http://localhost/OrderPrintex/assets/images/dtf_fabric_print.jpg",
-            "url": "http://localhost/OrderPrintex/",
+            "image": "https://demo.orderprintex.com/assets/images/dtf_fabric_print.jpg",
+            "url": "https://demo.orderprintex.com/",
             "telephone": "+919354028199",
             "email": "sales@orderprintex.com",
             "priceRange": "₹₹",
             "parentOrganization": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "https://demo.orderprintex.com/#organization"
             },
             "address": {
                 "@type": "PostalAddress",
@@ -74,35 +74,35 @@
         },
         {
             "@type": "WebSite",
-            "@id": "http://localhost/OrderPrintex/#website",
+            "@id": "https://demo.orderprintex.com/#website",
             "name": "OrderPrintex",
-            "url": "http://localhost/OrderPrintex/",
+            "url": "https://demo.orderprintex.com/",
             "publisher": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "https://demo.orderprintex.com/#organization"
             },
             "potentialAction": {
                 "@type": "SearchAction",
                 "target": {
                     "@type": "EntryPoint",
-                    "urlTemplate": "http://localhost/OrderPrintex/products.php?search={search_term_string}"
+                    "urlTemplate": "https://demo.orderprintex.com/products.php?search={search_term_string}"
                 },
                 "query-input": "required name=search_term_string"
             }
         },
         {
             "@type": "FAQPage",
-            "@id": "http://localhost/OrderPrintex/faq#webpage",
-            "url": "http://localhost/OrderPrintex/faq",
+            "@id": "http://localhost/orderprintex/faq#webpage",
+            "url": "http://localhost/orderprintex/faq",
             "name": "Frequently Asked Questions | OrderPrintex",
             "description": "Answers to questions about artwork uploads, DTF transfer settings, wash care, turnaround, and volume pricing.",
             "isPartOf": {
-                "@id": "http://localhost/OrderPrintex/#website"
+                "@id": "http://localhost/orderprintex/#website"
             },
             "about": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "http://localhost/orderprintex/#organization"
             },
             "breadcrumb": {
-                "@id": "http://localhost/OrderPrintex/faq#breadcrumb"
+                "@id": "http://localhost/orderprintex/faq#breadcrumb"
             },
             "mainEntity": [
                 {
@@ -261,19 +261,19 @@
         },
         {
             "@type": "BreadcrumbList",
-            "@id": "http://localhost/OrderPrintex/faq#breadcrumb",
+            "@id": "http://localhost/orderprintex/faq#breadcrumb",
             "itemListElement": [
                 {
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "http://localhost/OrderPrintex/"
+                    "item": "http://localhost/orderprintex/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "FAQ",
-                    "item": "http://localhost/OrderPrintex/faq"
+                    "item": "http://localhost/orderprintex/faq"
                 }
             ]
         }

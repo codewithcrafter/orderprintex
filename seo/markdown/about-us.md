@@ -1,6 +1,6 @@
 # About Us | OrderPrintex
 
-- **Canonical URL**: <https://orderprintex.com/about-us>
+- **Canonical URL**: <https://demo.orderprintex.com/about-us>
 - **Published Date**: 2026-11-03
 
 ## Page Content
@@ -9,4 +9,4 @@ OrderPrintex is India's premier industrial DTF and UV DTF contract printing faci
 
 ---
 
-Published by [OrderPrintex Commercial Printing Studio](<https://orderprintex.com/>).
+Published by [OrderPrintex Commercial Printing Studio](<https://demo.orderprintex.com/>).

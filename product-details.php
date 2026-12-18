@@ -571,8 +571,8 @@ foreach ($supplementalImages as $sImg) {
       <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.25rem;">
         <span style="background:#202020; color:#E8C45A; border:1px solid #40351E; width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1rem;">02</span>
         <div>
-          <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#D4AF37;">Calibrated Parameters</div>
-          <h2 style="font-size:clamp(1.25rem, 2vw, 1.6rem); color:#F5F1E8; margin:0; font-weight:800;">Technical Specifications</h2>
+          <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#D4AF37;"><?= e(product_section_heading($product, 'specs')['eyebrow']) ?></div>
+          <h2 style="font-size:clamp(1.25rem, 2vw, 1.6rem); color:#F5F1E8; margin:0; font-weight:800;"><?= e(product_section_heading($product, 'specs')['title']) ?></h2>
         </div>
       </div>
       <div style="width:40px; height:3px; background:var(--gold); border-radius:2px; margin-bottom:1.5rem;"></div>
@@ -600,8 +600,8 @@ foreach ($supplementalImages as $sImg) {
       <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.25rem;">
         <span style="background:#202020; color:#E8C45A; border:1px solid #40351E; width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1rem;">03</span>
         <div>
-          <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#D4AF37;">Prepress Standards</div>
-          <h2 style="font-size:clamp(1.25rem, 2vw, 1.6rem); color:#F5F1E8; margin:0; font-weight:800;">Artwork &amp; File Guidelines</h2>
+          <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#D4AF37;"><?= e(product_section_heading($product, 'artwork')['eyebrow']) ?></div>
+          <h2 style="font-size:clamp(1.25rem, 2vw, 1.6rem); color:#F5F1E8; margin:0; font-weight:800;"><?= e(product_section_heading($product, 'artwork')['title']) ?></h2>
         </div>
       </div>
       <div style="width:40px; height:3px; background:var(--gold); border-radius:2px; margin-bottom:1.5rem;"></div>
@@ -613,24 +613,24 @@ foreach ($supplementalImages as $sImg) {
         </p>
       </div>
 
+      <?php $artworkCards = product_info_cards($product, 'artwork')['cards']; ?>
+      <?php if (!empty($artworkCards)): ?>
       <div class="guideline-cards-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem;">
+        <?php foreach ($artworkCards as $card): ?>
         <div class="guideline-card" style="padding:1.25rem; border:1px solid #40351E; border-radius:8px; background:#181818; box-shadow:0 4px 14px rgba(0,0,0,0.45); display:flex; flex-direction:column; justify-content:flex-start; min-height:100%;">
-          <div class="guideline-title" style="font-weight:700; color:#E8C45A; font-size:0.95rem; margin-bottom:0.35rem; line-height:1.3;">Resolution &amp; Scale</div>
-          <div class="guideline-desc" style="font-size:0.85rem; color:#B8B1A3; line-height:1.55; margin:0;">Minimum 300 DPI at 100% finished reproduction scale. Never upscale low-res raster imagery.</div>
+          <?php if ($card['title'] !== ''): ?>
+          <div class="guideline-title" style="font-weight:700; color:#E8C45A; font-size:0.95rem; margin-bottom:0.35rem; line-height:1.3;"><?= e($card['title']) ?></div>
+          <?php endif; ?>
+          <?php if ($card['value'] !== ''): ?>
+          <div style="font-size:1.1rem; font-weight:800; color:#FFD76A; margin-bottom:0.3rem;"><?= e($card['value']) ?></div>
+          <?php endif; ?>
+          <?php if ($card['desc'] !== ''): ?>
+          <div class="guideline-desc" style="font-size:0.85rem; color:#B8B1A3; line-height:1.55; margin:0;"><?= e($card['desc']) ?></div>
+          <?php endif; ?>
         </div>
-        <div class="guideline-card" style="padding:1.25rem; border:1px solid #40351E; border-radius:8px; background:#181818; box-shadow:0 4px 14px rgba(0,0,0,0.45); display:flex; flex-direction:column; justify-content:flex-start; min-height:100%;">
-          <div class="guideline-title" style="font-weight:700; color:#E8C45A; font-size:0.95rem; margin-bottom:0.35rem; line-height:1.3;">Accepted Formats</div>
-          <div class="guideline-desc" style="font-size:0.85rem; color:#B8B1A3; line-height:1.55; margin:0;">PNG (transparent), Adobe Illustrator (.AI), PDF (vector curves), PSD, or SVG.</div>
-        </div>
-        <div class="guideline-card" style="padding:1.25rem; border:1px solid #40351E; border-radius:8px; background:#181818; box-shadow:0 4px 14px rgba(0,0,0,0.45); display:flex; flex-direction:column; justify-content:flex-start; min-height:100%;">
-          <div class="guideline-title" style="font-weight:700; color:#E8C45A; font-size:0.95rem; margin-bottom:0.35rem; line-height:1.3;">Color Profile</div>
-          <div class="guideline-desc" style="font-size:0.85rem; color:#B8B1A3; line-height:1.55; margin:0;">CMYK or RGB embedded with standard ICC profiles. Prepress RIP auto-maps to vivid gamut.</div>
-        </div>
-        <div class="guideline-card" style="padding:1.25rem; border:1px solid #40351E; border-radius:8px; background:#181818; box-shadow:0 4px 14px rgba(0,0,0,0.45); display:flex; flex-direction:column; justify-content:flex-start; min-height:100%;">
-          <div class="guideline-title" style="font-weight:700; color:#E8C45A; font-size:0.95rem; margin-bottom:0.35rem; line-height:1.3;">Transparency Check</div>
-          <div class="guideline-desc" style="font-size:0.85rem; color:#B8B1A3; line-height:1.55; margin:0;">Background must be 100% transparent. Feathered edges should maintain sharp anti-aliasing.</div>
-        </div>
+        <?php endforeach; ?>
       </div>
+      <?php endif; ?>
     </section>
     <?php endif; ?>
 
@@ -642,8 +642,8 @@ foreach ($supplementalImages as $sImg) {
       <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.25rem;">
         <span style="background:#202020; color:#E8C45A; border:1px solid #40351E; width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1rem;">04</span>
         <div>
-          <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#D4AF37;">Substrate Engineering</div>
-          <h2 style="font-size:clamp(1.25rem, 2vw, 1.6rem); color:#F5F1E8; margin:0; font-weight:800;">Application &amp; Heat Press Guide</h2>
+          <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#D4AF37;"><?= e(product_section_heading($product, 'application')['eyebrow']) ?></div>
+          <h2 style="font-size:clamp(1.25rem, 2vw, 1.6rem); color:#F5F1E8; margin:0; font-weight:800;"><?= e(product_section_heading($product, 'application')['title']) ?></h2>
         </div>
       </div>
       <div style="width:40px; height:3px; background:var(--gold); border-radius:2px; margin-bottom:1.5rem;"></div>
@@ -652,29 +652,25 @@ foreach ($supplementalImages as $sImg) {
         <?= nl2br(e($product['application_guide'])) ?>
       </div>
 
-      <!-- Standard 4-Step Pressing Matrix -->
+      <!-- 4-Step Application Matrix (editable per product in Admin -> Section 4 cards) -->
+      <?php $applicationCards = product_info_cards($product, 'application')['cards']; ?>
+      <?php if (!empty($applicationCards)): ?>
       <div class="product-spec-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1rem;">
+        <?php foreach ($applicationCards as $card): ?>
         <div style="background:#111111; padding:1.25rem; border-radius:var(--radius-sm); border:1px solid #40351E; text-align:center;">
-          <div style="font-weight:700; color:#E8C45A; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">1. Temperature</div>
-          <div style="font-size:1.35rem; font-weight:800; color:#FFD76A; margin:0.35rem 0;">155°C – 165°C</div>
-          <div style="font-size:0.8rem; color:#B8B1A3;">Optimal for polyurethane adhesive activation.</div>
+          <?php if ($card['title'] !== ''): ?>
+          <div style="font-weight:700; color:#E8C45A; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;"><?= e($card['title']) ?></div>
+          <?php endif; ?>
+          <?php if ($card['value'] !== ''): ?>
+          <div style="font-size:1.35rem; font-weight:800; color:#FFD76A; margin:0.35rem 0;"><?= e($card['value']) ?></div>
+          <?php endif; ?>
+          <?php if ($card['desc'] !== ''): ?>
+          <div style="font-size:0.8rem; color:#B8B1A3;"><?= e($card['desc']) ?></div>
+          <?php endif; ?>
         </div>
-        <div style="background:#111111; padding:1.25rem; border-radius:var(--radius-sm); border:1px solid #40351E; text-align:center;">
-          <div style="font-weight:700; color:#E8C45A; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">2. Pressure &amp; Time</div>
-          <div style="font-size:1.35rem; font-weight:800; color:#FFD76A; margin:0.35rem 0;">15 Seconds</div>
-          <div style="font-size:0.8rem; color:#B8B1A3;">Medium-high pressure (40–50 PSI) for fiber lock.</div>
-        </div>
-        <div style="background:#111111; padding:1.25rem; border-radius:var(--radius-sm); border:1px solid #40351E; text-align:center;">
-          <div style="font-weight:700; color:#E8C45A; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">3. Peel Method</div>
-          <div style="font-size:1.35rem; font-weight:800; color:#FFD76A; margin:0.35rem 0;">Cold Peel</div>
-          <div style="font-size:0.8rem; color:#B8B1A3;">Allow sheet to reach room temperature before peel.</div>
-        </div>
-        <div style="background:#111111; padding:1.25rem; border-radius:var(--radius-sm); border:1px solid #40351E; text-align:center;">
-          <div style="font-weight:700; color:#E8C45A; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">4. Post-Press</div>
-          <div style="font-size:1.35rem; font-weight:800; color:#FFD76A; margin:0.35rem 0;">5 Seconds</div>
-          <div style="font-size:0.8rem; color:#B8B1A3;">Finish with silicone parchment for a soft hand feel.</div>
-        </div>
+        <?php endforeach; ?>
       </div>
+      <?php endif; ?>
     </section>
     <?php endif; ?>
 
@@ -839,8 +835,8 @@ foreach ($supplementalImages as $sImg) {
       <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.25rem;">
         <span style="background:#202020; color:#E8C45A; border:1px solid #40351E; width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1rem;">06</span>
         <div>
-          <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#D4AF37;">Logistics &amp; Delivery</div>
-          <h2 style="font-size:clamp(1.25rem, 2vw, 1.6rem); color:#F5F1E8; margin:0; font-weight:800;">Turnaround &amp; PAN-India Shipping</h2>
+          <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#D4AF37;"><?= e(product_section_heading($product, 'shipping')['eyebrow']) ?></div>
+          <h2 style="font-size:clamp(1.25rem, 2vw, 1.6rem); color:#F5F1E8; margin:0; font-weight:800;"><?= e(product_section_heading($product, 'shipping')['title']) ?></h2>
         </div>
       </div>
       <div style="width:40px; height:3px; background:var(--gold); border-radius:2px; margin-bottom:1.5rem;"></div>

@@ -15,28 +15,37 @@ if (defined('ORDERPRINTEX_CONFIG_LOADED')) {
 }
 define('ORDERPRINTEX_CONFIG_LOADED', true);
 
-// Error Reporting (Display errors in local development, toggle for production)
-ini_set('display_errors', '1');
-ini_set('display_startup_errors', '1');
-error_reporting(E_ALL);
-
 // Timezone
 date_default_timezone_set('Asia/Kolkata');
 
 // Database Configuration
 // Smart Hostinger Server / Local detection:
 // On Hostinger web server, internal scripts connect via 'localhost', while remote tools use 'srv1192.hstgr.io'
-$isHostinger = (isset($_SERVER['HTTP_HOST']) && strpos($_SERVER['HTTP_HOST'], 'orderprintex.com') !== false) 
+$isHostinger = (isset($_SERVER['HTTP_HOST']) && strpos($_SERVER['HTTP_HOST'], 'orderprintex.com') !== false)
                || (isset($_SERVER['DOCUMENT_ROOT']) && strpos($_SERVER['DOCUMENT_ROOT'], 'u836031502') !== false)
                || (PHP_OS_FAMILY !== 'Windows' && is_dir('/home/u836031502'));
 
-// Live (Hostinger) vs local XAMPP (phpMyAdmin DB "orderprintex", user root, no password)
+// Error Reporting: shown on screen only on local XAMPP. On Hostinger visitors never see
+// PHP errors (paths, code lines); every error is still written to the server error log
+// (hPanel -> Advanced -> PHP error logs).
+error_reporting(E_ALL);
+ini_set('log_errors', '1');
+ini_set('display_errors', $isHostinger ? '0' : '1');
+ini_set('display_startup_errors', $isHostinger ? '0' : '1');
+
+// The site ALWAYS uses the live Hostinger database (also when run on local XAMPP).
+//   On the Hostinger server: connects via 'localhost'.
+//   Anywhere else (local XAMPP): connects remotely to srv1192.hstgr.io.
+//     Needs hPanel -> Databases -> Remote MySQL -> your IPv4 added.
+//     Everything done locally (orders, leads, product edits) changes LIVE data.
+// Remote host is forced to IPv4 (gethostbyname returns IPv4 only): Hostinger Remote MySQL allows
+// only the whitelisted IPv4, so an IPv6 connection would be refused with "Access denied".
 define('DB_DRIVER', getenv('DB_DRIVER') ?: 'mysql');
-define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
+define('DB_HOST', getenv('DB_HOST') ?: ($isHostinger ? 'localhost' : gethostbyname('srv1192.hstgr.io')));
 define('DB_PORT', getenv('DB_PORT') ?: '3306');
-define('DB_NAME', getenv('DB_NAME') ?: ($isHostinger ? 'u836031502_orderprintex' : 'orderprintex'));
-define('DB_USER', getenv('DB_USER') ?: ($isHostinger ? 'u836031502_admin' : 'root'));
-define('DB_PASS', getenv('DB_PASS') ?: ($isHostinger ? 'Orderprintex@2026' : ''));
+define('DB_NAME', getenv('DB_NAME') ?: 'u836031502_orderprintex');
+define('DB_USER', getenv('DB_USER') ?: 'u836031502_admin');
+define('DB_PASS', getenv('DB_PASS') ?: 'Orderprintex@2026');
 define('DB_CHARSET', 'utf8mb4');
 define('DB_SQLITE_PATH', __DIR__ . '/../database/orderprintex.sqlite');
 

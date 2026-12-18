@@ -293,210 +293,56 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
 
 <section class="print-solutions" id="print-solutions-section" data-print-motion aria-labelledby="print-solutions-title">
   <div class="print-showcase-inner">
+    <?php
+    $appsHeading = home_applications_heading();
+    $appsRows = array_chunk(home_applications_active(), 4);
+    ?>
     <header class="solutions-heading">
-      <span class="print-eyebrow">PRINTING SOLUTIONS &amp; APPLICATIONS</span>
-      <h2 id="print-solutions-title">Custom Printing for Brands,<br>Businesses &amp; <em>Every Occasion</em></h2>
-      <p>From a personal gift to your next collection, put your design where it belongs.</p>
+      <span class="print-eyebrow"><?= e($appsHeading['eyebrow']) ?></span>
+      <h2 id="print-solutions-title"><?= nl2br(e($appsHeading['heading']), false) ?><?php if ($appsHeading['highlight'] !== ''): ?> <em><?= e($appsHeading['highlight']) ?></em><?php endif; ?></h2>
+      <?php if ($appsHeading['subtitle'] !== ''): ?><p><?= e($appsHeading['subtitle']) ?></p><?php endif; ?>
     </header>
 
+    <!-- Items come from Admin → Home: Printing Solutions (table home_applications) -->
     <div class="expanding-gallery-container" role="region" aria-label="Printing Applications Gallery">
-      <!-- ROW 1 -->
-      <div class="expanding-gallery-row" data-gallery-row="1">
-        <!-- 1. Personal Gifts (Default Expanded Panel) -->
-        <article class="gallery-panel active" data-panel-index="0" tabindex="0" role="button" aria-expanded="true" aria-label="Personal Gifts: Print a personal design for someone special.">
+      <?php $panelIndex = 0; foreach ($appsRows as $rowIdx => $rowItems): ?>
+      <div class="expanding-gallery-row" data-gallery-row="<?= $rowIdx + 1 ?>">
+        <?php foreach ($rowItems as $i => $app):
+          // Row 1 opens its first card, later rows their last card (matches the gallery script)
+          $isActive = $rowIdx === 0 ? $i === 0 : $i === count($rowItems) - 1;
+          $img = home_application_image((string)($app['image_url'] ?? ''));
+          $title = (string)($app['title'] ?? '');
+          $desc = (string)($app['description'] ?? '');
+          $btnText = trim((string)($app['button_text'] ?? '')) ?: ('Inquire About ' . $title);
+          $isDirectLink = ($app['button_action'] ?? 'enquiry') === 'link';
+        ?>
+        <article class="gallery-panel<?= $isActive ? ' active' : '' ?>" data-panel-index="<?= $panelIndex++ ?>" tabindex="0" role="button" aria-expanded="<?= $isActive ? 'true' : 'false' ?>" aria-label="<?= e($title . ($desc !== '' ? ': ' . $desc : '')) ?>">
           <div class="gallery-panel-bg">
             <picture>
-              <source srcset="<?= url('assets/images/custom_stickers.webp') ?>" type="image/webp">
-              <img src="<?= url('assets/images/custom_stickers.jpg') ?>" alt="Personal Gifts - Personalized gift stickers and customized products" width="1200" height="896" loading="lazy">
+              <?php if ($img['webp']): ?><source srcset="<?= e($img['webp']) ?>" type="image/webp"><?php endif; ?>
+              <img src="<?= e($img['src']) ?>" alt="<?= e(($app['image_alt'] ?? '') ?: $title) ?>" width="1200" height="896" loading="lazy">
             </picture>
             <div class="gallery-panel-overlay"></div>
           </div>
           <div class="gallery-vertical-label" aria-hidden="true">
-            <span class="gallery-panel-vtitle">Personal Gifts</span>
+            <span class="gallery-panel-vtitle"><?= e($title) ?></span>
           </div>
           <div class="gallery-panel-content">
+            <?php if (!empty($app['tag'])): ?>
             <div class="gallery-panel-header">
-              <span class="gallery-panel-tag">PERSONAL GIFTS</span>
+              <span class="gallery-panel-tag"><?= e($app['tag']) ?></span>
             </div>
-            <h3 class="gallery-panel-title">Personal Gifts</h3>
-            <p class="gallery-panel-desc">Print a personal design for someone special.</p>
+            <?php endif; ?>
+            <h3 class="gallery-panel-title"><?= e($title) ?></h3>
+            <?php if ($desc !== ''): ?><p class="gallery-panel-desc"><?= e($desc) ?></p><?php endif; ?>
             <div class="gallery-panel-footer">
-              <a class="gallery-panel-link" href="<?= url('contact') ?>" data-app-name="Personal Gifts"><span>Inquire About Personal Gifts</span><span aria-hidden="true">&nearr;</span></a>
+              <a class="gallery-panel-link" href="<?= e(url(($app['link_url'] ?? '') ?: 'contact')) ?>" data-app-name="<?= e($title) ?>"<?= $isDirectLink ? ' data-direct-link' : '' ?>><span><?= e($btnText) ?></span><span aria-hidden="true">&nearr;</span></a>
             </div>
           </div>
         </article>
-
-        <!-- 2. Couple T-Shirts -->
-        <article class="gallery-panel" data-panel-index="1" tabindex="0" role="button" aria-expanded="false" aria-label="Couple T-Shirts: Matching designs for two.">
-          <div class="gallery-panel-bg">
-            <picture>
-              <source srcset="<?= url('assets/images/custom_tshirt_apparel.webp') ?>" type="image/webp">
-              <img src="<?= url('assets/images/custom_tshirt_apparel.jpg') ?>" alt="Couple T-Shirts - Matching studio apparel and designs for two" width="1200" height="896" loading="lazy">
-            </picture>
-            <div class="gallery-panel-overlay"></div>
-          </div>
-          <div class="gallery-vertical-label" aria-hidden="true">
-            <span class="gallery-panel-vtitle">Couple T-Shirts</span>
-          </div>
-          <div class="gallery-panel-content">
-            <div class="gallery-panel-header">
-              <span class="gallery-panel-tag">COUPLE APPAREL</span>
-            </div>
-            <h3 class="gallery-panel-title">Couple T-Shirts</h3>
-            <p class="gallery-panel-desc">Matching designs for two.</p>
-            <div class="gallery-panel-footer">
-              <a class="gallery-panel-link" href="<?= service_url('t-shirt-printing') ?>" data-app-name="Couple T-Shirts"><span>Explore Couple T-Shirts</span><span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 3. Occasion Gifts -->
-        <article class="gallery-panel" data-panel-index="2" tabindex="0" role="button" aria-expanded="false" aria-label="Occasion Gifts: Personalized prints for celebrations.">
-          <div class="gallery-panel-bg">
-            <picture>
-              <source srcset="<?= url('assets/images/dtf_fabric_print.webp') ?>" type="image/webp">
-              <img src="<?= url('assets/images/dtf_fabric_print.jpg') ?>" alt="Occasion Gifts - Birthday and celebration custom prints" width="1200" height="896" loading="lazy">
-            </picture>
-            <div class="gallery-panel-overlay"></div>
-          </div>
-          <div class="gallery-vertical-label" aria-hidden="true">
-            <span class="gallery-panel-vtitle">Occasion Gifts</span>
-          </div>
-          <div class="gallery-panel-content">
-            <div class="gallery-panel-header">
-              <span class="gallery-panel-tag">OCCASION GIFTS</span>
-            </div>
-            <h3 class="gallery-panel-title">Occasion Gifts</h3>
-            <p class="gallery-panel-desc">Personalized prints for celebrations.</p>
-            <div class="gallery-panel-footer">
-              <a class="gallery-panel-link" href="<?= url('contact') ?>" data-app-name="Occasion Gifts"><span>Inquire About Occasion Gifts</span><span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 4. Wedding Packages -->
-        <article class="gallery-panel" data-panel-index="3" tabindex="0" role="button" aria-expanded="false" aria-label="Wedding Packages: Coordinated printing for your wedding occasion.">
-          <div class="gallery-panel-bg">
-            <picture>
-              <source srcset="<?= url('assets/images/packaging_box.webp') ?>" type="image/webp">
-              <img src="<?= url('assets/images/packaging_box.jpg') ?>" alt="Wedding Packages - Customized wedding gift and box packaging" width="1200" height="896" loading="lazy">
-            </picture>
-            <div class="gallery-panel-overlay"></div>
-          </div>
-          <div class="gallery-vertical-label" aria-hidden="true">
-            <span class="gallery-panel-vtitle">Wedding Packages</span>
-          </div>
-          <div class="gallery-panel-content">
-            <div class="gallery-panel-header">
-              <span class="gallery-panel-tag">WEDDING SUITES</span>
-            </div>
-            <h3 class="gallery-panel-title">Wedding Packages</h3>
-            <p class="gallery-panel-desc">Coordinated printing for your wedding occasion.</p>
-            <div class="gallery-panel-footer">
-              <a class="gallery-panel-link" href="<?= url('contact') ?>" data-app-name="Wedding Packages"><span>Inquire About Wedding Packages</span><span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-        </article>
+        <?php endforeach; ?>
       </div>
-
-      <!-- ROW 2 -->
-      <div class="expanding-gallery-row" data-gallery-row="2">
-        <!-- 5. Corporate Gifts -->
-        <article class="gallery-panel" data-panel-index="4" tabindex="0" role="button" aria-expanded="false" aria-label="Corporate Gifts: Branded gifts for clients and teams.">
-          <div class="gallery-panel-bg">
-            <picture>
-              <source srcset="<?= url('assets/images/corporate_swag_kit.webp') ?>" type="image/webp">
-              <img src="<?= url('assets/images/corporate_swag_kit.jpg') ?>" alt="Corporate Gifts - Branded corporate welcome kits and gift sets" width="1200" height="896" loading="lazy">
-            </picture>
-            <div class="gallery-panel-overlay"></div>
-          </div>
-          <div class="gallery-vertical-label" aria-hidden="true">
-            <span class="gallery-panel-vtitle">Corporate Gifts</span>
-          </div>
-          <div class="gallery-panel-content">
-            <div class="gallery-panel-header">
-              <span class="gallery-panel-tag">CORPORATE SWAG</span>
-            </div>
-            <h3 class="gallery-panel-title">Corporate Gifts</h3>
-            <p class="gallery-panel-desc">Branded gifts for clients and teams.</p>
-            <div class="gallery-panel-footer">
-              <a class="gallery-panel-link" href="<?= service_url('corporate-printing') ?>" data-app-name="Corporate Gifts"><span>Explore Corporate Printing</span><span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 6. Custom T-Shirts -->
-        <article class="gallery-panel" data-panel-index="5" tabindex="0" role="button" aria-expanded="false" aria-label="Custom T-Shirts: Your artwork on everyday apparel.">
-          <div class="gallery-panel-bg">
-            <picture>
-              <source srcset="<?= url('assets/images/streetwear_tee.webp') ?>" type="image/webp">
-              <img src="<?= url('assets/images/streetwear_tee.jpg') ?>" alt="Custom T-Shirts - Premium graphic tees and custom apparel" width="1200" height="896" loading="lazy">
-            </picture>
-            <div class="gallery-panel-overlay"></div>
-          </div>
-          <div class="gallery-vertical-label" aria-hidden="true">
-            <span class="gallery-panel-vtitle">Custom T-Shirts</span>
-          </div>
-          <div class="gallery-panel-content">
-            <div class="gallery-panel-header">
-              <span class="gallery-panel-tag">CUSTOM APPAREL</span>
-            </div>
-            <h3 class="gallery-panel-title">Custom T-Shirts</h3>
-            <p class="gallery-panel-desc">Your artwork on everyday apparel.</p>
-            <div class="gallery-panel-footer">
-              <a class="gallery-panel-link" href="<?= service_url('t-shirt-printing') ?>" data-app-name="Custom T-Shirts"><span>Explore T-Shirt Printing</span><span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 7. Printed Mugs -->
-        <article class="gallery-panel" data-panel-index="6" tabindex="0" role="button" aria-expanded="false" aria-label="Printed Mugs: Personal messages and logos on drinkware.">
-          <div class="gallery-panel-bg">
-            <picture>
-              <source srcset="<?= url('assets/images/uv_dtf_drinkware.webp') ?>" type="image/webp">
-              <img src="<?= url('assets/images/uv_dtf_drinkware.jpg') ?>" alt="Printed Mugs - Personalized printed mugs, tumblers and drinkware" width="1200" height="896" loading="lazy">
-            </picture>
-            <div class="gallery-panel-overlay"></div>
-          </div>
-          <div class="gallery-vertical-label" aria-hidden="true">
-            <span class="gallery-panel-vtitle">Printed Mugs</span>
-          </div>
-          <div class="gallery-panel-content">
-            <div class="gallery-panel-header">
-              <span class="gallery-panel-tag">DRINKWARE &amp; MUGS</span>
-            </div>
-            <h3 class="gallery-panel-title">Printed Mugs</h3>
-            <p class="gallery-panel-desc">Personal messages and logos on drinkware.</p>
-            <div class="gallery-panel-footer">
-              <a class="gallery-panel-link" href="<?= service_url('uv-dtf-printing') ?>" data-app-name="Printed Mugs"><span>Explore UV DTF Printing</span><span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 8. Branded Merchandise (Default Expanded Panel for Row 2) -->
-        <article class="gallery-panel active" data-panel-index="7" tabindex="0" role="button" aria-expanded="true" aria-label="Branded Merchandise: Products that carry your business identity.">
-          <div class="gallery-panel-bg">
-            <picture>
-              <source srcset="<?= url('assets/images/branding_stationery.webp') ?>" type="image/webp">
-              <img src="<?= url('assets/images/branding_stationery.jpg') ?>" alt="Branded Merchandise - Custom promotional products and stationery" width="1200" height="896" loading="lazy">
-            </picture>
-            <div class="gallery-panel-overlay"></div>
-          </div>
-          <div class="gallery-vertical-label" aria-hidden="true">
-            <span class="gallery-panel-vtitle">Branded Merchandise</span>
-          </div>
-          <div class="gallery-panel-content">
-            <div class="gallery-panel-header">
-              <span class="gallery-panel-tag">BRANDED MERCH</span>
-            </div>
-            <h3 class="gallery-panel-title">Branded Merchandise</h3>
-            <p class="gallery-panel-desc">Products that carry your business identity.</p>
-            <div class="gallery-panel-footer">
-              <a class="gallery-panel-link" href="<?= service_url('corporate-printing') ?>" data-app-name="Branded Merchandise"><span>Explore Corporate Merchandise</span><span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-        </article>
-      </div>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>

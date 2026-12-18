@@ -64,6 +64,28 @@ function blog_category_url(string $slug): string {
 }
 
 /**
+ * Split a blog post's comma-separated tags into a clean, de-duplicated list.
+ * A leading "#" typed in admin is dropped (the page adds its own).
+ */
+function blog_parse_tags(?string $tags): array {
+    $out = [];
+    foreach (explode(',', (string)$tags) as $tag) {
+        $tag = trim(preg_replace('/\s+/u', ' ', ltrim(trim($tag), '#')));
+        if ($tag !== '' && !isset($out[mb_strtolower($tag)])) {
+            $out[mb_strtolower($tag)] = $tag;
+        }
+    }
+    return array_values($out);
+}
+
+/**
+ * Blog listing filtered by one tag: /blog?tag=Tag+Name
+ */
+function blog_tag_url(string $tag): string {
+    return blog_url() . '?tag=' . rawurlencode(trim($tag));
+}
+
+/**
  * Generate clean SEO service URL: /services/slug-name
  */
 function service_url(string $slug): string {
@@ -236,6 +258,80 @@ function format_price(float $amount): string {
 /**
  * Format Product Price for Cards & Badges (e.g. ₹249 or ₹1.50)
  */
+/**
+ * Default info cards for product page Section 3 (artwork) and Section 4 (application).
+ * Artwork cards use title + desc; application cards use title + value + desc.
+ */
+function product_info_card_defaults(string $type): array {
+    if ($type === 'application') {
+        return [
+            ['title' => '1. Temperature',     'value' => '155°C – 165°C', 'desc' => 'Optimal for polyurethane adhesive activation.'],
+            ['title' => '2. Pressure & Time', 'value' => '15 Seconds',    'desc' => 'Medium-high pressure (40–50 PSI) for fiber lock.'],
+            ['title' => '3. Peel Method',     'value' => 'Cold Peel',     'desc' => 'Allow sheet to reach room temperature before peel.'],
+            ['title' => '4. Post-Press',      'value' => '5 Seconds',     'desc' => 'Finish with silicone parchment for a soft hand feel.'],
+        ];
+    }
+    return [
+        ['title' => 'Resolution & Scale', 'value' => '', 'desc' => 'Minimum 300 DPI at 100% finished reproduction scale. Never upscale low-res raster imagery.'],
+        ['title' => 'Accepted Formats',   'value' => '', 'desc' => 'PNG (transparent), Adobe Illustrator (.AI), PDF (vector curves), PSD, or SVG.'],
+        ['title' => 'Color Profile',      'value' => '', 'desc' => 'CMYK or RGB embedded with standard ICC profiles. Prepress RIP auto-maps to vivid gamut.'],
+        ['title' => 'Transparency Check', 'value' => '', 'desc' => 'Background must be 100% transparent. Feathered edges should maintain sharp anti-aliasing.'],
+    ];
+}
+
+/**
+ * Read a product's card setting (stored as JSON in artwork_cards_json / application_cards_json).
+ * Returns ['mode' => default|custom|hide, 'cards' => [...]] where cards are the ones to show.
+ */
+function product_info_cards(array $product, string $type): array {
+    $raw = $product[$type . '_cards_json'] ?? '';
+    $data = $raw !== '' && $raw !== null ? json_decode($raw, true) : null;
+    $mode = is_array($data) && in_array($data['mode'] ?? '', ['default', 'custom', 'hide'], true) ? $data['mode'] : 'default';
+
+    if ($mode === 'hide') {
+        return ['mode' => 'hide', 'cards' => []];
+    }
+    if ($mode === 'custom') {
+        $cards = [];
+        foreach ((array)($data['cards'] ?? []) as $c) {
+            $title = trim((string)($c['title'] ?? ''));
+            $value = trim((string)($c['value'] ?? ''));
+            $desc  = trim((string)($c['desc'] ?? ''));
+            if ($title !== '' || $value !== '' || $desc !== '') {
+                $cards[] = ['title' => $title, 'value' => $value, 'desc' => $desc];
+            }
+        }
+        return ['mode' => 'custom', 'cards' => $cards];
+    }
+    return ['mode' => 'default', 'cards' => product_info_card_defaults($type)];
+}
+
+/**
+ * Default eyebrow + heading of the editable product-page sections.
+ */
+function product_section_heading_defaults(): array {
+    return [
+        'specs'       => ['eyebrow' => 'Calibrated Parameters',  'title' => 'Technical Specifications'],
+        'artwork'     => ['eyebrow' => 'Prepress Standards',     'title' => 'Artwork & File Guidelines'],
+        'application' => ['eyebrow' => 'Substrate Engineering',  'title' => 'Application & Heat Press Guide'],
+        'shipping'    => ['eyebrow' => 'Logistics & Delivery',   'title' => 'Turnaround & PAN-India Shipping'],
+    ];
+}
+
+/**
+ * A product section's eyebrow + heading: the admin's text (section_headings_json), else the default.
+ * Returns plain text; escape on output.
+ */
+function product_section_heading(array $product, string $key): array {
+    $defaults = product_section_heading_defaults()[$key] ?? ['eyebrow' => '', 'title' => ''];
+    $saved = json_decode((string)($product['section_headings_json'] ?? ''), true);
+    $saved = is_array($saved[$key] ?? null) ? $saved[$key] : [];
+    return [
+        'eyebrow' => trim((string)($saved['eyebrow'] ?? '')) ?: $defaults['eyebrow'],
+        'title'   => trim((string)($saved['title'] ?? '')) ?: $defaults['title'],
+    ];
+}
+
 /**
  * Price box for product cards. Products in "Price on Request" mode show no price
  * (their starting price is still sent to Google via the Product schema).
@@ -670,3 +766,104 @@ function sanitize_blog_content(string $html): string {
     return $clean;
 }
 
+
+/* ==========================================================================
+   HOME PAGE: "Printing Solutions & Applications" gallery (admin: Home Applications)
+   ========================================================================== */
+
+/**
+ * The gallery items the home page shipped with. Used to seed the table and as a
+ * fallback when the database has no rows (the section never renders empty).
+ */
+function home_application_defaults(): array {
+    $d = fn($t, $tag, $desc, $img, $alt, $btn, $link) => [
+        'title' => $t, 'tag' => $tag, 'description' => $desc, 'image_url' => $img, 'image_alt' => $alt,
+        'button_text' => $btn, 'link_url' => $link, 'button_action' => 'enquiry', 'is_active' => 1,
+    ];
+    return [
+        $d('Personal Gifts', 'PERSONAL GIFTS', 'Print a personal design for someone special.', 'assets/images/custom_stickers.jpg', 'Personal Gifts - Personalized gift stickers and customized products', 'Inquire About Personal Gifts', 'contact'),
+        $d('Couple T-Shirts', 'COUPLE APPAREL', 'Matching designs for two.', 'assets/images/custom_tshirt_apparel.jpg', 'Couple T-Shirts - Matching studio apparel and designs for two', 'Explore Couple T-Shirts', 'services/t-shirt-printing'),
+        $d('Occasion Gifts', 'OCCASION GIFTS', 'Personalized prints for celebrations.', 'assets/images/dtf_fabric_print.jpg', 'Occasion Gifts - Birthday and celebration custom prints', 'Inquire About Occasion Gifts', 'contact'),
+        $d('Wedding Packages', 'WEDDING SUITES', 'Coordinated printing for your wedding occasion.', 'assets/images/packaging_box.jpg', 'Wedding Packages - Customized wedding gift and box packaging', 'Inquire About Wedding Packages', 'contact'),
+        $d('Corporate Gifts', 'CORPORATE SWAG', 'Branded gifts for clients and teams.', 'assets/images/corporate_swag_kit.jpg', 'Corporate Gifts - Branded corporate welcome kits and gift sets', 'Explore Corporate Printing', 'services/corporate-printing'),
+        $d('Custom T-Shirts', 'CUSTOM APPAREL', 'Your artwork on everyday apparel.', 'assets/images/streetwear_tee.jpg', 'Custom T-Shirts - Premium graphic tees and custom apparel', 'Explore T-Shirt Printing', 'services/t-shirt-printing'),
+        $d('Printed Mugs', 'DRINKWARE & MUGS', 'Personal messages and logos on drinkware.', 'assets/images/uv_dtf_drinkware.jpg', 'Printed Mugs - Personalized printed mugs, tumblers and drinkware', 'Explore UV DTF Printing', 'services/uv-dtf-printing'),
+        $d('Branded Merchandise', 'BRANDED MERCH', 'Products that carry your business identity.', 'assets/images/branding_stationery.jpg', 'Branded Merchandise - Custom promotional products and stationery', 'Explore Corporate Merchandise', 'services/corporate-printing'),
+    ];
+}
+
+/**
+ * Create the home_applications table if it is missing, seeded with the default items.
+ */
+function home_applications_ensure_table(): void {
+    static $done = false;
+    if ($done) {
+        return;
+    }
+    $done = true;
+    try {
+        if (db_fetch_one("SHOW TABLES LIKE 'home_applications'")) {
+            return;
+        }
+        db_query("CREATE TABLE home_applications (
+            id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+            title VARCHAR(120) NOT NULL,
+            tag VARCHAR(80) NULL,
+            description VARCHAR(255) NULL,
+            image_url VARCHAR(255) NOT NULL,
+            image_alt VARCHAR(255) NULL,
+            button_text VARCHAR(120) NULL,
+            link_url VARCHAR(255) NULL,
+            button_action VARCHAR(10) NOT NULL DEFAULT 'enquiry',
+            display_order INT NOT NULL DEFAULT 0,
+            is_active TINYINT(1) NOT NULL DEFAULT 1,
+            created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+        foreach (home_application_defaults() as $i => $row) {
+            db_insert('home_applications', $row + ['display_order' => ($i + 1) * 10]);
+        }
+    } catch (Throwable $e) {
+        error_log('home_applications_ensure_table: ' . $e->getMessage());
+    }
+}
+
+/**
+ * Active gallery items for the home page, in display order (falls back to the defaults).
+ */
+function home_applications_active(): array {
+    home_applications_ensure_table();
+    try {
+        $rows = db_fetch_all("SELECT * FROM home_applications WHERE is_active = 1 ORDER BY display_order ASC, id ASC");
+    } catch (Throwable $e) {
+        $rows = [];
+    }
+    return $rows ?: home_application_defaults();
+}
+
+/**
+ * Public URL of a gallery image plus its .webp twin when one exists on disk.
+ */
+function home_application_image(string $path): array {
+    $path = trim($path);
+    $webp = null;
+    if ($path !== '' && !preg_match('~^(https?:)?//~i', $path)) {
+        $candidate = preg_replace('/\.(jpe?g|png)$/i', '.webp', $path);
+        if ($candidate !== $path && is_file(ROOT_PATH . ltrim($candidate, '/'))) {
+            $webp = url($candidate);
+        }
+    }
+    return ['src' => url($path), 'webp' => $webp];
+}
+
+/**
+ * Section heading texts (editable in admin, stored in site_settings).
+ */
+function home_applications_heading(): array {
+    return [
+        'eyebrow'   => get_setting('home_apps_eyebrow', 'PRINTING SOLUTIONS & APPLICATIONS'),
+        'heading'   => get_setting('home_apps_heading', "Custom Printing for Brands,\nBusinesses &"),
+        'highlight' => get_setting('home_apps_highlight', 'Every Occasion'),
+        'subtitle'  => get_setting('home_apps_subtitle', 'From a personal gift to your next collection, put your design where it belongs.'),
+    ];
+}

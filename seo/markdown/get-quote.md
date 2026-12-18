@@ -1,6 +1,6 @@
 # Request a Custom Print Quotation | OrderPrintex
 
-- **Canonical URL**: <https://orderprintex.com/get-quote>
+- **Canonical URL**: <https://demo.orderprintex.com/get-quote>
 - **Meta Description**: Upload your design files, specify dimensions and quantities, and receive an itemized commercial quotation with volume discounts within hours.
 
 ## Quotation Request Guidelines
