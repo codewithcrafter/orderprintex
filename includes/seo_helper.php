@@ -2714,7 +2714,7 @@ function seo_sync_all(): array {
         // -------------------------------------------------------------
         // 5. GENERATE /seo/markdown/ AND /seo/schema/
         // -------------------------------------------------------------
-        $markdownFiles = seo_generate_page_markdowns($rootDir, $ctx);
+        $markdownFiles = seo_generate_markdown_from_urls($rootDir, $urls);
         $schemaFiles = seo_generate_page_schemas($rootDir, $ctx);
 
         // -------------------------------------------------------------
@@ -3089,4 +3089,430 @@ function seo_sync_faq_schema(string $html): string {
         $html = $pos !== false ? substr_replace($html, $block, $pos, 0) : $html . $block;
     }
     return $html;
+}
+
+/**
+ * =========================================================================
+ * PAGE MARKDOWN (.md) BUILT FROM THE REAL RENDERED PAGES
+ * Every sitemap page except the home page gets a .md copy of its visible
+ * content. Pages that are deleted or unpublished lose their .md file.
+ * =========================================================================
+ */
+
+/** Markdown file name (inside seo/markdown/) for a public URL; null = no .md (home page). */
+function seo_markdown_file_for_url(string $loc): ?string {
+    $path = trim((string) parse_url($loc, PHP_URL_PATH), '/');
+    if ($path === '' || $path === 'index' || $path === 'index.php') {
+        return null;
+    }
+    $map = [
+        '#^blog/category/([a-z0-9_-]+)$#i'    => 'blog-category-$1.md',
+        '#^blog/([a-z0-9_-]+)$#i'             => 'blog-$1.md',
+        '#^product/category/([a-z0-9_-]+)$#i' => 'category-$1.md',
+        '#^product/([a-z0-9_-]+)$#i'          => 'product-$1.md',
+        '#^services/([a-z0-9_-]+)$#i'         => 'services-$1.md',
+        '#^([a-z0-9_-]+)$#i'                  => '$1.md',
+    ];
+    foreach ($map as $re => $file) {
+        if (preg_match($re, $path)) {
+            return strtolower(preg_replace($re, $file, $path));
+        }
+    }
+    return null;
+}
+
+/** Public .md URL for a page (e.g. https://site/blog/slug.md); null for the home page. */
+function seo_markdown_url_for(string $loc): ?string {
+    $path = trim((string) parse_url($loc, PHP_URL_PATH), '/');
+    if ($path === '') {
+        return null;
+    }
+    return rtrim(seo_prod_base_domain(), '/') . '/' . $path . '.md';
+}
+
+/**
+ * Fetch pages of this site, two at a time (shared hosting answers 503 when hit harder),
+ * retrying failures once, one by one. Returns [url => html] for 200 HTML responses only.
+ */
+function seo_fetch_pages_html(array $urls, int $concurrency = 2, bool $retry = true): array {
+    $results = [];
+    if (!function_exists('curl_multi_init') || empty($urls)) {
+        return $results;
+    }
+    $queue = array_values(array_unique($urls));
+    $mh = curl_multi_init();
+    $active = [];
+    $add = function (string $url) use ($mh, &$active) {
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_FOLLOWLOCATION => false,   // a redirect means the page is not a real page
+            CURLOPT_CONNECTTIMEOUT => 10,
+            CURLOPT_TIMEOUT        => 30,
+            CURLOPT_USERAGENT      => 'OrderPrintex-Markdown-Builder/1.0',
+            CURLOPT_ENCODING       => '',
+        ]);
+        curl_multi_add_handle($mh, $ch);
+        $active[(int) $ch] = [$ch, $url];
+    };
+    while ($queue && count($active) < $concurrency) {
+        $add(array_shift($queue));
+    }
+    do {
+        curl_multi_exec($mh, $running);
+        curl_multi_select($mh, 1.0);
+        while ($info = curl_multi_info_read($mh)) {
+            $ch = $info['handle'];
+            [, $url] = $active[(int) $ch];
+            $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            $type = (string) curl_getinfo($ch, CURLINFO_CONTENT_TYPE);
+            $body = curl_multi_getcontent($ch);
+            if ($info['result'] === CURLE_OK && $code === 200 && stripos($type, 'text/html') !== false && $body) {
+                $results[$url] = $body;
+            }
+            curl_multi_remove_handle($mh, $ch);
+            curl_close($ch);
+            unset($active[(int) $ch]);
+            if ($queue) {
+                $add(array_shift($queue));
+            }
+        }
+    } while ($running || $active);
+    curl_multi_close($mh);
+
+    $failed = array_values(array_diff(array_unique($urls), array_keys($results)));
+    if ($retry && $failed) {
+        foreach ($failed as $url) {
+            usleep(500000);
+            $results += seo_fetch_pages_html([$url], 1, false);
+        }
+    }
+    return $results;
+}
+
+/** Inline Markdown for a node (text, links, bold, italic, code). */
+function seo_md_inline(DOMNode $node, string $baseUrl): string {
+    if ($node instanceof DOMText) {
+        return preg_replace('/\s+/u', ' ', $node->nodeValue);
+    }
+    if (!$node instanceof DOMElement) {
+        return '';
+    }
+    $tag = strtolower($node->nodeName);
+    if ($tag === 'br') {
+        return "\n";
+    }
+    if ($tag === 'img' || $tag === 'button') {
+        return '';
+    }
+    $inner = '';
+    foreach ($node->childNodes as $child) {
+        $inner .= seo_md_inline($child, $baseUrl);
+    }
+    $trimmed = trim($inner);
+    if ($trimmed === '') {
+        return $inner;
+    }
+    switch ($tag) {
+        case 'strong':
+        case 'b':
+            return ' **' . $trimmed . '** ';
+        case 'em':
+        case 'i':
+            return ' *' . $trimmed . '* ';
+        case 'code':
+            return '`' . $trimmed . '`';
+        case 'a':
+            $href = trim($node->getAttribute('href'));
+            if ($href === '' || $href[0] === '#' || stripos($href, 'javascript:') === 0) {
+                return ' ' . $inner . ' ';
+            }
+            if (!preg_match('#^(https?:|mailto:|tel:)#i', $href)) {
+                $href = rtrim($baseUrl, '/') . '/' . ltrim($href, '/');
+            }
+            return ' [' . $trimmed . '](' . $href . ') ';
+    }
+    return $inner;
+}
+
+/** Clean up an inline string: single spaces, no space before punctuation. */
+function seo_md_clean_line(string $text): string {
+    $lines = array_map(function ($l) {
+        $l = preg_replace('/[ \t\x{00A0}]+/u', ' ', $l);
+        $l = preg_replace('/\s+([,.;:!?)])/u', '$1', $l);
+        $l = preg_replace('/\(\s+/u', '(', $l);
+        return trim($l);
+    }, explode("\n", $text));
+    return trim(implode("\n", array_filter($lines, fn($l) => $l !== '')));
+}
+
+/** Block-level Markdown for an element's children. Returns a list of blocks. */
+function seo_md_blocks(DOMNode $node, string $baseUrl): array {
+    static $blockTags = ['address', 'article', 'aside', 'blockquote', 'details', 'div', 'dl', 'dd', 'dt', 'fieldset',
+        'figure', 'figcaption', 'footer', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'hr', 'li', 'main', 'nav',
+        'ol', 'p', 'pre', 'section', 'summary', 'table', 'ul', 'picture'];
+    $blocks = [];
+    $buffer = '';
+    $flush = function () use (&$buffer, &$blocks) {
+        $line = seo_md_clean_line($buffer);
+        if ($line !== '') {
+            $blocks[] = $line;
+        }
+        $buffer = '';
+    };
+
+    foreach ($node->childNodes as $child) {
+        if (!$child instanceof DOMElement) {
+            $buffer .= seo_md_inline($child, $baseUrl);
+            continue;
+        }
+        $tag = strtolower($child->nodeName);
+        $class = ' ' . $child->getAttribute('class') . ' ';
+
+        // FAQ questions (any tag) become ### headings; other buttons are UI only
+        if (preg_match('/ (faq-question|faq-trigger|print-faq-question) /', $class)) {
+            $flush();
+            $q = seo_md_clean_line(str_replace("\n", ' ', seo_md_inline_children($child, $baseUrl)));
+            $q = preg_replace('/^\d+\.\s*/', '', trim(str_replace('**', '', $q)));
+            if ($q !== '') {
+                $blocks[] = '### ' . $q;
+            }
+            continue;
+        }
+        if ($tag === 'button') {
+            continue;
+        }
+        if (!in_array($tag, $blockTags, true)) {
+            $buffer .= seo_md_inline($child, $baseUrl);
+            continue;
+        }
+
+        $flush();
+        switch ($tag) {
+            case 'h1': case 'h2': case 'h3': case 'h4': case 'h5': case 'h6':
+                $text = seo_md_clean_line(str_replace("\n", ' ', seo_md_inline_children($child, $baseUrl)));
+                $text = trim(str_replace('**', '', $text));
+                if ($text !== '') {
+                    $blocks[] = str_repeat('#', (int) $tag[1]) . ' ' . $text;
+                }
+                break;
+            case 'p':
+            case 'figcaption':
+            case 'summary':
+            case 'dd':
+                $text = seo_md_clean_line(seo_md_inline_children($child, $baseUrl));
+                if ($text !== '') {
+                    $blocks[] = $text;
+                }
+                break;
+            case 'dt':
+                $text = seo_md_clean_line(seo_md_inline_children($child, $baseUrl));
+                if ($text !== '') {
+                    $blocks[] = '**' . trim(str_replace('**', '', $text)) . '**';
+                }
+                break;
+            case 'ul':
+            case 'ol':
+                $items = [];
+                $n = 1;
+                foreach ($child->childNodes as $li) {
+                    if (!$li instanceof DOMElement || strtolower($li->nodeName) !== 'li') {
+                        continue;
+                    }
+                    $text = seo_md_clean_line(str_replace("\n", ' ', implode(' ', seo_md_blocks($li, $baseUrl))));
+                    if ($text !== '') {
+                        $items[] = ($tag === 'ol' ? ($n++) . '. ' : '- ') . $text;
+                    }
+                }
+                if ($items) {
+                    $blocks[] = implode("\n", $items);
+                }
+                break;
+            case 'table':
+                $rows = [];
+                foreach ((new DOMXPath($child->ownerDocument))->query('.//tr', $child) as $tr) {
+                    $cells = [];
+                    foreach ($tr->childNodes as $cell) {
+                        if ($cell instanceof DOMElement && in_array(strtolower($cell->nodeName), ['td', 'th'], true)) {
+                            $cells[] = str_replace('|', '/', seo_md_clean_line(str_replace("\n", ' ', seo_md_inline_children($cell, $baseUrl))));
+                        }
+                    }
+                    if ($cells) {
+                        $rows[] = $cells;
+                    }
+                }
+                if ($rows) {
+                    $cols = max(array_map('count', $rows));
+                    $lines = [];
+                    foreach ($rows as $i => $cells) {
+                        $lines[] = '| ' . implode(' | ', array_pad($cells, $cols, '')) . ' |';
+                        if ($i === 0) {
+                            $lines[] = '|' . str_repeat(' --- |', $cols);
+                        }
+                    }
+                    $blocks[] = implode("\n", $lines);
+                }
+                break;
+            case 'blockquote':
+                $inner = implode("\n\n", seo_md_blocks($child, $baseUrl));
+                if ($inner !== '') {
+                    $blocks[] = '> ' . str_replace("\n", "\n> ", $inner);
+                }
+                break;
+            case 'pre':
+                $blocks[] = "```\n" . trim($child->textContent) . "\n```";
+                break;
+            case 'hr':
+            case 'picture':
+                break;
+            default:
+                foreach (seo_md_blocks($child, $baseUrl) as $b) {
+                    $blocks[] = $b;
+                }
+        }
+    }
+    $flush();
+    return $blocks;
+}
+
+function seo_md_inline_children(DOMNode $node, string $baseUrl): string {
+    $out = '';
+    foreach ($node->childNodes as $child) {
+        if ($child instanceof DOMElement && in_array(strtolower($child->nodeName), ['p', 'div', 'li', 'br'], true)) {
+            $out .= "\n" . seo_md_inline($child, $baseUrl) . "\n";
+        } else {
+            $out .= seo_md_inline($child, $baseUrl);
+        }
+    }
+    return $out;
+}
+
+/** Convert a full rendered page into Markdown (main content only, no header/footer/forms/popups). */
+function seo_page_html_to_markdown(string $html, string $loc): string {
+    if (!class_exists('DOMDocument')) {
+        return '';
+    }
+    $doc = new DOMDocument();
+    $prev = libxml_use_internal_errors(true);
+    $doc->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NOWARNING | LIBXML_NOERROR);
+    libxml_clear_errors();
+    libxml_use_internal_errors($prev);
+    $xp = new DOMXPath($doc);
+
+    $title = trim((string) ($xp->query('//title')->item(0)->textContent ?? ''));
+    $descNode = $xp->query('//meta[@name="description"]/@content')->item(0);
+    $description = $descNode ? trim($descNode->nodeValue) : '';
+
+    $has = fn(string $cls) => "contains(concat(' ', normalize-space(@class), ' '), ' $cls ')";
+    $remove = [
+        '//script', '//style', '//noscript', '//template', '//svg', '//iframe', '//form', '//select', '//input',
+        '//textarea', '//img', '//video', '//audio', '//canvas', '//link', '//meta',
+        '//header[' . $has('site-header') . ']', '//*[@id="siteHeaderWrapper"]', '//footer[' . $has('site-footer') . ']',
+        '//*[@id="galleryContactModal"]', '//*[' . $has('mobile-bottom-contact-bar') . ']',
+        '//*[' . $has('floating-contact-actions') . ']', '//*[' . $has('nav-backdrop') . ']',
+        '//*[@aria-hidden="true"]', '//*[@hidden]', '//*[' . $has('sr-only') . ']',
+        '//*[' . $has('faq-icon') . ' or ' . $has('print-faq-icon') . ' or ' . $has('faq-badge-cat') . ' or ' . $has('faq-icon-toggle') . ']',
+        // Blog page widgets: table of contents, author initials, share buttons
+        '//*[' . $has('blog-toc-card') . ' or ' . $has('blog-toc-mobile') . ' or ' . $has('blog-author-avatar') . ' or ' . $has('blog-author-avatar-lg') . ']',
+        '//*[a[' . $has('btn-outline-share') . ']]',
+    ];
+    foreach ($remove as $q) {
+        foreach (iterator_to_array($xp->query($q)) as $n) {
+            if ($n->parentNode) {
+                $n->parentNode->removeChild($n);
+            }
+        }
+    }
+
+    $body = $xp->query('//body')->item(0);
+    if (!$body) {
+        return '';
+    }
+    $blocks = seo_md_blocks($body, seo_prod_base_domain());
+
+    // Drop exact repeats (carousels/marquees repeat their items) and empty headings at the end
+    $seen = [];
+    $clean = [];
+    foreach ($blocks as $b) {
+        $key = mb_strtolower(trim($b));
+        if ($key === '' || !preg_match('/[\p{L}\p{N}]/u', $key) || (isset($seen[$key]) && $b[0] !== '#')) {
+            continue;
+        }
+        $seen[$key] = true;
+        $clean[] = $b;
+    }
+
+    // Use the page H1 as the document title
+    $h1 = '';
+    foreach ($clean as $i => $b) {
+        if (strpos($b, '# ') === 0) {
+            $h1 = substr($b, 2);
+            unset($clean[$i]);
+            break;
+        }
+    }
+    $heading = $h1 !== '' ? $h1 : preg_replace('/\s*\|\s*OrderPrintex.*$/i', '', $title);
+
+    $md = '# ' . $heading . "\n\n";
+    if ($description !== '') {
+        $md .= '> ' . $description . "\n\n";
+    }
+    $md .= '- URL: <' . $loc . ">\n";
+    $md .= '- Updated: ' . date('Y-m-d') . "\n\n";
+    $md .= implode("\n\n", $clean) . "\n";
+    return $md;
+}
+
+/**
+ * Write seo/markdown/*.md for every sitemap URL except the home page, from the live rendered pages.
+ * Files of pages that are no longer in the sitemap are removed.
+ */
+function seo_generate_markdown_from_urls(string $rootDir, array $urls, ?string $fetchBase = null): array {
+    $mdDir = $rootDir . '/seo/markdown';
+    if (!is_dir($mdDir)) {
+        @mkdir($mdDir, 0755, true);
+    }
+
+    // Where to fetch each page on this server (same host the site is running on)
+    $fetchBase = rtrim($fetchBase ?? (defined('BASE_URL') ? BASE_URL : seo_prod_base_domain()), '/');
+    $pages = [];   // file => [loc, fetchUrl]
+    foreach ($urls as $u) {
+        $file = seo_markdown_file_for_url($u['loc']);
+        if ($file === null) {
+            continue;
+        }
+        $path = trim((string) parse_url($u['loc'], PHP_URL_PATH), '/');
+        $pages[$file] = [$u['loc'], $fetchBase . '/' . $path];
+    }
+
+    $html = seo_fetch_pages_html(array_column($pages, 1));
+    $created = [];
+    foreach ($pages as $file => [$loc, $fetchUrl]) {
+        $target = $mdDir . '/' . $file;
+        if (isset($html[$fetchUrl])) {
+            $md = seo_page_html_to_markdown($html[$fetchUrl], $loc);
+            if (strlen($md) > 200) {
+                seo_atomic_write($target, $md);
+                $created[] = $file;
+                continue;
+            }
+        }
+        // Page could not be fetched this time: keep its previous .md rather than lose it
+        if (is_file($target)) {
+            $created[] = $file;
+        }
+    }
+
+    // If nothing could be fetched (e.g. the server blocks requests to itself), change nothing
+    if (empty($html)) {
+        return glob($mdDir . '/*.md') ? array_map('basename', glob($mdDir . '/*.md')) : [];
+    }
+
+    // Remove .md files of pages that no longer exist (deleted blogs/products, the home page, old aliases)
+    foreach (glob($mdDir . '/*.md') ?: [] as $filePath) {
+        if (!in_array(basename($filePath), $created, true)) {
+            @unlink($filePath);
+        }
+    }
+    return $created;
 }
