@@ -359,14 +359,6 @@ function seo_get_master_services_schema_node(): array {
         [
             'name' => 'Custom Hoodie & Sweatshirt Printing',
             'url' => $domain . '/services/custom-hoodie-printing'
-        ],
-        [
-            'name' => 'Direct Flatbed UV Printing',
-            'url' => $domain . '/services/uv-printing'
-        ],
-        [
-            'name' => 'Mug, Cup & Drinkware Printing',
-            'url' => $domain . '/services/mug-cup-printing'
         ]
     ];
 
@@ -2156,8 +2148,7 @@ function seo_sync_all(): array {
         $llms .= "- [T-Shirt Printing](https://orderprintex.com/services/t-shirt-printing) ([Markdown](https://orderprintex.com/services/t-shirt-printing.md)) - Custom t-shirt printing studio specializing in streetwear apparel, cotton tees, and corporate uniforms.\n";
         $llms .= "- [Corporate Printing](https://orderprintex.com/services/corporate-printing) ([Markdown](https://orderprintex.com/services/corporate-printing.md)) - Customized business merchandise, employee gift sets, stationery, and branded promotional supplies.\n";
         $llms .= "- [Custom Hoodie Printing](https://orderprintex.com/services/custom-hoodie-printing) ([Markdown](https://orderprintex.com/services/custom-hoodie-printing.md)) - Heavyweight 280-450 GSM fleece and French terry custom hoodie printing with crack-resistant DTF transfers.\n";
-        $llms .= "- [UV Printing Services](https://orderprintex.com/services/uv-printing) ([Markdown](https://orderprintex.com/services/uv-printing.md)) - Industrial direct UV flatbed printing on rigid acrylic, wood, glass, metal, and leather with spot gloss varnish.\n";
-        $llms .= "- [Mug & Cup Printing](https://orderprintex.com/services/mug-cup-printing) ([Markdown](https://orderprintex.com/services/mug-cup-printing.md)) - Custom ceramic coffee mugs, insulated travel tumblers, and glassware with wrap dye-sublimation and rotary UV.\n\n";
+        $llms .= "\n";
 
         $llms .= "## Products\n";
         $llms .= "- [Products Catalog](https://orderprintex.com/products) ([Markdown](https://orderprintex.com/products.md)) - Main listing of custom-printed products, transfer gang sheets, decals, apparel, and corporate accessories.\n";

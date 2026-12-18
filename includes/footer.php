@@ -62,9 +62,7 @@ $ytUrl = get_setting('youtube_url', 'https://www.youtube.com/@orderprintex');
           <a href="<?= service_url('t-shirt-printing') ?>">T-Shirt Printing</a>
           <a href="<?= service_url('corporate-printing') ?>">Corporate Printing</a>
           <a href="<?= service_url('custom-hoodie-printing') ?>">Custom Hoodie Printing</a>
-          <a href="<?= service_url('uv-printing') ?>">UV Printing Services</a>
-          <a href="<?= service_url('mug-cup-printing') ?>">Mug &amp; Cup Printing</a>
-        </div>
+         </div>
       </div>
 
       <!-- Col 3: Quick Navigation (Matches Primary Nav Pages) -->

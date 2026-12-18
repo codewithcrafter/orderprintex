@@ -45,8 +45,6 @@
             <option value="T-Shirt Printing">T-Shirt Printing</option>
             <option value="Corporate Printing">Corporate Printing</option>
             <option value="Custom Hoodie Printing">Custom Hoodie Printing</option>
-            <option value="UV Printing Services">UV Printing Services</option>
-            <option value="Mug &amp; Cup Printing">Mug &amp; Cup Printing</option>
             <option value="Personal &amp; Corporate Gifting">Personal &amp; Corporate Gifting</option>
             <option value="Other">Other / Custom Requirement</option>
           </select>

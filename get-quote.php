@@ -19,8 +19,6 @@ if (empty($services)) {
         ['id' => 3, 'title' => 'T-Shirt Printing', 'slug' => 't-shirt-printing'],
         ['id' => 4, 'title' => 'Corporate Printing', 'slug' => 'corporate-printing'],
         ['id' => 5, 'title' => 'Custom Hoodie Printing', 'slug' => 'custom-hoodie-printing'],
-        ['id' => 6, 'title' => 'Direct UV Flatbed Printing', 'slug' => 'uv-printing'],
-        ['id' => 7, 'title' => 'Custom Mug & Cup Printing', 'slug' => 'mug-cup-printing'],
     ];
 }
 

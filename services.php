@@ -67,26 +67,6 @@ $masterServices = [
     'full_description' => "Industrial-grade hoodie and sweatshirt printing engineered for 280 to 450 GSM cotton fleece, French terry, and poly-cotton blends. Our high-elasticity bio-polymer DTF transfers and precision screen printing flex naturally with the fabric without cracking, peeling, or fading over repeated machine washes. Custom center chest, full back, kangaroo pocket, and sleeve placements for streetwear drops and winter uniforms.",
     'image_url' => 'assets/images/streetwear_tee.jpg',
     'specifications' => 'Fleece Weights: 280 GSM, 320 GSM, 380 GSM & 450 GSM French Terry | Placements: Full Back, Left Chest, Center Chest, Kangaroo Pocket, Sleeves | Durability: High-stretch TPU adhesive withstands 50+ machine washes'
-  ],
-  'uv-printing' => [
-    'id' => 6,
-    'slug' => 'uv-printing',
-    'title' => '6. Direct Flatbed UV Printing Services',
-    'badge' => 'Direct-to-Substrate Industrial UV',
-    'hero_tagline' => 'High-Precision Flatbed UV Printing on Rigid Acrylic, Wood, Metal & Glass',
-    'full_description' => "Industrial direct-to-object flatbed UV printing depositing micro-droplets of UV ink directly onto rigid substrates with instant UV LED curing. Perfect for acrylic awards, wooden coasters, brushed aluminum signage, phone cases, promotional gifting items, and industrial instrument panels with optional raised gloss 3D tactile braille textures.",
-    'image_url' => 'assets/images/branding_stationery.jpg',
-    'specifications' => 'Substrates: Cast Acrylic, Natural Wood, Glass, Brushed Aluminum, Metal, Leather, PVC | Print Area: Up to 600mm x 900mm (Up to 100mm substrate thickness) | Inks: CMYK + High-Opacity White + Spot Clear Gloss Varnish'
-  ],
-  'mug-cup-printing' => [
-    'id' => 7,
-    'slug' => 'mug-cup-printing',
-    'title' => '7. Custom Mug, Cup & Drinkware Printing',
-    'badge' => 'Drinkware Production Studio',
-    'hero_tagline' => '360° Wrap Sublimation & Rotary UV Printing on Ceramic Mugs & Steel Tumblers',
-    'full_description' => "Custom coffee mugs, double-wall stainless steel insulated tumblers, travel cups, and glassware printed with 360-degree wrap sublimation and cylindrical rotary UV. 100% dishwasher and microwave safe with zero peeling. Packaged in individual shockproof crash-lock thermocol mailers for zero transit breakage across India.",
-    'image_url' => 'assets/images/uv_dtf_drinkware.jpg',
-    'specifications' => 'Styles: 11oz & 15oz AAA-Grade Ceramic Mugs, 500ml/750ml SS 304 Insulated Tumblers, Enamel Cups | Print Methods: 360° Seamless Dye-Sublimation & Cylindrical Rotary Direct UV | Safety: 100% Dishwasher & Microwave Safe; Crash-Lock Thermocol Packaging'
   ]
 ];
 
