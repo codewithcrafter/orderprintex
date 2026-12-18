@@ -665,9 +665,9 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!firstErrorField) firstErrorField = mobileInput;
       }
 
-      // Email validation
+      // Email is optional: only check the format when one was typed
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-      if (!email || !emailRegex.test(email)) {
+      if (email && !emailRegex.test(email)) {
         if (errorEmail) errorEmail.textContent = 'Please enter a valid email address.';
         if (emailInput) emailInput.classList.add('has-error');
         hasError = true;

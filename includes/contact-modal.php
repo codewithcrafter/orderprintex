@@ -29,8 +29,8 @@
         </div>
 
         <div class="modal-form-row">
-          <label for="popupEmail" class="modal-label">Email Address <span class="modal-req">*</span></label>
-          <input type="email" id="popupEmail" name="email" class="modal-input" placeholder="you@example.com" autocomplete="email" required>
+          <label for="popupEmail" class="modal-label">Email Address <span class="optional-hint" style="font-weight:400; opacity:0.65;">(Optional)</span></label>
+          <input type="email" id="popupEmail" name="email" class="modal-input" placeholder="you@example.com" autocomplete="email">
           <span class="modal-error" id="errorEmail" aria-live="polite"></span>
         </div>
       </div>

@@ -47,7 +47,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
 <link rel="stylesheet" href="<?= url('assets/css/home-information.css?v=' . filemtime(__DIR__ . '/assets/css/home-information.css')) ?>">
 <div class="homepage-information" id="homepage-information">
 <!-- Meet Printex: Full-Width Photographic Banner Intro & Studio Philosophy -->
-<section class="studio-intro-section" id="meet-printex-section" aria-labelledby="meet-printex-title">
+<!-- <section class="studio-intro-section" id="meet-printex-section" aria-labelledby="meet-printex-title">
   <!-- Cinematic Full-Width Photographic Banner (75–85vh Desktop) -->
   <div class="studio-photo-banner">
     <!-- Background Production Visual with Carefully Balanced Gradient Overlay -->
@@ -78,29 +78,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
     </div>
   </div>
 
-  <!-- Studio Philosophy Section (Refined Layout Underneath the Banner) -->
-  <div class="studio-philosophy-section">
-    <div class="print-showcase-inner">
-      <div class="studio-bottom-editorial" data-print-motion>
-        <!-- Left: Studio Philosophy & Button -->
-        <div class="studio-bottom-left">
-          <div class="studio-kicker-label">&mdash; STUDIO PHILOSOPHY</div>
-          <p class="studio-philosophy-p">Printex is a Delhi-based printing studio specializing in DTF garment transfers and UV DTF decals.</p>
-          <p class="studio-philosophy-p">We help apparel brands, print shops, creators and businesses turn artwork into custom clothing, branded products and corporate gifts.</p>
-          <p class="studio-philosophy-p">From artwork checks to colour and finish checks, we take care of the details that make a print ready for your customers.</p>
-          <a class="print-explore studio-more-btn" href="<?= url('about') ?>"><span>More about Printex</span><span aria-hidden="true">&nearr;</span></a>
-        </div>
-
-        <!-- Right: Made for Bulk Orders Feature Box -->
-        <div class="studio-bottom-right">
-          <div class="studio-bulk-card">
-            <h3 class="bulk-card-title">MADE FOR BULK ORDERS</h3>
-            <p class="bulk-card-text">Soft-hand finish &bull; Strong adhesion &bull; Wash-durable &bull; Consistent batches</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+ 
 </section>
 
 <section class="print-showcase" aria-labelledby="print-showcase-title">
@@ -222,6 +200,243 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
   </div>
 </section>
 
+<!-- DTF vs UV DTF comparison -->
+<section class="print-compare" id="dtf-vs-uv-dtf" aria-labelledby="print-compare-title">
+  <div class="print-showcase-inner">
+    <header class="print-showcase-heading">
+      <div class="print-eyebrow">DTF VS UV DTF &bull; QUICK COMPARISON</div>
+      <h2 id="print-compare-title">DTF or UV DTF?<br>Pick the <em>Right Transfer</em></h2>
+      <p>Both print full-colour artwork on film, but they are made for different surfaces. Here is how they compare, so you can choose the right one for your product.</p>
+    </header>
+
+    <div class="compare-duel">
+      <article class="compare-card">
+        <div class="compare-card-media">
+          <picture>
+            <source srcset="<?= url('assets/images/dtf_fabric_print.webp') ?>" type="image/webp">
+            <img src="<?= url('assets/images/dtf_fabric_print.jpg') ?>" alt="DTF transfer heat-pressed on a dark T-shirt" width="1200" height="896" loading="lazy" decoding="async">
+          </picture>
+          <span class="compare-card-badge">FOR FABRIC</span>
+        </div>
+        <div class="compare-card-body">
+          <h3>DTF Printing</h3>
+          <p>Heat-press transfers for clothing. A soft, flexible print that moves with the garment and lasts wash after wash.</p>
+          <ul class="compare-chips" aria-label="DTF works best on">
+            <li>T-shirts</li><li>Hoodies</li><li>Tote bags</li><li>Uniforms</li>
+          </ul>
+          <a class="print-explore" href="<?= service_url('dtf-printing') ?>"><span>Explore DTF Printing</span><span aria-hidden="true">&nearr;</span></a>
+        </div>
+      </article>
+
+      <div class="compare-vs" aria-hidden="true"><span>VS</span></div>
+
+      <article class="compare-card">
+        <div class="compare-card-media">
+          <picture>
+            <source srcset="<?= url('assets/images/uv_dtf_drinkware.webp') ?>" type="image/webp">
+            <img src="<?= url('assets/images/uv_dtf_drinkware.jpg') ?>" alt="UV DTF decal applied on a steel bottle" width="1200" height="896" loading="lazy" decoding="async">
+          </picture>
+          <span class="compare-card-badge">FOR HARD SURFACES</span>
+        </div>
+        <div class="compare-card-body">
+          <h3>UV DTF Printing</h3>
+          <p>Peel-and-stick decals with a raised, glossy finish. No heat press needed, just peel, stick and rub onto a clean surface.</p>
+          <ul class="compare-chips" aria-label="UV DTF works best on">
+            <li>Bottles &amp; tumblers</li><li>Glass</li><li>Mugs</li><li>Packaging</li>
+          </ul>
+          <a class="print-explore" href="<?= service_url('uv-dtf-printing') ?>"><span>Explore UV DTF Printing</span><span aria-hidden="true">&nearr;</span></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="pc-table-wrap">
+      <table class="pc-table">
+        <caption class="visually-hidden">DTF vs UV DTF printing comparison</caption>
+        <thead>
+          <tr>
+            <th scope="col">Feature</th>
+            <th scope="col"><span class="compare-th-tag">DTF</span></th>
+            <th scope="col"><span class="compare-th-tag">UV DTF</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Works on</th>
+            <td data-label="DTF">Fabrics: cotton, polyester, blends and denim</td>
+            <td data-label="UV DTF">Hard surfaces: glass, metal, plastic, acrylic, ceramic and wood</td>
+          </tr>
+          <tr>
+            <th scope="row">How it is applied</th>
+            <td data-label="DTF">Heat press at about 150&ndash;160&deg;C, then peel the film once cool</td>
+            <td data-label="UV DTF">Peel, stick and rub. No heat press or special tools needed</td>
+          </tr>
+          <tr>
+            <th scope="row">Finish &amp; feel</th>
+            <td data-label="DTF">Soft, flexible print that stretches with the fabric</td>
+            <td data-label="UV DTF">Raised, glossy 3D varnish with a premium feel</td>
+          </tr>
+          <tr>
+            <th scope="row">Durability</th>
+            <td data-label="DTF">Stays bright through many washes (wash inside-out in cold water)</td>
+            <td data-label="UV DTF">Waterproof and scratch-resistant; gentle hand-washing recommended</td>
+          </tr>
+          <tr>
+            <th scope="row">Colour &amp; detail</th>
+            <td data-label="DTF">Full colour with a white base, fine lines and smooth gradients</td>
+            <td data-label="UV DTF">Full colour with a white base, plus a clear gloss layer on top</td>
+          </tr>
+          <tr>
+            <th scope="row">Popular uses</th>
+            <td data-label="DTF">Brand merch, team wear, event tees and caps</td>
+            <td data-label="UV DTF">Drinkware, phone cases, notebooks, gift boxes and retail packaging</td>
+          </tr>
+          <tr>
+            <th scope="row">Order size</th>
+            <td data-label="DTF">Single designs or bulk gang sheets</td>
+            <td data-label="UV DTF">Single sheets or bulk rolls</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="compare-cta">
+      <p><strong>Still not sure?</strong> Tell us what you are printing on and our team will suggest the right transfer.</p>
+      <a href="<?= url('contact') ?>" class="compare-cta-btn" data-open-contact-modal data-app-name="DTF vs UV DTF Advice"><span>Ask Our Team</span><span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- DTF & UV DTF raw material supply -->
+<section class="print-supplies" id="dtf-raw-materials" aria-labelledby="print-supplies-title">
+  <div class="print-showcase-inner">
+    <header class="print-showcase-heading">
+      <div class="print-eyebrow">RAW MATERIAL SUPPLY &bull; DTF &amp; UV DTF</div>
+      <h2 id="print-supplies-title">We Also Supply<br><em>DTF &amp; UV DTF</em> Raw Material</h2>
+      <p>Running your own DTF setup? Get the film, powder and ink you need from us, in the same quality we use for our own prints. Message us for current prices and bulk rates.</p>
+    </header>
+
+    <div class="supply-grid">
+      <article class="supply-card">
+        <div class="supply-card-media supply-card-media--photo">
+          <picture>
+            <source srcset="<?= url('assets/images/supplies/dtf-roll-hot-peel-24inch.webp') ?>" type="image/webp">
+            <img src="<?= url('assets/images/supplies/dtf-roll-hot-peel-24inch.png') ?>" alt="White DTF film rolls, hot peel, 24 inch wide" width="920" height="928" loading="lazy" decoding="async">
+          </picture>
+          <span class="supply-card-badge">DTF FILM</span>
+        </div>
+        <div class="supply-card-body">
+          <h3>DTF Roll</h3>
+          <p>PET transfer film for DTF printers, made for a clean hot-peel release.</p>
+          <dl class="supply-specs">
+            <div><dt>Type</dt><dd>Hot Peel</dd></div>
+            <div><dt>Width</dt><dd>24 inch</dd></div>
+          </dl>
+          <a href="<?= url('contact') ?>" class="supply-btn" data-open-contact-modal data-app-name="DTF Roll (Hot Peel, 24 inch)"><span>Get Price</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="supply-card">
+        <div class="supply-card-media">
+          <picture>
+            <source srcset="<?= url('assets/images/supplies/dtf-hot-melt-powder.webp') ?>" type="image/webp">
+            <img src="<?= url('assets/images/supplies/dtf-hot-melt-powder.jpg') ?>" alt="White DTF hot melt adhesive powder with a foil pouch" width="766" height="755" loading="lazy" decoding="async">
+          </picture>
+          <span class="supply-card-badge">DTF POWDER</span>
+        </div>
+        <div class="supply-card-body">
+          <h3>DTF Hot Melt Powder</h3>
+          <p>Adhesive powder that bonds the DTF print to the fabric during heat pressing.</p>
+          <dl class="supply-specs">
+            <div><dt>Type</dt><dd>Hot Melt Adhesive</dd></div>
+            <div><dt>Use</dt><dd>DTF Transfers</dd></div>
+          </dl>
+          <a href="<?= url('contact') ?>" class="supply-btn" data-open-contact-modal data-app-name="DTF Hot Melt Powder"><span>Get Price</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="supply-card">
+        <div class="supply-card-media">
+          <picture>
+            <source srcset="<?= url('assets/images/supplies/dtf-5603-bulk-ink-cmyk.webp') ?>" type="image/webp">
+            <img src="<?= url('assets/images/supplies/dtf-5603-bulk-ink-cmyk.jpg') ?>" alt="DTF 5603 bulk ink bottles in cyan, magenta, yellow, black and white" width="1000" height="750" loading="lazy" decoding="async">
+          </picture>
+          <span class="supply-card-badge">DTF INK</span>
+        </div>
+        <div class="supply-card-body">
+          <h3>DTF 5603 Bulk Ink</h3>
+          <p>5603 series DTF ink in bulk packs for refilling your printer.</p>
+          <dl class="supply-specs">
+            <div><dt>Series</dt><dd>5603</dd></div>
+            <div><dt>Colours</dt><dd class="supply-cmyk"><span class="c" title="Cyan">C</span><span class="m" title="Magenta">M</span><span class="y" title="Yellow">Y</span><span class="k" title="Black">K</span></dd></div>
+          </dl>
+          <a href="<?= url('contact') ?>" class="supply-btn" data-open-contact-modal data-app-name="DTF 5603 Bulk Ink (CMYK)"><span>Get Price</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="supply-note">
+      <p><strong>Need UV DTF material or a bulk order?</strong> Tell us what you need and how much, and we will send you a quote.</p>
+      <a href="<?= url('contact') ?>" class="compare-cta-btn" data-open-contact-modal data-app-name="DTF / UV DTF Raw Material"><span>Ask for a Quote</span><span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="print-solutions" id="print-solutions-section" data-print-motion aria-labelledby="print-solutions-title">
+  <div class="print-showcase-inner">
+    <?php
+    $appsHeading = home_applications_heading();
+    $appsRows = array_chunk(home_applications_active(), 4);
+    ?>
+    <header class="solutions-heading">
+      <span class="print-eyebrow"><?= e($appsHeading['eyebrow']) ?></span>
+      <h2 id="print-solutions-title"><?= nl2br(e($appsHeading['heading']), false) ?><?php if ($appsHeading['highlight'] !== ''): ?> <em><?= e($appsHeading['highlight']) ?></em><?php endif; ?></h2>
+      <?php if ($appsHeading['subtitle'] !== ''): ?><p><?= e($appsHeading['subtitle']) ?></p><?php endif; ?>
+    </header>
+
+    <!-- Items come from Admin → Home: Printing Solutions (table home_applications) -->
+    <div class="expanding-gallery-container" role="region" aria-label="Printing Applications Gallery">
+      <?php $panelIndex = 0; foreach ($appsRows as $rowIdx => $rowItems): ?>
+      <div class="expanding-gallery-row" data-gallery-row="<?= $rowIdx + 1 ?>">
+        <?php foreach ($rowItems as $i => $app):
+          // Row 1 opens its first card, later rows their last card (matches the gallery script)
+          $isActive = $rowIdx === 0 ? $i === 0 : $i === count($rowItems) - 1;
+          $img = home_application_image((string)($app['image_url'] ?? ''));
+          $title = (string)($app['title'] ?? '');
+          $desc = (string)($app['description'] ?? '');
+          $btnText = trim((string)($app['button_text'] ?? '')) ?: ('Inquire About ' . $title);
+          $isDirectLink = ($app['button_action'] ?? 'enquiry') === 'link';
+        ?>
+        <article class="gallery-panel<?= $isActive ? ' active' : '' ?>" data-panel-index="<?= $panelIndex++ ?>" tabindex="0" role="button" aria-expanded="<?= $isActive ? 'true' : 'false' ?>" aria-label="<?= e($title . ($desc !== '' ? ': ' . $desc : '')) ?>">
+          <div class="gallery-panel-bg">
+            <picture>
+              <?php if ($img['webp']): ?><source srcset="<?= e($img['webp']) ?>" type="image/webp"><?php endif; ?>
+              <img src="<?= e($img['src']) ?>" alt="<?= e(($app['image_alt'] ?? '') ?: $title) ?>" width="1200" height="896" loading="lazy">
+            </picture>
+            <div class="gallery-panel-overlay"></div>
+          </div>
+          <div class="gallery-vertical-label" aria-hidden="true">
+            <span class="gallery-panel-vtitle"><?= e($title) ?></span>
+          </div>
+          <div class="gallery-panel-content">
+            <?php if (!empty($app['tag'])): ?>
+            <div class="gallery-panel-header">
+              <span class="gallery-panel-tag"><?= e($app['tag']) ?></span>
+            </div>
+            <?php endif; ?>
+            <h3 class="gallery-panel-title"><?= e($title) ?></h3>
+            <?php if ($desc !== ''): ?><p class="gallery-panel-desc"><?= e($desc) ?></p><?php endif; ?>
+            <div class="gallery-panel-footer">
+              <a class="gallery-panel-link" href="<?= e(url(($app['link_url'] ?? '') ?: 'contact')) ?>" data-app-name="<?= e($title) ?>"<?= $isDirectLink ? ' data-direct-link' : '' ?>><span><?= e($btnText) ?></span><span aria-hidden="true">&nearr;</span></a>
+            </div>
+          </div>
+        </article>
+        <?php endforeach; ?>
+      </div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
 <section class="printing-process" aria-labelledby="printing-process-title">
   <div class="print-showcase-inner">
     <header class="printing-process-heading" data-print-motion>
@@ -283,67 +498,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
         </li>
       </ol>
     </div>
-    <div class="printing-process-note" data-print-motion>
-      <span class="print-eyebrow">PRINTING FOR YOUR BUSINESS</span>
-      <p>Gang sheets, branded apparel and corporate merchandise support your product range, team needs and promotional projects. A dependable print partner for apparel brands, designers, print shops and corporate teams who need consistent quality at scale.</p>
-      <span>Free prepress file check</span>
-    </div>
-  </div>
-</section>
 
-<section class="print-solutions" id="print-solutions-section" data-print-motion aria-labelledby="print-solutions-title">
-  <div class="print-showcase-inner">
-    <?php
-    $appsHeading = home_applications_heading();
-    $appsRows = array_chunk(home_applications_active(), 4);
-    ?>
-    <header class="solutions-heading">
-      <span class="print-eyebrow"><?= e($appsHeading['eyebrow']) ?></span>
-      <h2 id="print-solutions-title"><?= nl2br(e($appsHeading['heading']), false) ?><?php if ($appsHeading['highlight'] !== ''): ?> <em><?= e($appsHeading['highlight']) ?></em><?php endif; ?></h2>
-      <?php if ($appsHeading['subtitle'] !== ''): ?><p><?= e($appsHeading['subtitle']) ?></p><?php endif; ?>
-    </header>
-
-    <!-- Items come from Admin → Home: Printing Solutions (table home_applications) -->
-    <div class="expanding-gallery-container" role="region" aria-label="Printing Applications Gallery">
-      <?php $panelIndex = 0; foreach ($appsRows as $rowIdx => $rowItems): ?>
-      <div class="expanding-gallery-row" data-gallery-row="<?= $rowIdx + 1 ?>">
-        <?php foreach ($rowItems as $i => $app):
-          // Row 1 opens its first card, later rows their last card (matches the gallery script)
-          $isActive = $rowIdx === 0 ? $i === 0 : $i === count($rowItems) - 1;
-          $img = home_application_image((string)($app['image_url'] ?? ''));
-          $title = (string)($app['title'] ?? '');
-          $desc = (string)($app['description'] ?? '');
-          $btnText = trim((string)($app['button_text'] ?? '')) ?: ('Inquire About ' . $title);
-          $isDirectLink = ($app['button_action'] ?? 'enquiry') === 'link';
-        ?>
-        <article class="gallery-panel<?= $isActive ? ' active' : '' ?>" data-panel-index="<?= $panelIndex++ ?>" tabindex="0" role="button" aria-expanded="<?= $isActive ? 'true' : 'false' ?>" aria-label="<?= e($title . ($desc !== '' ? ': ' . $desc : '')) ?>">
-          <div class="gallery-panel-bg">
-            <picture>
-              <?php if ($img['webp']): ?><source srcset="<?= e($img['webp']) ?>" type="image/webp"><?php endif; ?>
-              <img src="<?= e($img['src']) ?>" alt="<?= e(($app['image_alt'] ?? '') ?: $title) ?>" width="1200" height="896" loading="lazy">
-            </picture>
-            <div class="gallery-panel-overlay"></div>
-          </div>
-          <div class="gallery-vertical-label" aria-hidden="true">
-            <span class="gallery-panel-vtitle"><?= e($title) ?></span>
-          </div>
-          <div class="gallery-panel-content">
-            <?php if (!empty($app['tag'])): ?>
-            <div class="gallery-panel-header">
-              <span class="gallery-panel-tag"><?= e($app['tag']) ?></span>
-            </div>
-            <?php endif; ?>
-            <h3 class="gallery-panel-title"><?= e($title) ?></h3>
-            <?php if ($desc !== ''): ?><p class="gallery-panel-desc"><?= e($desc) ?></p><?php endif; ?>
-            <div class="gallery-panel-footer">
-              <a class="gallery-panel-link" href="<?= e(url(($app['link_url'] ?? '') ?: 'contact')) ?>" data-app-name="<?= e($title) ?>"<?= $isDirectLink ? ' data-direct-link' : '' ?>><span><?= e($btnText) ?></span><span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-        </article>
-        <?php endforeach; ?>
-      </div>
-      <?php endforeach; ?>
-    </div>
   </div>
 </section>
 
@@ -652,8 +807,8 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="custEmail">Email Address <span class="required">*</span></label>
-                <input type="email" name="customer_email" id="custEmail" class="form-control" placeholder="you@example.com" required>
+                <label class="form-label" for="custEmail">Email Address <span class="optional-hint" style="font-weight:400; opacity:0.65;">(Optional)</span></label>
+                <input type="email" name="customer_email" id="custEmail" class="form-control" placeholder="you@example.com">
               </div>
 
               <div class="form-group full-width">
@@ -684,7 +839,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
 <!-- ========================================================================
      SECTION 3: COMMERCIAL SHOWCASE / POPULAR PRINTING PRODUCTS (EXACTLY 3 PRODUCTS)
      ======================================================================== -->
-<section class="section section-ivory" id="products-showcase">
+<!-- <section class="section section-ivory" id="products-showcase">
   <div class="container">
     <div class="section-header text-center reveal slide-up">
       <div class="section-label" style="justify-content:center;">OUR BESTSELLERS</div>
@@ -695,7 +850,6 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
     </div>
 
     <?php
-    // Fetch live product data mapped strictly by exact product slug to guarantee correct routing
     $showcaseDb = [];
     $rawShowcase = db_fetch_all("
         SELECT p.*, c.name as category_name
@@ -784,7 +938,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
               <?= e($prod['short_desc']) ?>
             </p>
 
-            <!-- Starting Price Row -->
+           
             <div class="product-pricing-row">
               <?= render_card_price($prod + ['price_on_request' => $showcaseDb[$prod['slug']]['price_on_request'] ?? 0]) ?>
               <span class="product-min-order"><?= e($prod['min_order']) ?></span>
@@ -803,7 +957,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
       <?php endforeach; ?>
     </div>
 
-    <!-- Prominent "View All Products" Button -->
+   
     <div style="text-align:center; margin-top:3.5rem;" class="reveal slide-up">
       <a href="<?= url('products') ?>" class="btn btn-outline btn-lg cta-wide-btn" style="border-color:var(--primary-gold); color:var(--bright-gold); background:var(--bg-surface);">
         <span>View All Products</span>
@@ -818,12 +972,12 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
       </div>
     </div>
   </div>
-</section>
+</section> -->
 
 <!-- ========================================================================
      SECTION 4: FEATURED PORTFOLIO SHOWCASE (4 PREVIEWS)
      ======================================================================== -->
-<section class="section section-white">
+<!-- <section class="section section-white">
   <div class="container">
     <div class="section-header text-center reveal slide-up">
       <div class="section-label" style="justify-content:center;">OUR WORK</div>
@@ -875,7 +1029,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
       <?php endforeach; ?>
     </div>
 
-    <!-- Prominent "View Full Portfolio" Button -->
+   
     <div style="text-align:center; margin-top:3.25rem;" class="reveal slide-up">
       <a href="<?= url('gallery') ?>" class="btn btn-outline btn-lg cta-wide-btn">
         <span>View Full Portfolio</span>
@@ -885,12 +1039,12 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
       </a>
     </div>
   </div>
-</section>
+</section> -->
 
 <!-- ========================================================================
      SECTION 7: FORWARD WORKFLOW
      ======================================================================== -->
-<section class="section section-workflow" id="workflow">
+<!-- <section class="section section-workflow" id="workflow">
   <div class="container">
     <div class="section-header text-center reveal slide-up">
       <div class="section-label" style="justify-content:center;">HOW IT WORKS</div>
@@ -901,7 +1055,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
     </div>
 
     <div class="workflow-grid">
-      <!-- 01 -->
+     
       <div class="workflow-card reveal slide-up stagger-1">
         <div class="workflow-header">
           <span class="workflow-num">01</span>
@@ -913,7 +1067,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
         </p>
       </div>
 
-      <!-- 02 -->
+     
       <div class="workflow-card reveal slide-up stagger-2">
         <div class="workflow-header">
           <span class="workflow-num">02</span>
@@ -925,7 +1079,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
         </p>
       </div>
 
-      <!-- 03 -->
+     
       <div class="workflow-card reveal slide-up stagger-3">
         <div class="workflow-header">
           <span class="workflow-num">03</span>
@@ -937,7 +1091,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
       </div>
     </div>
   </div>
-</section>
+</section> -->
 
 <!-- ========================================================================
      SECTION 8: LATEST BLOG POSTS & PRINTING GUIDES
@@ -1037,7 +1191,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
 <!-- ========================================================================
      SECTION 9: CLOSING STUDIO CALL TO ACTION
      ======================================================================== -->
-<section class="section section-navy" style="text-align:center; border-top:2px solid var(--border-gold);">
+<!-- <section class="section section-navy" style="text-align:center; border-top:2px solid var(--border-gold);">
   <div class="container container-readable reveal slide-up">
     <div class="section-label" style="justify-content:center;">READY TO PRINT?</div>
     <h2 style="font-size:clamp(2.2rem, 3.8vw, 3.5rem); margin-bottom:1.25rem;">
@@ -1059,7 +1213,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
       </a>
     </div>
   </div>
-</section>
+</section> -->
 
 <script src="<?= url('assets/js/home-services.js?v=' . filemtime(__DIR__ . '/assets/js/home-services.js')) ?>"></script>
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

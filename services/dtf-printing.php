@@ -443,8 +443,8 @@ require __DIR__ . '/../includes/service_hero.php';
                 <input type="text" name="customer_name" class="form-control" placeholder="e.g. Rahul Sharma" required>
               </div>
               <div class="form-group">
-                <label class="form-label">Email Address <span class="required">*</span></label>
-                <input type="email" name="customer_email" class="form-control" placeholder="e.g. rahul@brand.com" required>
+                <label class="form-label">Email Address <span class="optional-hint" style="font-weight:400; opacity:0.65;">(Optional)</span></label>
+                <input type="email" name="customer_email" class="form-control" placeholder="e.g. rahul@brand.com">
               </div>
               <div class="form-group">
                 <label class="form-label">Phone / WhatsApp <span class="required">*</span></label>

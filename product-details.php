@@ -926,8 +926,8 @@ foreach ($supplementalImages as $sImg) {
               </div>
 
               <div class="form-group">
-                <label class="form-label">Email Address <span class="required">*</span></label>
-                <input type="email" name="customer_email" class="form-control" placeholder="e.g. vikram@studio.com" required>
+                <label class="form-label">Email Address <span class="optional-hint" style="font-weight:400; opacity:0.65;">(Optional)</span></label>
+                <input type="email" name="customer_email" class="form-control" placeholder="e.g. vikram@studio.com">
               </div>
 
               <div class="form-group">

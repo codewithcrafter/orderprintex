@@ -591,8 +591,8 @@ require __DIR__ . '/../includes/service_hero.php';
               </div>
 
               <div class="form-group">
-                <label class="form-label">Email Address <span class="required">*</span></label>
-                <input type="email" name="customer_email" class="form-control" placeholder="e.g. priya@studio.com" required>
+                <label class="form-label">Email Address <span class="optional-hint" style="font-weight:400; opacity:0.65;">(Optional)</span></label>
+                <input type="email" name="customer_email" class="form-control" placeholder="e.g. priya@studio.com">
               </div>
 
               <div class="form-group">

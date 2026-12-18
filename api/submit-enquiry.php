@@ -116,8 +116,11 @@ if ($currentUser) {
     if (empty($phone)) $phone = $currentUser['phone'] ?? '';
 }
 
-if (empty($name) || empty($email) || empty($phone)) {
-    $error = 'Please provide your name, valid email address, and phone number.';
+// Email is optional on every lead form; name + phone are required. A typed email must be valid.
+if (empty($name) || empty($phone) || ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL))) {
+    $error = ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL))
+        ? 'Please enter a valid email address, or leave the email field empty.'
+        : 'Please provide your name and phone number.';
     if ($isAjax) {
         header('Content-Type: application/json');
         echo json_encode(['success' => false, 'error' => $error]);

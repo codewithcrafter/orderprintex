@@ -189,9 +189,9 @@ $currentUser = auth_user();
 
               <div class="form-group">
                 <label class="form-label" for="quoteEmail">
-                  <span>Email Address <span class="required" aria-hidden="true">*</span></span>
+                  <span>Email Address <span class="optional-hint" style="font-weight:400; opacity:0.65;">(Optional)</span></span>
                 </label>
-                <input type="email" name="customer_email" id="quoteEmail" class="form-control" value="<?= e($currentUser['email'] ?? '') ?>" placeholder="client@example.com" required>
+                <input type="email" name="customer_email" id="quoteEmail" class="form-control" value="<?= e($currentUser['email'] ?? '') ?>" placeholder="client@example.com">
               </div>
 
               <div class="form-group">
