@@ -91,70 +91,70 @@
         },
         {
             "@type": "WebPage",
-            "@id": "http://localhost/OrderPrintex/services/uv-dtf-printing#webpage",
-            "url": "http://localhost/OrderPrintex/services/uv-dtf-printing",
+            "@id": "http://localhost/orderprintex/services/uv-dtf-printing#webpage",
+            "url": "http://localhost/orderprintex/services/uv-dtf-printing",
             "name": "2. UV DTF Printing - A Popular Choice | OrderPrintex",
             "description": "Industrial-grade UV-cured transfer decals for glass, metal, wood, and acrylic.",
             "isPartOf": {
-                "@id": "http://localhost/OrderPrintex/#website"
+                "@id": "http://localhost/orderprintex/#website"
             },
             "about": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "http://localhost/orderprintex/#organization"
             },
             "breadcrumb": {
-                "@id": "http://localhost/OrderPrintex/services/uv-dtf-printing#breadcrumb"
+                "@id": "http://localhost/orderprintex/services/uv-dtf-printing#breadcrumb"
             },
             "mainEntity": {
-                "@id": "http://localhost/OrderPrintex/services/uv-dtf-printing#service"
+                "@id": "http://localhost/orderprintex/services/uv-dtf-printing#service"
             }
         },
         {
             "@type": "Service",
-            "@id": "http://localhost/OrderPrintex/services/uv-dtf-printing#service",
+            "@id": "http://localhost/orderprintex/services/uv-dtf-printing#service",
             "name": "2. UV DTF Printing - A Popular Choice",
-            "url": "http://localhost/OrderPrintex/services/uv-dtf-printing",
+            "url": "http://localhost/orderprintex/services/uv-dtf-printing",
             "mainEntityOfPage": {
-                "@id": "http://localhost/OrderPrintex/services/uv-dtf-printing#webpage"
+                "@id": "http://localhost/orderprintex/services/uv-dtf-printing#webpage"
             },
             "serviceType": "UV DTF Decal & Sticker Printing",
             "description": "Industrial-grade UV-cured transfer decals for glass, metal, wood, and acrylic.",
             "provider": {
-                "@id": "http://localhost/OrderPrintex/#localbusiness"
+                "@id": "http://localhost/orderprintex/#localbusiness"
             },
             "areaServed": {
                 "@type": "Country",
                 "name": "India"
             },
-            "image": "http://localhost/OrderPrintex/assets/images/uv_dtf_drinkware.jpg"
+            "image": "http://localhost/orderprintex/assets/images/uv_dtf_drinkware.jpg"
         },
         {
             "@type": "BreadcrumbList",
-            "@id": "http://localhost/OrderPrintex/services/uv-dtf-printing#breadcrumb",
+            "@id": "http://localhost/orderprintex/services/uv-dtf-printing#breadcrumb",
             "itemListElement": [
                 {
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "http://localhost/OrderPrintex/"
+                    "item": "http://localhost/orderprintex/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Printing Services",
-                    "item": "http://localhost/OrderPrintex/services"
+                    "item": "http://localhost/orderprintex/services"
                 },
                 {
                     "@type": "ListItem",
                     "position": 3,
                     "name": "2. UV DTF Printing - A Popular Choice",
-                    "item": "http://localhost/OrderPrintex/services/uv-dtf-printing"
+                    "item": "http://localhost/orderprintex/services/uv-dtf-printing"
                 }
             ]
         },
         {
             "@type": "FAQPage",
-            "@id": "http://localhost/OrderPrintex/services/uv-dtf-printing#faqpage",
-            "url": "http://localhost/OrderPrintex/services/uv-dtf-printing",
+            "@id": "http://localhost/orderprintex/services/uv-dtf-printing#faqpage",
+            "url": "http://localhost/orderprintex/services/uv-dtf-printing",
             "name": "2. UV DTF Printing - A Popular Choice FAQs",
             "mainEntity": [
                 {

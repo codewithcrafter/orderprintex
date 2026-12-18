@@ -44,8 +44,6 @@ This file indexes official published pages and their plain Markdown versions on 
 ## Important Website Links
 - [XML Sitemap](https://demo.orderprintex.com/sitemap.xml) - Machine-readable XML index of all canonical public pages on the website.
 - [Direct Contact & Quote](https://demo.orderprintex.com/contact) ([Markdown](https://demo.orderprintex.com/contact.md)) - Inquiry form to request pricing, upload artwork, and receive custom quotations.
-- [Frequently Asked Questions](https://demo.orderprintex.com/faq) ([Markdown](https://demo.orderprintex.com/faq.md)) - Comprehensive answers covering file formats, turnaround times, and order specifications.
-
 ## Notes
 - OrderPrintex operates on a direct inquiry and customized quotation workflow rather than an instant self-service cart.
 - Standard production lead time is 24–48 hours with tracked express shipping across India.

@@ -1,26 +1,50 @@
-# UV DTF Decals | Commercial Printing Products | OrderPrintex
+# UV DTF Decals
 
-- **Canonical URL**: <https://demo.orderprintex.com/product/category/uv-dtf-decals>
-- **Category Name**: UV DTF Decals
-- **Description**: Scratchproof 3D embossed decals for hard surfaces
+> Scratchproof 3D embossed decals for hard surfaces
 
-## Available Products in this Category
+- URL: <https://demo.orderprintex.com/product/category/uv-dtf-decals>
+- Updated: 2026-12-18
 
-### [UV DTF Brand Logo Stickers](<https://demo.orderprintex.com/product/uv-dtf-brand-logo-sticker-567>)
-- **Product URL**: <https://demo.orderprintex.com/product/uv-dtf-brand-logo-sticker-567>
-- **SKU**: `UV-001-31` | **Base Price**: ₹699.00
-- **Summary**: Premium UV DTF Brand Logo Stickers with bright colours, glossy finish, sharp details, and strong adhesion. Ideal for custom branding on mugs, bottles, glass, packaging, and other smooth surfaces. Easy to apply without heat.
+UV DTF Decals
 
-### [Custom DTF Gang Sheet](<https://demo.orderprintex.com/product/custom-dtf-gang-sheet>)
-- **Product URL**: <https://demo.orderprintex.com/product/custom-dtf-gang-sheet>
-- **SKU**: `SDBBHW` | **Base Price**: ₹699.00
-- **Summary**: Premium DTF transfers featuring rich colours, clear print details, and a soft, comfortable finish. Designed to work on cotton, polyester, and blended fabrics for long-lasting results.
+Scratchproof 3D embossed decals for hard surfaces
 
-### [UV DTF Tumbler & Bottle Wrap](<https://demo.orderprintex.com/product/uv-dtf-tumbler-bottle-wraps>)
-- **Product URL**: <https://demo.orderprintex.com/product/uv-dtf-tumbler-bottle-wraps>
-- **SKU**: `UV-001` | **Base Price**: Custom Quoted
-- **Summary**: Custom UV DTF Tumbler & Bottle Wraps with bright colours, a glossy finish, and durable adhesion. Perfect for personalising tumblers, bottles, and other smooth surfaces.
+[All Products](http://localhost/orderprintex/products) [DTF & UV DTF](http://localhost/orderprintex/product/category/dtf-uv-dtf) [Stickers](http://localhost/orderprintex/product/category/stickers) [T-Shirts](http://localhost/orderprintex/product/category/t-shirts) [Corporate Gifts](http://localhost/orderprintex/product/category/corporate-gifts) [Packaging](http://localhost/orderprintex/product/category/packaging) [Branded Merch](http://localhost/orderprintex/product/category/branded-merch)
 
----
+DTF & UV DTF
 
-Published by [OrderPrintex Commercial Printing Studio](<https://demo.orderprintex.com/>).
+### [UV DTF Brand Logo Stickers](http://localhost/orderprintex/product/uv-dtf-brand-logo-sticker-567)
+
+Premium UV DTF Brand Logo Stickers with bright colours, glossy finish, sharp details, and strong adhesion. Ideal for custom branding on mugs, bottles, glass, packaging, and other smooth surfaces. Easy to apply without heat.
+
+PriceOn Request
+
+Min. 1
+
+[View Details](http://localhost/orderprintex/product/uv-dtf-brand-logo-sticker-567) [Request Quote](http://localhost/orderprintex/product/uv-dtf-brand-logo-sticker-567)
+
+### [Custom DTF Gang Sheet](http://localhost/orderprintex/product/custom-dtf-gang-sheet)
+
+Premium DTF transfers featuring rich colours, clear print details, and a soft, comfortable finish. Designed to work on cotton, polyester, and blended fabrics for long-lasting results.
+
+51
+
+[View Details](http://localhost/orderprintex/product/custom-dtf-gang-sheet) [Request Quote](http://localhost/orderprintex/product/custom-dtf-gang-sheet)
+
+### [UV DTF Tumbler & Bottle Wrap](http://localhost/orderprintex/product/uv-dtf-tumbler-bottle-wraps)
+
+Custom UV DTF Tumbler & Bottle Wraps with bright colours, a glossy finish, and durable adhesion. Perfect for personalising tumblers, bottles, and other smooth surfaces.
+
+10
+
+[View Details](http://localhost/orderprintex/product/uv-dtf-tumbler-bottle-wraps) [Request Quote](http://localhost/orderprintex/product/uv-dtf-tumbler-bottle-wraps)
+
+**Commercial Notice:** Displayed catalog items, custom packaging representations, and material specifications illustrate commercial capabilities at our New Delhi printing facility. Final volume quotations, minimum quantities, and turnarounds are confirmed upon artwork proof approval.
+
+FOR PRINT SHOPS & RESELLERS
+
+## Need Regular Gang Rolls for Your Print Shop?
+
+We supply screen printers, DTG studios, merchandisers and clothing labels across India with ongoing roll orders. Share your artwork and we’ll get it print-ready fast.
+
+[Ask About Wholesale Rates →](http://localhost/orderprintex/contact) [Chat on WhatsApp](https://wa.me/919354028199?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20wholesale%20gang%20roll%20supply.)

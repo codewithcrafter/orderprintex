@@ -91,33 +91,33 @@
         },
         {
             "@type": "WebPage",
-            "@id": "http://localhost/OrderPrintex/product/uv-dtf-tumbler-bottle-wraps#webpage",
-            "url": "http://localhost/OrderPrintex/product/uv-dtf-tumbler-bottle-wraps",
+            "@id": "http://localhost/orderprintex/product/uv-dtf-tumbler-bottle-wraps#webpage",
+            "url": "http://localhost/orderprintex/product/uv-dtf-tumbler-bottle-wraps",
             "name": "UV DTF Tumbler & Bottle Wrap | OrderPrintex",
             "description": "Custom UV DTF Tumbler & Bottle Wraps with bright colours, a glossy finish, and durable adhesion. Perfect for personalising tumblers, bottles, and other smooth surfaces.",
             "isPartOf": {
-                "@id": "http://localhost/OrderPrintex/#website"
+                "@id": "http://localhost/orderprintex/#website"
             },
             "about": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "http://localhost/orderprintex/#organization"
             },
             "breadcrumb": {
-                "@id": "http://localhost/OrderPrintex/product/uv-dtf-tumbler-bottle-wraps#breadcrumb"
+                "@id": "http://localhost/orderprintex/product/uv-dtf-tumbler-bottle-wraps#breadcrumb"
             },
             "mainEntity": {
-                "@id": "http://localhost/OrderPrintex/product/uv-dtf-tumbler-bottle-wraps#product"
+                "@id": "http://localhost/orderprintex/product/uv-dtf-tumbler-bottle-wraps#product"
             }
         },
         {
             "@type": "Product",
-            "@id": "http://localhost/OrderPrintex/product/uv-dtf-tumbler-bottle-wraps#product",
+            "@id": "http://localhost/orderprintex/product/uv-dtf-tumbler-bottle-wraps#product",
             "name": "UV DTF Tumbler & Bottle Wrap",
-            "url": "http://localhost/OrderPrintex/product/uv-dtf-tumbler-bottle-wraps",
+            "url": "http://localhost/orderprintex/product/uv-dtf-tumbler-bottle-wraps",
             "mainEntityOfPage": {
-                "@id": "http://localhost/OrderPrintex/product/uv-dtf-tumbler-bottle-wraps#webpage"
+                "@id": "http://localhost/orderprintex/product/uv-dtf-tumbler-bottle-wraps#webpage"
             },
             "image": [
-                "http://localhost/OrderPrintex/assets/images/uv_dtf_drinkware.jpg"
+                "http://localhost/orderprintex/assets/images/uv_dtf_drinkware.jpg"
             ],
             "description": "Custom UV DTF Tumbler & Bottle Wraps with bright colours, a glossy finish, and durable adhesion. Perfect for personalising tumblers, bottles, and other smooth surfaces.",
             "sku": "UV-001",
@@ -126,48 +126,48 @@
                 "name": "OrderPrintex"
             },
             "manufacturer": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "http://localhost/orderprintex/#organization"
             },
             "offers": {
                 "@type": "Offer",
-                "url": "http://localhost/OrderPrintex/product/uv-dtf-tumbler-bottle-wraps",
+                "url": "http://localhost/orderprintex/product/uv-dtf-tumbler-bottle-wraps",
                 "priceCurrency": "INR",
                 "price": 349,
                 "priceValidUntil": "2027-12-31",
                 "availability": "https://schema.org/InStock",
                 "itemCondition": "https://schema.org/NewCondition",
                 "seller": {
-                    "@id": "http://localhost/OrderPrintex/#organization"
+                    "@id": "http://localhost/orderprintex/#organization"
                 }
             }
         },
         {
             "@type": "BreadcrumbList",
-            "@id": "http://localhost/OrderPrintex/product/uv-dtf-tumbler-bottle-wraps#breadcrumb",
+            "@id": "http://localhost/orderprintex/product/uv-dtf-tumbler-bottle-wraps#breadcrumb",
             "itemListElement": [
                 {
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "http://localhost/OrderPrintex/"
+                    "item": "http://localhost/orderprintex/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Products",
-                    "item": "http://localhost/OrderPrintex/products"
+                    "item": "http://localhost/orderprintex/products"
                 },
                 {
                     "@type": "ListItem",
                     "position": 3,
                     "name": "UV DTF Decals",
-                    "item": "http://localhost/OrderPrintex/product/category/uv-dtf-decals"
+                    "item": "http://localhost/orderprintex/product/category/uv-dtf-decals"
                 },
                 {
                     "@type": "ListItem",
                     "position": 4,
                     "name": "UV DTF Tumbler & Bottle Wrap",
-                    "item": "http://localhost/OrderPrintex/product/uv-dtf-tumbler-bottle-wraps"
+                    "item": "http://localhost/orderprintex/product/uv-dtf-tumbler-bottle-wraps"
                 }
             ]
         }

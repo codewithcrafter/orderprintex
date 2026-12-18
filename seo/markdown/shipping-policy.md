@@ -1,12 +1,10 @@
-# Shipping & Delivery Policy | OrderPrintex
+# Shipping & Delivery Policy
 
-- **Canonical URL**: <https://demo.orderprintex.com/shipping-policy>
-- **Published Date**: 2026-11-03
+> Information on our 24-48 hour dispatch speed, express air cargo, protective tube packaging, and real-time courier tracking.
 
-## Page Content
+- URL: <https://demo.orderprintex.com/shipping-policy>
+- Updated: 2026-12-18
+
+[Home](http://localhost/orderprintex/) /Shipping & Delivery Policy
 
 We dispatch gang sheets within 24–48 hours across PAN-India via BlueDart, DTDC, and Delhivery Air. Standard moisture-barrier packaging ensures zero damage during monsoon and transit.
-
----
-
-Published by [OrderPrintex Commercial Printing Studio](<https://demo.orderprintex.com/>).

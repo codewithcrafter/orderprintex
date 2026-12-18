@@ -91,70 +91,70 @@
         },
         {
             "@type": "WebPage",
-            "@id": "http://localhost/OrderPrintex/services/t-shirt-printing#webpage",
-            "url": "http://localhost/OrderPrintex/services/t-shirt-printing",
+            "@id": "http://localhost/orderprintex/services/t-shirt-printing#webpage",
+            "url": "http://localhost/orderprintex/services/t-shirt-printing",
             "name": "Delhi's Custom T-Shirt Printing Studio - Where Art Meets Fabric | OrderPrintex",
             "description": "We take your brand from concept to production, printing vibrant high-density graphics onto those comfy 180-240 GSM bio-washed combed cotton tees with the perfect oversized fit, or the sleek athletic wear polyester. Whether you're just starting out or producing in bulk for your company, we've got you covered.",
             "isPartOf": {
-                "@id": "http://localhost/OrderPrintex/#website"
+                "@id": "http://localhost/orderprintex/#website"
             },
             "about": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "http://localhost/orderprintex/#organization"
             },
             "breadcrumb": {
-                "@id": "http://localhost/OrderPrintex/services/t-shirt-printing#breadcrumb"
+                "@id": "http://localhost/orderprintex/services/t-shirt-printing#breadcrumb"
             },
             "mainEntity": {
-                "@id": "http://localhost/OrderPrintex/services/t-shirt-printing#service"
+                "@id": "http://localhost/orderprintex/services/t-shirt-printing#service"
             }
         },
         {
             "@type": "Service",
-            "@id": "http://localhost/OrderPrintex/services/t-shirt-printing#service",
+            "@id": "http://localhost/orderprintex/services/t-shirt-printing#service",
             "name": "Delhi's Custom T-Shirt Printing Studio - Where Art Meets Fabric",
-            "url": "http://localhost/OrderPrintex/services/t-shirt-printing",
+            "url": "http://localhost/orderprintex/services/t-shirt-printing",
             "mainEntityOfPage": {
-                "@id": "http://localhost/OrderPrintex/services/t-shirt-printing#webpage"
+                "@id": "http://localhost/orderprintex/services/t-shirt-printing#webpage"
             },
             "serviceType": "Custom Apparel & T-Shirt Printing",
             "description": "We take your brand from concept to production, printing vibrant high-density graphics onto those comfy 180-240 GSM bio-washed combed cotton tees with the perfect oversized fit, or the sleek athletic wear polyester. Whether you're just starting out or producing in bulk for your company, we've got you covered.",
             "provider": {
-                "@id": "http://localhost/OrderPrintex/#localbusiness"
+                "@id": "http://localhost/orderprintex/#localbusiness"
             },
             "areaServed": {
                 "@type": "Country",
                 "name": "India"
             },
-            "image": "http://localhost/OrderPrintex/assets/images/custom_tshirt_apparel.jpg"
+            "image": "http://localhost/orderprintex/assets/images/custom_tshirt_apparel.jpg"
         },
         {
             "@type": "BreadcrumbList",
-            "@id": "http://localhost/OrderPrintex/services/t-shirt-printing#breadcrumb",
+            "@id": "http://localhost/orderprintex/services/t-shirt-printing#breadcrumb",
             "itemListElement": [
                 {
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "http://localhost/OrderPrintex/"
+                    "item": "http://localhost/orderprintex/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Printing Services",
-                    "item": "http://localhost/OrderPrintex/services"
+                    "item": "http://localhost/orderprintex/services"
                 },
                 {
                     "@type": "ListItem",
                     "position": 3,
                     "name": "Delhi's Custom T-Shirt Printing Studio - Where Art Meets Fabric",
-                    "item": "http://localhost/OrderPrintex/services/t-shirt-printing"
+                    "item": "http://localhost/orderprintex/services/t-shirt-printing"
                 }
             ]
         },
         {
             "@type": "FAQPage",
-            "@id": "http://localhost/OrderPrintex/services/t-shirt-printing#faqpage",
-            "url": "http://localhost/OrderPrintex/services/t-shirt-printing",
+            "@id": "http://localhost/orderprintex/services/t-shirt-printing#faqpage",
+            "url": "http://localhost/orderprintex/services/t-shirt-printing",
             "name": "Delhi's Custom T-Shirt Printing Studio - Where Art Meets Fabric FAQs",
             "mainEntity": [
                 {

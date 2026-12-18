@@ -1,6 +1,6 @@
 # ORDERPRINTEX — Complete Commercial Printing, Technical Specifications & Website Documentation
 
-*Generated Automatically on 18 December 2026, 18:08:47 IST | Production Version: 2.5.0*
+*Generated Automatically on 18 December 2026, 23:40:44 IST | Production Version: 2.5.0*
 
 ---
 
@@ -334,7 +334,6 @@ Standard production for approved DTF gang sheets and UV DTF decals is typically 
 | <https://demo.orderprintex.com/gallery> | Core Landing | weekly | 0.85 |
 | <https://demo.orderprintex.com/blog> | Knowledge Base | daily | 0.90 |
 | <https://demo.orderprintex.com/about> | Core Landing | monthly | 0.85 |
-| <https://demo.orderprintex.com/faq> | Core Landing | monthly | 0.80 |
 | <https://demo.orderprintex.com/contact> | Core Landing | monthly | 0.80 |
 | <https://demo.orderprintex.com/services/corporate-printing> | Printing Service | weekly | 0.90 |
 | <https://demo.orderprintex.com/services/custom-hoodie-printing> | Printing Service | weekly | 0.90 |

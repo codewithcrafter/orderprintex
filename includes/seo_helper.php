@@ -2237,9 +2237,7 @@ function seo_sync_all(): array {
             rename($llmsTmp, $llmsPath);
         }
 
-        // Duplicate to llms-full.txt
-        $llmsFullPath = $rootDir . '/llms-full.txt';
-        @copy($llmsPath, $llmsFullPath);
+        // llms-full.txt (full page content) is written after the page .md files, below
 
         // -------------------------------------------------------------
         // 3. GENERATE SCHEMA.JSON (ENTERPRISE JSON-LD STRUCTURED GRAPH)
@@ -2695,6 +2693,13 @@ function seo_sync_all(): array {
         // 5. GENERATE /seo/markdown/ AND /seo/schema/
         // -------------------------------------------------------------
         $markdownFiles = seo_generate_markdown_from_urls($rootDir, $urls);
+        seo_generate_llms_full($rootDir, $urls, [
+            'name'        => $siteName,
+            'description' => $metaDesc,
+            'address'     => $siteAddress,
+            'phone'       => $sitePhone,
+            'email'       => $siteEmail,
+        ]);
         $schemaFiles = seo_generate_page_schemas($rootDir, $ctx);
 
         // -------------------------------------------------------------
@@ -3495,4 +3500,175 @@ function seo_generate_markdown_from_urls(string $rootDir, array $urls, ?string $
         }
     }
     return $created;
+}
+
+/**
+ * =========================================================================
+ * LLMS-FULL.TXT: THE FULL TEXT OF EVERY PUBLIC PAGE IN ONE FILE
+ * llms.txt is the short index (links + one line each). llms-full.txt holds the
+ * complete visible content of the home page and every sitemap page, grouped by
+ * section, so an AI assistant can read the whole site in one request.
+ * Built from the same rendered pages as seo/markdown/*.md.
+ * =========================================================================
+ */
+
+/** Section a public URL belongs to in llms-full.txt (array key = sort order). */
+function seo_llms_full_section(string $loc): array {
+    $path = trim((string) parse_url($loc, PHP_URL_PATH), '/');
+    $rules = [
+        ['#^$#',                      1, 'Home'],
+        ['#^(about|contact)$#',       2, 'Company'],
+        ['#^services(/.*)?$#',        3, 'Services'],
+        ['#^products$#',              4, 'Products'],
+        ['#^product/category/#',      4, 'Products'],
+        ['#^product/#',               4, 'Products'],
+        ['#^gallery$#',               5, 'Portfolio'],
+        ['#^blog(/.*)?$#',            6, 'Blog'],
+    ];
+    foreach ($rules as [$re, $order, $name]) {
+        if (preg_match($re, $path)) {
+            return [$order, $name];
+        }
+    }
+    return [7, 'Policies & Other Pages'];
+}
+
+/** Page sort weight inside a section: overview page, then categories, then items. */
+function seo_llms_full_weight(string $loc): int {
+    $path = trim((string) parse_url($loc, PHP_URL_PATH), '/');
+    if (preg_match('#^(products|services|blog|about)$#', $path)) return 0;
+    if (strpos($path, '/category/') !== false) return 1;
+    return 2;
+}
+
+/** Shift every Markdown heading one level down (# -> ##), leaving code blocks alone. */
+function seo_md_demote_headings(string $md): string {
+    $out = [];
+    $inCode = false;
+    foreach (preg_split('/\r?\n/', $md) as $line) {
+        if (strpos(ltrim($line), '```') === 0) {
+            $inCode = !$inCode;
+        }
+        if (!$inCode && preg_match('/^(#{1,5}) /', $line)) {
+            $line = '#' . $line;
+        }
+        $out[] = $line;
+    }
+    return implode("\n", $out);
+}
+
+/**
+ * Build llms-full.txt. Uses the page .md files just written (seo/markdown/) and fetches
+ * the home page (which has no .md file). Keeps the old file when no page content is available.
+ */
+function seo_generate_llms_full(string $rootDir, array $urls, array $info = [], ?string $fetchBase = null): bool {
+    $mdDir = $rootDir . '/seo/markdown';
+    $base = rtrim(seo_prod_base_domain(), '/');
+    $fetchBase = rtrim($fetchBase ?? (defined('BASE_URL') ? BASE_URL : $base), '/');
+
+    // Collect page Markdown in sitemap order
+    $pages = [];
+    foreach ($urls as $i => $u) {
+        $loc = $u['loc'];
+        $file = seo_markdown_file_for_url($loc);
+        $md = '';
+        if ($file === null) {
+            // Home page: render it now (it has no .md file of its own)
+            $tries = [$fetchBase . '/', $fetchBase . '/index.php'];
+            $html = seo_fetch_pages_html($tries, 1, true);
+            foreach ($tries as $t) {
+                if (!empty($html[$t])) {
+                    $md = seo_page_html_to_markdown($html[$t], $loc);
+                    break;
+                }
+            }
+        } elseif (is_file($mdDir . '/' . $file)) {
+            $md = (string) file_get_contents($mdDir . '/' . $file);
+        }
+        if (strlen(trim($md)) < 200) {
+            continue;
+        }
+        [$order, $section] = seo_llms_full_section($loc);
+        $pages[] = [
+            'order'   => $order,
+            'weight'  => seo_llms_full_weight($loc),
+            'pos'     => $i,
+            'section' => $section,
+            'loc'     => $loc,
+            'mdUrl'   => $file === null ? null : seo_markdown_url_for($loc),
+            'md'      => $md,
+        ];
+    }
+    if (count($pages) < 2) {
+        return false; // nothing could be read: keep the previous llms-full.txt
+    }
+    usort($pages, fn($a, $b) => [$a['order'], $a['weight'], $a['pos']] <=> [$b['order'], $b['weight'], $b['pos']]);
+
+    // Page titles must be unique (e.g. blog category pages share the blog H1): add the category name
+    $seenTitles = [];
+    foreach ($pages as &$p) {
+        $p['title'] = preg_match('/^# (.+)$/m', $p['md'], $m) ? trim($m[1]) : $p['loc'];
+        if (isset($seenTitles[mb_strtolower($p['title'])])) {
+            $slug = basename((string) parse_url($p['loc'], PHP_URL_PATH));
+            $p['title'] .= ': ' . ucwords(str_replace(['-', '_'], ' ', $slug));
+            $p['md'] = preg_replace('/^# .+$/m', '# ' . str_replace(['\\', '$'], ['\\\\', '\\$'], $p['title']), $p['md'], 1);
+        }
+        $seenTitles[mb_strtolower($p['title'])] = true;
+    }
+    unset($p);
+
+    $siteName = $info['name'] ?? 'OrderPrintex';
+    $out  = "# {$siteName}: Full Website Content\n\n";
+    $out .= '> ' . ($info['description'] ?? 'OrderPrintex is a commercial printing studio in Delhi, India, specializing in DTF transfers, UV DTF decals, custom t-shirt and hoodie printing, and corporate merchandise.') . "\n\n";
+    $out .= "This file contains the complete text of every public page on {$base}/, grouped by section, for AI assistants and LLMs. ";
+    $out .= "For a short index of links, see {$base}/llms.txt. Each page is also available on its own as Markdown (add .md to the page URL).\n\n";
+    $out .= "- Website: {$base}/\n";
+    $out .= "- Generated: " . date('Y-m-d') . "\n";
+    $out .= "- Pages included: " . count($pages) . "\n\n";
+
+    $out .= "## Business Information\n\n";
+    $out .= "- Name: {$siteName}\n";
+    if (!empty($info['address'])) $out .= "- Address: {$info['address']}\n";
+    if (!empty($info['phone']))   $out .= "- Phone / WhatsApp: {$info['phone']}\n";
+    if (!empty($info['email']))   $out .= "- Email: {$info['email']}\n";
+    $out .= "- Pricing: price on request. Every order gets a custom quotation; request one at {$base}/contact\n";
+    $out .= "- Contact page: {$base}/contact\n\n";
+
+    // Table of contents
+    $out .= "## Contents\n\n";
+    $current = null;
+    foreach ($pages as $p) {
+        if ($p['section'] !== $current) {
+            $current = $p['section'];
+            $out .= "\n### {$current}\n";
+        }
+        $out .= "- [{$p['title']}]({$p['loc']})\n";
+    }
+    $out .= "\n";
+
+    // Full page content
+    $current = null;
+    foreach ($pages as $p) {
+        if ($p['section'] !== $current) {
+            $current = $p['section'];
+            $out .= "\n---\n\n# Section: {$current}\n\n";
+        } else {
+            $out .= "---\n\n";
+        }
+        $md = trim($p['md']);
+        // Drop breadcrumbs and short ALL-CAPS eyebrow labels ("PRINTEX • GARMENT TRANSFERS"): page chrome, not content
+        $md = preg_replace('/^\[Home\]\([^)]*\)\s*[\/›»>].*\R?/mu', '', $md);
+        $md = preg_replace('/^(?![#>\-\[|*])(?=[^\n]*\p{Lu})[^\p{Ll}\n]{2,70}$\R?/mu', '', $md);
+        // Widget leftovers: step numbers ("02"), zoom hints, empty star ratings
+        $md = preg_replace('/^(\d{1,2}|Click to Zoom|★[^\n]*\(0 reviews?\))\s*$\R?/mu', '', $md);
+        // One date for the whole file: drop the per-page "Updated" line, add the Markdown link
+        $md = preg_replace('/^- Updated: .*\R?/m', '', $md);
+        if ($p['mdUrl']) {
+            $md = preg_replace('/^(- URL: <[^>]+>)$/m', "$1\n- Markdown: <{$p['mdUrl']}>", $md, 1);
+        }
+        $out .= seo_md_demote_headings($md) . "\n\n";
+    }
+
+    $out = preg_replace("/\n{3,}/", "\n\n", $out);
+    return seo_atomic_write($rootDir . '/llms-full.txt', rtrim($out) . "\n");
 }

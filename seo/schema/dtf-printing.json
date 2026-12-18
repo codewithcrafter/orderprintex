@@ -91,70 +91,70 @@
         },
         {
             "@type": "WebPage",
-            "@id": "http://localhost/OrderPrintex/services/dtf-printing#webpage",
-            "url": "http://localhost/OrderPrintex/services/dtf-printing",
+            "@id": "http://localhost/orderprintex/services/dtf-printing#webpage",
+            "url": "http://localhost/orderprintex/services/dtf-printing",
             "name": "1.DTF Printing in Delhi | OrderPrintex",
             "description": "Direct-to-Film transfer printing with ultra soft-hand feel and 50+ wash cycles",
             "isPartOf": {
-                "@id": "http://localhost/OrderPrintex/#website"
+                "@id": "http://localhost/orderprintex/#website"
             },
             "about": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "http://localhost/orderprintex/#organization"
             },
             "breadcrumb": {
-                "@id": "http://localhost/OrderPrintex/services/dtf-printing#breadcrumb"
+                "@id": "http://localhost/orderprintex/services/dtf-printing#breadcrumb"
             },
             "mainEntity": {
-                "@id": "http://localhost/OrderPrintex/services/dtf-printing#service"
+                "@id": "http://localhost/orderprintex/services/dtf-printing#service"
             }
         },
         {
             "@type": "Service",
-            "@id": "http://localhost/OrderPrintex/services/dtf-printing#service",
+            "@id": "http://localhost/orderprintex/services/dtf-printing#service",
             "name": "1.DTF Printing in Delhi",
-            "url": "http://localhost/OrderPrintex/services/dtf-printing",
+            "url": "http://localhost/orderprintex/services/dtf-printing",
             "mainEntityOfPage": {
-                "@id": "http://localhost/OrderPrintex/services/dtf-printing#webpage"
+                "@id": "http://localhost/orderprintex/services/dtf-printing#webpage"
             },
             "serviceType": "Direct-to-Film Transfer Printing",
             "description": "Direct-to-Film transfer printing with ultra soft-hand feel and 50+ wash cycles",
             "provider": {
-                "@id": "http://localhost/OrderPrintex/#localbusiness"
+                "@id": "http://localhost/orderprintex/#localbusiness"
             },
             "areaServed": {
                 "@type": "Country",
                 "name": "India"
             },
-            "image": "http://localhost/OrderPrintex/assets/images/dtf_fabric_print.jpg"
+            "image": "http://localhost/orderprintex/assets/images/dtf_fabric_print.jpg"
         },
         {
             "@type": "BreadcrumbList",
-            "@id": "http://localhost/OrderPrintex/services/dtf-printing#breadcrumb",
+            "@id": "http://localhost/orderprintex/services/dtf-printing#breadcrumb",
             "itemListElement": [
                 {
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "http://localhost/OrderPrintex/"
+                    "item": "http://localhost/orderprintex/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Printing Services",
-                    "item": "http://localhost/OrderPrintex/services"
+                    "item": "http://localhost/orderprintex/services"
                 },
                 {
                     "@type": "ListItem",
                     "position": 3,
                     "name": "1.DTF Printing in Delhi",
-                    "item": "http://localhost/OrderPrintex/services/dtf-printing"
+                    "item": "http://localhost/orderprintex/services/dtf-printing"
                 }
             ]
         },
         {
             "@type": "FAQPage",
-            "@id": "http://localhost/OrderPrintex/services/dtf-printing#faqpage",
-            "url": "http://localhost/OrderPrintex/services/dtf-printing",
+            "@id": "http://localhost/orderprintex/services/dtf-printing#faqpage",
+            "url": "http://localhost/orderprintex/services/dtf-printing",
             "name": "1.DTF Printing in Delhi FAQs",
             "mainEntity": [
                 {
