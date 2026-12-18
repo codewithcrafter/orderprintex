@@ -248,10 +248,6 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
         </div>
       </article>
     </div>
-    <div class="compare-cta">
-      <p><strong>Still not sure?</strong> Tell us what you are printing on and our team will suggest the right transfer.</p>
-      <a href="<?= url('contact') ?>" class="compare-cta-btn" data-open-contact-modal data-app-name="DTF vs UV DTF Advice"><span>Ask Our Team</span><span aria-hidden="true">&rarr;</span></a>
-    </div>
   </div>
 </section>
 
@@ -326,62 +322,6 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
     <div class="supply-note">
       <p><strong>Need UV DTF material or a bulk order?</strong> Tell us what you need and how much, and we will send you a quote.</p>
       <a href="<?= url('contact') ?>" class="compare-cta-btn" data-open-contact-modal data-app-name="DTF / UV DTF Raw Material"><span>Ask for a Quote</span><span aria-hidden="true">&rarr;</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="print-solutions" id="print-solutions-section" data-print-motion aria-labelledby="print-solutions-title">
-  <div class="print-showcase-inner">
-    <?php
-    $appsHeading = home_applications_heading();
-    $appsRows = array_chunk(home_applications_active(), 4);
-    ?>
-    <header class="solutions-heading">
-      <span class="print-eyebrow"><?= e($appsHeading['eyebrow']) ?></span>
-      <h2 id="print-solutions-title"><?= nl2br(e($appsHeading['heading']), false) ?><?php if ($appsHeading['highlight'] !== ''): ?> <em><?= e($appsHeading['highlight']) ?></em><?php endif; ?></h2>
-      <?php if ($appsHeading['subtitle'] !== ''): ?><p><?= e($appsHeading['subtitle']) ?></p><?php endif; ?>
-    </header>
-
-    <!-- Items come from Admin → Home: Printing Solutions (table home_applications) -->
-    <div class="expanding-gallery-container" role="region" aria-label="Printing Applications Gallery">
-      <?php $panelIndex = 0; foreach ($appsRows as $rowIdx => $rowItems): ?>
-      <div class="expanding-gallery-row" data-gallery-row="<?= $rowIdx + 1 ?>">
-        <?php foreach ($rowItems as $i => $app):
-          // Row 1 opens its first card, later rows their last card (matches the gallery script)
-          $isActive = $rowIdx === 0 ? $i === 0 : $i === count($rowItems) - 1;
-          $img = home_application_image((string)($app['image_url'] ?? ''));
-          $title = (string)($app['title'] ?? '');
-          $desc = (string)($app['description'] ?? '');
-          $btnText = trim((string)($app['button_text'] ?? '')) ?: ('Inquire About ' . $title);
-          $isDirectLink = ($app['button_action'] ?? 'enquiry') === 'link';
-        ?>
-        <article class="gallery-panel<?= $isActive ? ' active' : '' ?>" data-panel-index="<?= $panelIndex++ ?>" tabindex="0" role="button" aria-expanded="<?= $isActive ? 'true' : 'false' ?>" aria-label="<?= e($title . ($desc !== '' ? ': ' . $desc : '')) ?>">
-          <div class="gallery-panel-bg">
-            <picture>
-              <?php if ($img['webp']): ?><source srcset="<?= e($img['webp']) ?>" type="image/webp"><?php endif; ?>
-              <img src="<?= e($img['src']) ?>" alt="<?= e(($app['image_alt'] ?? '') ?: $title) ?>" width="1200" height="896" loading="lazy">
-            </picture>
-            <div class="gallery-panel-overlay"></div>
-          </div>
-          <div class="gallery-vertical-label" aria-hidden="true">
-            <span class="gallery-panel-vtitle"><?= e($title) ?></span>
-          </div>
-          <div class="gallery-panel-content">
-            <?php if (!empty($app['tag'])): ?>
-            <div class="gallery-panel-header">
-              <span class="gallery-panel-tag"><?= e($app['tag']) ?></span>
-            </div>
-            <?php endif; ?>
-            <h3 class="gallery-panel-title"><?= e($title) ?></h3>
-            <?php if ($desc !== ''): ?><p class="gallery-panel-desc"><?= e($desc) ?></p><?php endif; ?>
-            <div class="gallery-panel-footer">
-              <a class="gallery-panel-link" href="<?= e(url(($app['link_url'] ?? '') ?: 'contact')) ?>" data-app-name="<?= e($title) ?>"<?= $isDirectLink ? ' data-direct-link' : '' ?>><span><?= e($btnText) ?></span><span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-        </article>
-        <?php endforeach; ?>
-      </div>
-      <?php endforeach; ?>
     </div>
   </div>
 </section>
@@ -461,7 +401,21 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
     <div class="print-faq-list">
       <article class="faq-item active" data-category="all">
         <h3>
-          <button type="button" class="faq-trigger" id="home-faq-question-2" aria-expanded="true" aria-controls="home-faq-answer-2">
+          <button type="button" class="faq-trigger" id="home-faq-question-5" aria-expanded="true" aria-controls="home-faq-answer-5">
+            <span>Why Choose Printex?</span>
+            <span class="print-faq-icon" aria-hidden="true">+</span>
+          </button>
+        </h3>
+        <div class="print-faq-panel" id="home-faq-answer-5" role="region" aria-labelledby="home-faq-question-5">
+          <div class="print-faq-answer">
+            <p>Printex offers high-quality products and a great printing experience. With over <strong>12 years of experience</strong>, we understand our customers' needs and focus on delivering the best results. We also provide reliable <strong>after-sales support</strong> to help our customers whenever they need us.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="faq-item" data-category="all">
+        <h3>
+          <button type="button" class="faq-trigger" id="home-faq-question-2" aria-expanded="false" aria-controls="home-faq-answer-2">
             <span>How fast is turnaround and do you deliver across India?</span>
             <span class="print-faq-icon" aria-hidden="true">+</span>
           </button>

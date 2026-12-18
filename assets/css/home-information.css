@@ -2922,3 +2922,25 @@ body.home-page {
   .supply-note { padding: 1.25rem; }
   .supply-note .compare-cta-btn { width: 100%; justify-content: center; }
 }
+
+/* =========================================================
+   HOME PAGE — CONSISTENT SECTION SPACING (all devices)
+   One vertical rhythm for every home section, so the gap
+   between sections is the same everywhere:
+   ~96px on phones, ~110px on tablets, ~160px on desktop.
+   ========================================================= */
+:root {
+  --home-section-space: clamp(3rem, 5.5vw, 5rem);
+}
+.print-showcase,
+.print-compare,
+.print-supplies,
+.print-faq,
+.hero-section {
+  padding-top: var(--home-section-space);
+  padding-bottom: var(--home-section-space);
+}
+/* Remove leftover inner spacing at the end of sections */
+.print-story-step:last-child { padding-bottom: 0; }
+.compare-duel:last-child { margin-bottom: 0; }
+.supply-note:last-child { margin-bottom: 0; }
