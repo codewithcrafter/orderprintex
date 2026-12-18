@@ -320,23 +320,6 @@ require __DIR__ . '/../includes/service_hero.php';
   </div>
 </section>
 
-<?php
-$serviceUploadConfig = [
-  'service_name' => 'Custom Hoodie Printing',
-  'title' => 'Get a Custom Hoodie Printing Quote',
-  'description' => 'Upload your artwork and share garment, size and quantity details for a factory-ready hoodie quote.',
-  'file_title' => 'Upload hoodie artwork or placement reference',
-  'file_hint' => 'PNG, JPG, PDF, AI, PSD or SVG (max 25 MB)',
-  'material_label' => 'Hoodie Fabric / Style',
-  'material_options' => ['Combed Cotton Brushed Fleece', 'Heavyweight French Terry', 'Cotton-Poly Tech Fleece', 'Oversized Pullover Hoodie', 'Full-Zip / Quarter-Zip Hoodie', 'Other Garment Style'],
-  'notes_label' => 'Size Breakdown, Placement & Colour Notes',
-  'notes_placeholder' => 'Share garment colours, sizes, front/back/sleeve placement, quantity and delivery timeline…',
-  'assurance_title' => 'Hoodie Production Assurance',
-  'assurance_text' => 'We review garment fabric, artwork placement and print method before issuing your production proof.',
-  'cta' => 'Request Hoodie Printing Quote',
-];
-require __DIR__ . '/../includes/service-upload-studio.php';
-?>
 
 <!-- FAQ Accordion -->
 <section class="section section-ivory"

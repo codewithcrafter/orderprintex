@@ -91,18 +91,18 @@
         },
         {
             "@type": "FAQPage",
-            "@id": "http://localhost/orderprintex/faq#webpage",
-            "url": "http://localhost/orderprintex/faq",
+            "@id": "http://localhost/OrderPrintex/faq#webpage",
+            "url": "http://localhost/OrderPrintex/faq",
             "name": "Frequently Asked Questions | OrderPrintex",
             "description": "Answers to questions about artwork uploads, DTF transfer settings, wash care, turnaround, and volume pricing.",
             "isPartOf": {
-                "@id": "http://localhost/orderprintex/#website"
+                "@id": "http://localhost/OrderPrintex/#website"
             },
             "about": {
-                "@id": "http://localhost/orderprintex/#organization"
+                "@id": "http://localhost/OrderPrintex/#organization"
             },
             "breadcrumb": {
-                "@id": "http://localhost/orderprintex/faq#breadcrumb"
+                "@id": "http://localhost/OrderPrintex/faq#breadcrumb"
             },
             "mainEntity": [
                 {
@@ -261,19 +261,19 @@
         },
         {
             "@type": "BreadcrumbList",
-            "@id": "http://localhost/orderprintex/faq#breadcrumb",
+            "@id": "http://localhost/OrderPrintex/faq#breadcrumb",
             "itemListElement": [
                 {
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "http://localhost/orderprintex/"
+                    "item": "http://localhost/OrderPrintex/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "FAQ",
-                    "item": "http://localhost/orderprintex/faq"
+                    "item": "http://localhost/OrderPrintex/faq"
                 }
             ]
         }

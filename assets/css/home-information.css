@@ -2944,3 +2944,7 @@ body.home-page {
 .print-story-step:last-child { padding-bottom: 0; }
 .compare-duel:last-child { margin-bottom: 0; }
 .supply-note:last-child { margin-bottom: 0; }
+
+/* Section headings: eyebrow + title grouped on the left, intro centred beside it */
+.print-showcase-heading { align-items: center; }
+.print-showcase-title .print-eyebrow { margin-bottom: 0.85rem; }

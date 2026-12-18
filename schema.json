@@ -163,32 +163,6 @@
         },
         {
             "@type": "WebPage",
-            "@id": "https://demo.orderprintex.com/pricing#webpage",
-            "url": "https://demo.orderprintex.com/pricing",
-            "name": "Trade Pricing & Volume Discount Tiers | OrderPrintex",
-            "isPartOf": {
-                "@id": "https://demo.orderprintex.com/#website"
-            },
-            "breadcrumb": {
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                    {
-                        "@type": "ListItem",
-                        "position": 1,
-                        "name": "Home",
-                        "item": "https://demo.orderprintex.com/"
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 2,
-                        "name": "Trade Pricing & Volume Discount Tiers | OrderPrintex",
-                        "item": "https://demo.orderprintex.com/pricing"
-                    }
-                ]
-            }
-        },
-        {
-            "@type": "WebPage",
             "@id": "https://demo.orderprintex.com/gallery#webpage",
             "url": "https://demo.orderprintex.com/gallery",
             "name": "Production Portfolio & Showcase | OrderPrintex",
@@ -534,6 +508,27 @@
                 "availability": "https://schema.org/InStock",
                 "itemCondition": "https://schema.org/NewCondition"
             },
+            "review": [
+                {
+                    "@type": "Review",
+                    "reviewRating": {
+                        "@type": "Rating",
+                        "ratingValue": "5",
+                        "bestRating": "5"
+                    },
+                    "author": {
+                        "@type": "Person",
+                        "name": "Krishna Sharma"
+                    },
+                    "reviewBody": "I am really happy with the welcome Gift kit. The product packaging was neat; the products were good quality. I really like it."
+                }
+            ],
+            "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "5",
+                "reviewCount": "1",
+                "bestRating": "5"
+            },
             "additionalProperty": [
                 {
                     "@type": "PropertyValue",
@@ -549,13 +544,34 @@
         },
         {
             "@type": "BlogPosting",
+            "@id": "https://demo.orderprintex.com/blog/what-is-dtf-printing-and-how-does-it-work#article",
+            "headline": "What Is DTF Printing and How Does It Work?",
+            "url": "https://demo.orderprintex.com/blog/what-is-dtf-printing-and-how-does-it-work",
+            "image": "https://demo.orderprintex.com/uploads/blog/blog_20261218_160646_461fcfa17fda.webp",
+            "description": "Understand what DTF printing is, how it works, the steps involved, and why it is a popular method for creating vibrant, long-lasting designs on different types of fabrics.",
+            "datePublished": "2026-12-18T10:36:46+05:30",
+            "dateModified": "2026-12-18T12:16:01+05:30",
+            "author": {
+                "@type": "Person",
+                "name": "Akhil Aggarwal"
+            },
+            "publisher": {
+                "@id": "https://demo.orderprintex.com/#organization"
+            },
+            "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id": "https://demo.orderprintex.com/blog/what-is-dtf-printing-and-how-does-it-work"
+            }
+        },
+        {
+            "@type": "BlogPosting",
             "@id": "https://demo.orderprintex.com/blog/dtf-vs-screen-printing-differences-benefits-applications#article",
             "headline": "DTF vs Screen Printing: Understanding the Differences, Benefits and Applications",
             "url": "https://demo.orderprintex.com/blog/dtf-vs-screen-printing-differences-benefits-applications",
             "image": "https://demo.orderprintex.com/assets/images/dtf_fabric_print.jpg",
             "description": "Sooner or later, everyone who orders custom T-shirts runs into the same question: DTF vs screen printing, which one should I go for? Both methods can give you a sharp, good-looking print, but they work very differently, cost differently and suit different kinds of orders.",
             "datePublished": "2026-11-12T08:12:25+05:30",
-            "dateModified": "2026-12-17T17:36:53+05:30",
+            "dateModified": "2026-12-18T12:16:02+05:30",
             "author": {
                 "@type": "Person",
                 "name": "Printex Team"
@@ -576,7 +592,7 @@
             "image": "https://demo.orderprintex.com/assets/images/custom_tshirt_apparel.jpg",
             "description": "Walk into a busy café, an exhibition stall or a corporate office and notice what you remember afterwards. It is rarely the brochure on the counter. It is the person wearing the logo. Custom printed T-shirts for business turn everyday clothing into a small billboard that people see, remember and talk about.",
             "datePublished": "2026-11-12T08:12:25+05:30",
-            "dateModified": "2026-12-17T17:14:55+05:30",
+            "dateModified": "2026-12-18T12:16:03+05:30",
             "author": {
                 "@type": "Person",
                 "name": "By Printex"
@@ -597,7 +613,7 @@
             "image": "https://demo.orderprintex.com/assets/images/dtf_fabric_print.jpg",
             "description": "Ask anyone who has tried to start a small clothing brand a few years back, and you will hear the same story. The designs were ready, the idea was solid, but the printing costs ate everything. Screen printing wanted big quantities, and most other options either looked dull or washed out after a few cycles.",
             "datePublished": "2026-11-02T03:25:04+05:30",
-            "dateModified": "2026-12-17T17:44:46+05:30",
+            "dateModified": "2026-12-18T12:16:05+05:30",
             "author": {
                 "@type": "Person",
                 "name": "OrderPrintex Editorial Team"
@@ -618,7 +634,7 @@
             "image": "https://demo.orderprintex.com/assets/images/uv_dtf_drinkware.jpg",
             "description": "Pick up a premium-looking water bottle or a café mug these days and run your thumb over the logo. Chances are it feels slightly raised, glossy, and almost moulded into the surface. Most people assume that kind of finish needs expensive manufacturing. In reality, it is often UV DTF printing, a method that has quietly changed how small and mid-sized brands put their name on products.",
             "datePublished": "2026-11-02T03:25:04+05:30",
-            "dateModified": "2026-12-17T17:35:07+05:30",
+            "dateModified": "2026-12-18T12:16:06+05:30",
             "author": {
                 "@type": "Person",
                 "name": "OrderPrintex Editorial Team"
@@ -639,7 +655,7 @@
             "image": "https://demo.orderprintex.com/assets/images/custom_tshirt_apparel.jpg",
             "description": "If you run a business, sooner or later you will need printed T-shirts. Maybe it is a uniform for your staff, merchandise for a launch, gifts for a corporate event, or a small clothing line of your own. And the moment you start asking for quotes, you run into a confusing list: screen printing, DTF, DTG, heat transfer, sublimation, vinyl, embroidery. Every printer swears by a different one, which makes choosing between T-shirt printing techniques harder than it should be.",
             "datePublished": "2026-11-02T03:25:04+05:30",
-            "dateModified": "2026-12-17T17:14:53+05:30",
+            "dateModified": "2026-12-18T12:16:07+05:30",
             "author": {
                 "@type": "Person",
                 "name": "By Printex"

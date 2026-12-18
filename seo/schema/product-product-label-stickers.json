@@ -91,33 +91,33 @@
         },
         {
             "@type": "WebPage",
-            "@id": "http://localhost/orderprintex/product/product-label-stickers#webpage",
-            "url": "http://localhost/orderprintex/product/product-label-stickers",
+            "@id": "http://localhost/OrderPrintex/product/product-label-stickers#webpage",
+            "url": "http://localhost/OrderPrintex/product/product-label-stickers",
             "name": "Product Label Stickers | OrderPrintex",
             "description": "Custom Product Label Stickers with high-quality printing, bright colours, and durable adhesive, perfect for product branding and packaging.",
             "isPartOf": {
-                "@id": "http://localhost/orderprintex/#website"
+                "@id": "http://localhost/OrderPrintex/#website"
             },
             "about": {
-                "@id": "http://localhost/orderprintex/#organization"
+                "@id": "http://localhost/OrderPrintex/#organization"
             },
             "breadcrumb": {
-                "@id": "http://localhost/orderprintex/product/product-label-stickers#breadcrumb"
+                "@id": "http://localhost/OrderPrintex/product/product-label-stickers#breadcrumb"
             },
             "mainEntity": {
-                "@id": "http://localhost/orderprintex/product/product-label-stickers#product"
+                "@id": "http://localhost/OrderPrintex/product/product-label-stickers#product"
             }
         },
         {
             "@type": "Product",
-            "@id": "http://localhost/orderprintex/product/product-label-stickers#product",
+            "@id": "http://localhost/OrderPrintex/product/product-label-stickers#product",
             "name": "Product Label Stickers",
-            "url": "http://localhost/orderprintex/product/product-label-stickers",
+            "url": "http://localhost/OrderPrintex/product/product-label-stickers",
             "mainEntityOfPage": {
-                "@id": "http://localhost/orderprintex/product/product-label-stickers#webpage"
+                "@id": "http://localhost/OrderPrintex/product/product-label-stickers#webpage"
             },
             "image": [
-                "http://localhost/orderprintex/assets/images/gallery_1.jpg"
+                "http://localhost/OrderPrintex/assets/images/gallery_1.jpg"
             ],
             "description": "Custom Product Label Stickers with high-quality printing, bright colours, and durable adhesive, perfect for product branding and packaging.",
             "sku": "PL-01",
@@ -126,48 +126,48 @@
                 "name": "OrderPrintex"
             },
             "manufacturer": {
-                "@id": "http://localhost/orderprintex/#organization"
+                "@id": "http://localhost/OrderPrintex/#organization"
             },
             "offers": {
                 "@type": "Offer",
-                "url": "http://localhost/orderprintex/product/product-label-stickers",
+                "url": "http://localhost/OrderPrintex/product/product-label-stickers",
                 "priceCurrency": "INR",
                 "price": 10,
                 "priceValidUntil": "2027-12-31",
                 "availability": "https://schema.org/InStock",
                 "itemCondition": "https://schema.org/NewCondition",
                 "seller": {
-                    "@id": "http://localhost/orderprintex/#organization"
+                    "@id": "http://localhost/OrderPrintex/#organization"
                 }
             }
         },
         {
             "@type": "BreadcrumbList",
-            "@id": "http://localhost/orderprintex/product/product-label-stickers#breadcrumb",
+            "@id": "http://localhost/OrderPrintex/product/product-label-stickers#breadcrumb",
             "itemListElement": [
                 {
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "http://localhost/orderprintex/"
+                    "item": "http://localhost/OrderPrintex/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Products",
-                    "item": "http://localhost/orderprintex/products"
+                    "item": "http://localhost/OrderPrintex/products"
                 },
                 {
                     "@type": "ListItem",
                     "position": 3,
                     "name": "Custom Stickers",
-                    "item": "http://localhost/orderprintex/product/category/custom-stickers"
+                    "item": "http://localhost/OrderPrintex/product/category/custom-stickers"
                 },
                 {
                     "@type": "ListItem",
                     "position": 4,
                     "name": "Product Label Stickers",
-                    "item": "http://localhost/orderprintex/product/product-label-stickers"
+                    "item": "http://localhost/OrderPrintex/product/product-label-stickers"
                 }
             ]
         }

@@ -91,52 +91,55 @@
         },
         {
             "@type": "Blog",
-            "@id": "http://localhost/orderprintex/blog#blog",
-            "url": "http://localhost/orderprintex/blog",
+            "@id": "http://localhost/OrderPrintex/blog#blog",
+            "url": "http://localhost/OrderPrintex/blog",
             "mainEntityOfPage": {
-                "@id": "http://localhost/orderprintex/blog#webpage"
+                "@id": "http://localhost/OrderPrintex/blog#webpage"
             },
             "name": "Printing Industry Knowledge Base & Prepress Guides | OrderPrintex",
             "description": "Educational guides, heat press charts, DTF vs UV DTF comparisons, and commercial printing insights.",
             "isPartOf": {
-                "@id": "http://localhost/orderprintex/#website"
+                "@id": "http://localhost/OrderPrintex/#website"
             },
             "publisher": {
-                "@id": "http://localhost/orderprintex/#organization"
+                "@id": "http://localhost/OrderPrintex/#organization"
             },
             "blogPost": [
                 {
-                    "@id": "http://localhost/orderprintex/blog/dtf-vs-screen-printing-differences-benefits-applications#article"
+                    "@id": "http://localhost/OrderPrintex/blog/what-is-dtf-printing-and-how-does-it-work#article"
                 },
                 {
-                    "@id": "http://localhost/orderprintex/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity#article"
+                    "@id": "http://localhost/OrderPrintex/blog/dtf-vs-screen-printing-differences-benefits-applications#article"
                 },
                 {
-                    "@id": "http://localhost/orderprintex/blog/dtf-printing-technology-custom-apparel#article"
+                    "@id": "http://localhost/OrderPrintex/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity#article"
                 },
                 {
-                    "@id": "http://localhost/orderprintex/blog/uv-dtf-printing-product-branding#article"
+                    "@id": "http://localhost/OrderPrintex/blog/dtf-printing-technology-custom-apparel#article"
                 },
                 {
-                    "@id": "http://localhost/orderprintex/blog/different-t-shirt-printing-techniques#article"
+                    "@id": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding#article"
+                },
+                {
+                    "@id": "http://localhost/OrderPrintex/blog/different-t-shirt-printing-techniques#article"
                 }
             ]
         },
         {
             "@type": "BreadcrumbList",
-            "@id": "http://localhost/orderprintex/blog#breadcrumb",
+            "@id": "http://localhost/OrderPrintex/blog#breadcrumb",
             "itemListElement": [
                 {
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "http://localhost/orderprintex/"
+                    "item": "http://localhost/OrderPrintex/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Blog",
-                    "item": "http://localhost/orderprintex/blog"
+                    "item": "http://localhost/OrderPrintex/blog"
                 }
             ]
         }

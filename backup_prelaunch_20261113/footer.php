@@ -6,7 +6,7 @@ $phone = get_setting('phone', '+91 93540 28199');
 $phoneRaw = get_setting('phone_raw', '919354028199');
 $email = get_setting('email', 'sales@orderprintex.com');
 $address = get_setting('address', 'Shop E-6, Chanakya Palace, Street No 21, Pankha Rd, near 40 Feet Road, Block C, Sitapuri Part 1, Rani Bagh, Delhi, 110059');
-$mapsUrl = get_setting('google_maps_url', 'https://share.google/MWOVYne70asGLsYXn');
+$mapsUrl = get_setting('google_maps_url', 'https://maps.app.goo.gl/ztKs7Coi6sfVqVcY9');
 $waUrl = get_setting('whatsapp_url', 'https://wa.me/919354028199');
 $igUrl = get_setting('instagram_url', 'https://www.instagram.com/order_printex/?hl=en');
 $ytUrl = get_setting('youtube_url', 'https://www.youtube.com/@PRINTEX_Delhi');

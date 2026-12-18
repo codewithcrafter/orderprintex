@@ -91,35 +91,35 @@
         },
         {
             "@type": "WebPage",
-            "@id": "http://localhost/orderprintex/pricing#webpage",
-            "url": "http://localhost/orderprintex/pricing",
+            "@id": "http://localhost/OrderPrintex/pricing#webpage",
+            "url": "http://localhost/OrderPrintex/pricing",
             "name": "Trade Pricing & Volume Discount Tiers | OrderPrintex",
             "description": "Transparent commercial pricing for DTF gang sheets, UV decals, and apparel.",
             "isPartOf": {
-                "@id": "http://localhost/orderprintex/#website"
+                "@id": "http://localhost/OrderPrintex/#website"
             },
             "about": {
-                "@id": "http://localhost/orderprintex/#organization"
+                "@id": "http://localhost/OrderPrintex/#organization"
             },
             "breadcrumb": {
-                "@id": "http://localhost/orderprintex/pricing#breadcrumb"
+                "@id": "http://localhost/OrderPrintex/pricing#breadcrumb"
             }
         },
         {
             "@type": "BreadcrumbList",
-            "@id": "http://localhost/orderprintex/pricing#breadcrumb",
+            "@id": "http://localhost/OrderPrintex/pricing#breadcrumb",
             "itemListElement": [
                 {
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "http://localhost/orderprintex/"
+                    "item": "http://localhost/OrderPrintex/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Pricing",
-                    "item": "http://localhost/orderprintex/pricing"
+                    "item": "http://localhost/OrderPrintex/pricing"
                 }
             ]
         }

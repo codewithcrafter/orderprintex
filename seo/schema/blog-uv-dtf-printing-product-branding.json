@@ -91,66 +91,66 @@
         },
         {
             "@type": "WebPage",
-            "@id": "http://localhost/orderprintex/blog/uv-dtf-printing-product-branding#webpage",
-            "url": "http://localhost/orderprintex/blog/uv-dtf-printing-product-branding",
+            "@id": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding#webpage",
+            "url": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding",
             "name": "UV DTF Printing: How It Works and Its Applications in Product Branding | OrderPrintex Blog",
             "description": "Pick up a premium-looking water bottle or a café mug these days and run your thumb over the logo. Chances are it feels slightly raised, glossy, and almost moulded into the surface. Most people assume that kind of finish needs expensive manufacturing. In reality, it is often UV DTF printing, a method that has quietly changed how small and mid-sized brands put their name on products.",
             "isPartOf": {
-                "@id": "http://localhost/orderprintex/#website"
+                "@id": "http://localhost/OrderPrintex/#website"
             },
             "about": {
-                "@id": "http://localhost/orderprintex/#organization"
+                "@id": "http://localhost/OrderPrintex/#organization"
             },
             "breadcrumb": {
-                "@id": "http://localhost/orderprintex/blog/uv-dtf-printing-product-branding#breadcrumb"
+                "@id": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding#breadcrumb"
             },
             "mainEntity": {
-                "@id": "http://localhost/orderprintex/blog/uv-dtf-printing-product-branding#article"
+                "@id": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding#article"
             }
         },
         {
             "@type": "BlogPosting",
-            "@id": "http://localhost/orderprintex/blog/uv-dtf-printing-product-branding#article",
+            "@id": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding#article",
             "headline": "UV DTF Printing: How It Works and Its Applications in Product Branding",
-            "url": "http://localhost/orderprintex/blog/uv-dtf-printing-product-branding",
+            "url": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding",
             "mainEntityOfPage": {
-                "@id": "http://localhost/orderprintex/blog/uv-dtf-printing-product-branding#webpage"
+                "@id": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding#webpage"
             },
             "description": "Pick up a premium-looking water bottle or a café mug these days and run your thumb over the logo. Chances are it feels slightly raised, glossy, and almost moulded into the surface. Most people assume that kind of finish needs expensive manufacturing. In reality, it is often UV DTF printing, a method that has quietly changed how small and mid-sized brands put their name on products.",
             "image": [
-                "http://localhost/orderprintex/assets/images/uv_dtf_drinkware.jpg"
+                "http://localhost/OrderPrintex/assets/images/uv_dtf_drinkware.jpg"
             ],
             "datePublished": "2026-11-02T03:25:04+05:30",
-            "dateModified": "2026-12-17T17:35:07+05:30",
+            "dateModified": "2026-12-18T12:16:06+05:30",
             "author": {
                 "@type": "Person",
                 "name": "OrderPrintex Editorial Team"
             },
             "publisher": {
-                "@id": "http://localhost/orderprintex/#organization"
+                "@id": "http://localhost/OrderPrintex/#organization"
             }
         },
         {
             "@type": "BreadcrumbList",
-            "@id": "http://localhost/orderprintex/blog/uv-dtf-printing-product-branding#breadcrumb",
+            "@id": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding#breadcrumb",
             "itemListElement": [
                 {
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "http://localhost/orderprintex/"
+                    "item": "http://localhost/OrderPrintex/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Blog",
-                    "item": "http://localhost/orderprintex/blog"
+                    "item": "http://localhost/OrderPrintex/blog"
                 },
                 {
                     "@type": "ListItem",
                     "position": 3,
                     "name": "UV DTF Printing: How It Works and Its Applications in Product Branding",
-                    "item": "http://localhost/orderprintex/blog/uv-dtf-printing-product-branding"
+                    "item": "http://localhost/OrderPrintex/blog/uv-dtf-printing-product-branding"
                 }
             ]
         }

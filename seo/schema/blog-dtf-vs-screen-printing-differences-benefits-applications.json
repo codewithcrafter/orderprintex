@@ -91,66 +91,66 @@
         },
         {
             "@type": "WebPage",
-            "@id": "http://localhost/orderprintex/blog/dtf-vs-screen-printing-differences-benefits-applications#webpage",
-            "url": "http://localhost/orderprintex/blog/dtf-vs-screen-printing-differences-benefits-applications",
+            "@id": "http://localhost/OrderPrintex/blog/dtf-vs-screen-printing-differences-benefits-applications#webpage",
+            "url": "http://localhost/OrderPrintex/blog/dtf-vs-screen-printing-differences-benefits-applications",
             "name": "DTF vs Screen Printing: Understanding the Differences, Benefits and Applications | OrderPrintex Blog",
             "description": "Sooner or later, everyone who orders custom T-shirts runs into the same question: DTF vs screen printing, which one should I go for? Both methods can give you a sharp, good-looking print, but they work very differently, cost differently and suit different kinds of orders.",
             "isPartOf": {
-                "@id": "http://localhost/orderprintex/#website"
+                "@id": "http://localhost/OrderPrintex/#website"
             },
             "about": {
-                "@id": "http://localhost/orderprintex/#organization"
+                "@id": "http://localhost/OrderPrintex/#organization"
             },
             "breadcrumb": {
-                "@id": "http://localhost/orderprintex/blog/dtf-vs-screen-printing-differences-benefits-applications#breadcrumb"
+                "@id": "http://localhost/OrderPrintex/blog/dtf-vs-screen-printing-differences-benefits-applications#breadcrumb"
             },
             "mainEntity": {
-                "@id": "http://localhost/orderprintex/blog/dtf-vs-screen-printing-differences-benefits-applications#article"
+                "@id": "http://localhost/OrderPrintex/blog/dtf-vs-screen-printing-differences-benefits-applications#article"
             }
         },
         {
             "@type": "BlogPosting",
-            "@id": "http://localhost/orderprintex/blog/dtf-vs-screen-printing-differences-benefits-applications#article",
+            "@id": "http://localhost/OrderPrintex/blog/dtf-vs-screen-printing-differences-benefits-applications#article",
             "headline": "DTF vs Screen Printing: Understanding the Differences, Benefits and Applications",
-            "url": "http://localhost/orderprintex/blog/dtf-vs-screen-printing-differences-benefits-applications",
+            "url": "http://localhost/OrderPrintex/blog/dtf-vs-screen-printing-differences-benefits-applications",
             "mainEntityOfPage": {
-                "@id": "http://localhost/orderprintex/blog/dtf-vs-screen-printing-differences-benefits-applications#webpage"
+                "@id": "http://localhost/OrderPrintex/blog/dtf-vs-screen-printing-differences-benefits-applications#webpage"
             },
             "description": "Sooner or later, everyone who orders custom T-shirts runs into the same question: DTF vs screen printing, which one should I go for? Both methods can give you a sharp, good-looking print, but they work very differently, cost differently and suit different kinds of orders.",
             "image": [
-                "http://localhost/orderprintex/assets/images/dtf_fabric_print.jpg"
+                "http://localhost/OrderPrintex/assets/images/dtf_fabric_print.jpg"
             ],
             "datePublished": "2026-11-12T08:12:25+05:30",
-            "dateModified": "2026-12-17T17:36:53+05:30",
+            "dateModified": "2026-12-18T12:16:02+05:30",
             "author": {
                 "@type": "Person",
                 "name": "Printex Team"
             },
             "publisher": {
-                "@id": "http://localhost/orderprintex/#organization"
+                "@id": "http://localhost/OrderPrintex/#organization"
             }
         },
         {
             "@type": "BreadcrumbList",
-            "@id": "http://localhost/orderprintex/blog/dtf-vs-screen-printing-differences-benefits-applications#breadcrumb",
+            "@id": "http://localhost/OrderPrintex/blog/dtf-vs-screen-printing-differences-benefits-applications#breadcrumb",
             "itemListElement": [
                 {
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "http://localhost/orderprintex/"
+                    "item": "http://localhost/OrderPrintex/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Blog",
-                    "item": "http://localhost/orderprintex/blog"
+                    "item": "http://localhost/OrderPrintex/blog"
                 },
                 {
                     "@type": "ListItem",
                     "position": 3,
                     "name": "DTF vs Screen Printing: Understanding the Differences, Benefits and Applications",
-                    "item": "http://localhost/orderprintex/blog/dtf-vs-screen-printing-differences-benefits-applications"
+                    "item": "http://localhost/OrderPrintex/blog/dtf-vs-screen-printing-differences-benefits-applications"
                 }
             ]
         }

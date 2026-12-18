@@ -13,8 +13,10 @@ Give your brand a professional look with premium UV DTF Brand Logo Stickers. Fea
 
 ## Technical Specifications
 
-Sheet Size: A4, A3, or 24-inch continuous sheet | Finish: Glossy raised 3D effect. Adhesive: Strong acrylic adhesive | Printing: UV-cured CMYK + White Ink | 
-Application: Cold transfer, no heat required | Surface: Glass, metal, acrylic, plastic, and other smooth surfaces.
+Sheet Size: A4, A3, or 24-inch continuous sheet.
+Finish: Glossy raised 3D effect. Adhesive: Strong acrylic adhesive.
+Printing: UV-cured CMYK + White Ink.  
+Application: Cold transfer, no heat required.  Surface: Glass, metal, acrylic, plastic, and other smooth surfaces.
 
 ## Order & Inquiries
 

@@ -84,8 +84,10 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
 <section class="print-showcase" aria-labelledby="print-showcase-title">
   <div class="print-showcase-inner">
     <header class="print-showcase-heading" data-print-motion>
-      <div class="print-eyebrow">OUR SPECIALTIES &bull; WHAT WE DO</div>
-      <h2 id="print-showcase-title">Our DTF, UV DTF and<br>Custom Printing Services</h2>
+      <div class="print-showcase-title">
+        <div class="print-eyebrow">OUR SPECIALTIES &bull; WHAT WE DO</div>
+        <h2 id="print-showcase-title">Our DTF, UV DTF and<br>Custom Printing Services</h2>
+      </div>
       <p>From DTF transfers for apparel to UV DTF decals for hard surfaces, we handle printing, curing and quality checks under one roof in Delhi.</p>
     </header>
 
@@ -204,9 +206,13 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
 <section class="print-compare" id="dtf-vs-uv-dtf" aria-labelledby="print-compare-title">
   <div class="print-showcase-inner">
     <header class="print-showcase-heading">
-      <div class="print-eyebrow">DTF VS UV DTF &bull; QUICK COMPARISON</div>
-      <h2 id="print-compare-title">DTF or UV DTF?<br>Pick the <em>Right Transfer</em></h2>
-      <p>Both print full-colour artwork on film, but they are made for different surfaces. Here is how they compare, so you can choose the right one for your product.</p>
+      <div class="print-showcase-title">
+        <div class="print-eyebrow">DTF VS UV DTF &bull; QUICK COMPARISON</div>
+        <h2 id="print-compare-title">DTF or UV DTF?<br>Pick the <em>Right Transfer</em></h2>
+      </div>
+      <p>
+        Choosing between DTF and UV DTF printing depends on which surface you want to print. If you want custom designs on T-shirts and more DTF printing is good for you and if you want to print on designs on mugs or other hard surfaces UV DTF printing is a better option.  
+      </p>
     </header>
 
     <div class="compare-duel">
@@ -220,7 +226,9 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
         </div>
         <div class="compare-card-body">
           <h3>DTF Printing</h3>
-          <p>Heat-press transfers for clothing. A soft, flexible print that moves with the garment and lasts wash after wash.</p>
+          <p>
+            Heat-press transfers for clothing. Get soft, flexible and long-lasting prints that stay bright wash after wash.
+          </p>
           <ul class="compare-chips" aria-label="DTF works best on">
             <li>T-shirts</li><li>Hoodies</li><li>Tote bags</li><li>Uniforms</li>
           </ul>
@@ -240,7 +248,9 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
         </div>
         <div class="compare-card-body">
           <h3>UV DTF Printing</h3>
-          <p>Peel-and-stick decals with a raised, glossy finish. No heat press needed, just peel, stick and rub onto a clean surface.</p>
+          <p>
+            Peel-and-stick transfers with a raised, glossy finish. No heat press needed. Just peel, stick and rub onto a clean, dry surface.
+          </p>
           <ul class="compare-chips" aria-label="UV DTF works best on">
             <li>Bottles &amp; tumblers</li><li>Glass</li><li>Mugs</li><li>Packaging</li>
           </ul>
@@ -255,9 +265,13 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
 <section class="print-supplies" id="dtf-raw-materials" aria-labelledby="print-supplies-title">
   <div class="print-showcase-inner">
     <header class="print-showcase-heading">
-      <div class="print-eyebrow">RAW MATERIAL SUPPLY &bull; DTF &amp; UV DTF</div>
-      <h2 id="print-supplies-title">We Also Supply<br><em>DTF &amp; UV DTF</em> Raw Material</h2>
-      <p>Running your own DTF setup? Get the film, powder and ink you need from us, in the same quality we use for our own prints. Message us for current prices and bulk rates.</p>
+      <div class="print-showcase-title">
+        <div class="print-eyebrow">RAW MATERIAL SUPPLY &bull; DTF &amp; UV DTF</div>
+        <h2 id="print-supplies-title">We Also Supply<br><em>DTF &amp; UV DTF</em> Raw Material</h2>
+      </div>
+      <p>
+        Get high-quality DTF Roll, powder and ink from Printex. We provide the same quality materials we use for our own printing work. Contact us today for the latest prices and special bulk rates.
+      </p>
     </header>
 
     <div class="supply-grid">
@@ -271,7 +285,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
         </div>
         <div class="supply-card-body">
           <h3>DTF Roll</h3>
-          <p>PET transfer film for DTF printers, made for a clean hot-peel release.</p>
+          <p>PET transfer film for DTF printers, designed for smooth printing and clean hot-peel transfer.</p>
           <dl class="supply-specs">
             <div><dt>Type</dt><dd>Hot Peel</dd></div>
             <div><dt>Width</dt><dd>24 inch</dd></div>
@@ -309,7 +323,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
         </div>
         <div class="supply-card-body">
           <h3>DTF 5603 Bulk Ink</h3>
-          <p>5603 series DTF ink in bulk packs for refilling your printer.</p>
+          <p>DTF printing ink available in CMYK colours (Cyan, Magenta, Yellow and Black) and White. It is made for DTF printers to produce bright colours, sharp details and smooth prints on transfer film.</p>
           <dl class="supply-specs">
             <div><dt>Series</dt><dd>5603</dd></div>
             <div><dt>Colours</dt><dd class="supply-cmyk"><span class="c" title="Cyan">C</span><span class="m" title="Magenta">M</span><span class="y" title="Yellow">Y</span><span class="k" title="Black">K</span></dd></div>

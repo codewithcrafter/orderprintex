@@ -1773,6 +1773,14 @@ function seo_generate_page_markdowns(string $rootDir, array $ctx): array {
         }
     }
 
+    // Bare service aliases ({slug}.md) whose service page no longer exists
+    foreach (glob($mdDir . '/*-printing.md') ?: [] as $filePath) {
+        $baseName = basename($filePath);
+        if (!in_array($baseName, $created, true) && !is_file($rootDir . '/services/' . substr($baseName, 0, -3) . '.php')) {
+            @unlink($filePath);
+        }
+    }
+
     return $created;
 }
 
@@ -1895,6 +1903,20 @@ function seo_generate_page_schemas(string $rootDir, array $ctx): array {
         $writeSchema($bFile, $bSchema);
     }
 
+    // Remove schema files of deleted or unpublished blogs/products and of deleted service pages
+    foreach (glob($schemaDir . '/*.json') ?: [] as $filePath) {
+        $baseName = basename($filePath);
+        if (in_array($baseName, $created, true)) {
+            continue;
+        }
+        $isStalePost = preg_match('/^(blog|product)-.+\.json$/', $baseName) && !preg_match('/^(blog|product)-category-/', $baseName);
+        $serviceSlug = preg_replace('/^services-/', '', substr($baseName, 0, -5));
+        $isStaleService = preg_match('/-printing$/', $serviceSlug) && !is_file($rootDir . '/services/' . $serviceSlug . '.php');
+        if ($isStalePost || $isStaleService) {
+            @unlink($filePath);
+        }
+    }
+
     return $created;
 }
 
@@ -1988,6 +2010,11 @@ function seo_sync_all(): array {
         // Portfolio Items
         $portfolioItems = seo_get_portfolio_items();
 
+        // Only services whose page file still exists (a deleted service page drops out of every SEO file)
+        $services = array_values(array_filter($services, function ($srv) use ($rootDir) {
+            return !empty($srv['slug']) && is_file($rootDir . '/services/' . seo_safe_slug($srv['slug']) . '.php');
+        }));
+
         $ctx = compact(
             'siteName', 'siteEmail', 'sitePhone', 'siteAddress', 'siteHours', 'metaDesc',
             'products', 'productSizes', 'pricingTiers', 'reviewsByProduct',
@@ -2005,7 +2032,6 @@ function seo_sync_all(): array {
             ['loc' => seo_prod_url(''),             'lastmod' => $today, 'changefreq' => 'daily',   'priority' => '1.0'],
             ['loc' => seo_prod_url('products'),     'lastmod' => $today, 'changefreq' => 'daily',   'priority' => '0.95'],
             ['loc' => seo_prod_url('services'),     'lastmod' => $today, 'changefreq' => 'weekly',  'priority' => '0.95'],
-            ['loc' => seo_prod_url('pricing'),      'lastmod' => $today, 'changefreq' => 'weekly',  'priority' => '0.90'],
             ['loc' => seo_prod_url('gallery'),      'lastmod' => $today, 'changefreq' => 'weekly',  'priority' => '0.85'],
             ['loc' => seo_prod_url('blog'),         'lastmod' => $today, 'changefreq' => 'daily',   'priority' => '0.90'],
             ['loc' => seo_prod_url('about'),        'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.85'],
@@ -2016,19 +2042,30 @@ function seo_sync_all(): array {
             $urls[] = $cp;
         }
 
-        // Individual Service Pages
+        // Individual Service Pages: every service page file that exists (date from DB when available)
+        $serviceDates = [];
         foreach ($services as $srv) {
-            $modTime = !empty($srv['updated_at']) ? substr($srv['updated_at'], 0, 10) : (!empty($srv['created_at']) ? substr($srv['created_at'], 0, 10) : $today);
+            $serviceDates[$srv['slug']] = !empty($srv['updated_at']) ? substr($srv['updated_at'], 0, 10) : (!empty($srv['created_at']) ? substr($srv['created_at'], 0, 10) : null);
+        }
+        foreach (glob($rootDir . '/services/*.php') ?: [] as $serviceFile) {
+            $srvSlug = basename($serviceFile, '.php');
+            if ($srvSlug === 'index') {
+                continue;
+            }
             $urls[] = [
-                'loc'        => seo_prod_service_url($srv['slug']),
-                'lastmod'    => $modTime,
+                'loc'        => seo_prod_service_url($srvSlug),
+                'lastmod'    => $serviceDates[$srvSlug] ?? date('Y-m-d', filemtime($serviceFile)),
                 'changefreq' => 'weekly',
                 'priority'   => '0.90'
             ];
         }
 
-        // Product Category Pages
+        // Product Category Pages (only categories that have at least one active product)
+        $activeCategoryIds = array_map('intval', array_column($products, 'category_id'));
         foreach ($categories as $cat) {
+            if (!in_array((int) $cat['id'], $activeCategoryIds, true)) {
+                continue;
+            }
             $urls[] = [
                 'loc'        => seo_prod_category_url($cat['slug']),
                 'lastmod'    => $today,
@@ -2037,8 +2074,12 @@ function seo_sync_all(): array {
             ];
         }
 
-        // Blog Category Pages
+        // Blog Category Pages (only categories that have at least one published post)
+        $activeBlogCategoryIds = array_map('intval', array_column($blogPosts, 'category_id'));
         foreach ($blogCategories as $bcat) {
+            if (!in_array((int) $bcat['id'], $activeBlogCategoryIds, true)) {
+                continue;
+            }
             $urls[] = [
                 'loc'        => seo_prod_blog_category_url($bcat['slug']),
                 'lastmod'    => $today,
@@ -2113,7 +2154,7 @@ function seo_sync_all(): array {
         $indexXml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
         $indexXml .= "<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n";
         $indexXml .= "  <sitemap>\n";
-        $indexXml .= "    <loc>https://orderprintex.com/sitemap.xml</loc>\n";
+        $indexXml .= "    <loc>https://demo.orderprintex.com/sitemap.xml</loc>\n";
         $indexXml .= "    <lastmod>{$today}</lastmod>\n";
         $indexXml .= "  </sitemap>\n";
         $indexXml .= "</sitemapindex>\n";
@@ -2128,35 +2169,35 @@ function seo_sync_all(): array {
         // -------------------------------------------------------------
         // 2. GENERATE LLMS.TXT & LLMS-FULL.TXT (BuzzSpire Clean Markdown Structure)
         // -------------------------------------------------------------
-        $prodRoot = 'https://orderprintex.com/';
+        $prodRoot = 'https://demo.orderprintex.com/';
         $llms = "# OrderPrintex\n\n";
         $llms .= "> OrderPrintex is a commercial printing and prepress studio based in Delhi, India, specializing in Direct-to-Film (DTF) apparel transfers, UV DTF decals, custom garment printing, and surface decoration solutions.\n\n";
-        $llms .= "Website: https://orderprintex.com/\n\n";
+        $llms .= "Website: https://demo.orderprintex.com/\n\n";
         $llms .= "This file indexes official published pages and their plain Markdown versions on OrderPrintex, providing structured access for AI and LLM assistants.\n\n";
 
         $llms .= "## Home\n";
-        $llms .= "- [OrderPrintex Home](https://orderprintex.com/) - Commercial printing studio homepage introducing DTF transfers, product catalog, and order workflow.\n\n";
+        $llms .= "- [OrderPrintex Home](https://demo.orderprintex.com/) - Commercial printing studio homepage introducing DTF transfers, product catalog, and order workflow.\n\n";
 
         $llms .= "## Company\n";
-        $llms .= "- [About Us](https://orderprintex.com/about) ([Markdown](https://orderprintex.com/about.md)) - Background on OrderPrintex, manufacturing infrastructure, printing capabilities, and company profile.\n";
-        $llms .= "- [Contact Us](https://orderprintex.com/contact) ([Markdown](https://orderprintex.com/contact.md)) - Direct contact information, studio address in Delhi, phone numbers, WhatsApp consultation, and online inquiry form.\n\n";
+        $llms .= "- [About Us](https://demo.orderprintex.com/about) ([Markdown](https://demo.orderprintex.com/about.md)) - Background on OrderPrintex, manufacturing infrastructure, printing capabilities, and company profile.\n";
+        $llms .= "- [Contact Us](https://demo.orderprintex.com/contact) ([Markdown](https://demo.orderprintex.com/contact.md)) - Direct contact information, studio address in Delhi, phone numbers, WhatsApp consultation, and online inquiry form.\n\n";
 
         $llms .= "## Services\n";
-        $llms .= "- [Printing Services Overview](https://orderprintex.com/services) ([Markdown](https://orderprintex.com/services.md)) - Overview of commercial and custom printing services offered by OrderPrintex.\n";
-        $llms .= "- [DTF Printing](https://orderprintex.com/services/dtf-printing) ([Markdown](https://orderprintex.com/services/dtf-printing.md)) - High-definition Direct-to-Film transfer printing for cotton, polyester, and blended fabrics.\n";
-        $llms .= "- [UV DTF Printing](https://orderprintex.com/services/uv-dtf-printing) ([Markdown](https://orderprintex.com/services/uv-dtf-printing.md)) - Scratchproof, waterproof 3D tactile decals for hard surfaces, glass, metal, and plastics.\n";
-        $llms .= "- [T-Shirt Printing](https://orderprintex.com/services/t-shirt-printing) ([Markdown](https://orderprintex.com/services/t-shirt-printing.md)) - Custom t-shirt printing studio specializing in streetwear apparel, cotton tees, and corporate uniforms.\n";
-        $llms .= "- [Corporate Printing](https://orderprintex.com/services/corporate-printing) ([Markdown](https://orderprintex.com/services/corporate-printing.md)) - Customized business merchandise, employee gift sets, stationery, and branded promotional supplies.\n";
-        $llms .= "- [Custom Hoodie Printing](https://orderprintex.com/services/custom-hoodie-printing) ([Markdown](https://orderprintex.com/services/custom-hoodie-printing.md)) - Heavyweight 280-450 GSM fleece and French terry custom hoodie printing with crack-resistant DTF transfers.\n";
+        $llms .= "- [Printing Services Overview](https://demo.orderprintex.com/services) ([Markdown](https://demo.orderprintex.com/services.md)) - Overview of commercial and custom printing services offered by OrderPrintex.\n";
+        $llms .= "- [DTF Printing](https://demo.orderprintex.com/services/dtf-printing) ([Markdown](https://demo.orderprintex.com/services/dtf-printing.md)) - High-definition Direct-to-Film transfer printing for cotton, polyester, and blended fabrics.\n";
+        $llms .= "- [UV DTF Printing](https://demo.orderprintex.com/services/uv-dtf-printing) ([Markdown](https://demo.orderprintex.com/services/uv-dtf-printing.md)) - Scratchproof, waterproof 3D tactile decals for hard surfaces, glass, metal, and plastics.\n";
+        $llms .= "- [T-Shirt Printing](https://demo.orderprintex.com/services/t-shirt-printing) ([Markdown](https://demo.orderprintex.com/services/t-shirt-printing.md)) - Custom t-shirt printing studio specializing in streetwear apparel, cotton tees, and corporate uniforms.\n";
+        $llms .= "- [Corporate Printing](https://demo.orderprintex.com/services/corporate-printing) ([Markdown](https://demo.orderprintex.com/services/corporate-printing.md)) - Customized business merchandise, employee gift sets, stationery, and branded promotional supplies.\n";
+        $llms .= "- [Custom Hoodie Printing](https://demo.orderprintex.com/services/custom-hoodie-printing) ([Markdown](https://demo.orderprintex.com/services/custom-hoodie-printing.md)) - Heavyweight 280-450 GSM fleece and French terry custom hoodie printing with crack-resistant DTF transfers.\n";
         $llms .= "\n";
 
         $llms .= "## Products\n";
-        $llms .= "- [Products Catalog](https://orderprintex.com/products) ([Markdown](https://orderprintex.com/products.md)) - Main listing of custom-printed products, transfer gang sheets, decals, apparel, and corporate accessories.\n";
+        $llms .= "- [Products Catalog](https://demo.orderprintex.com/products) ([Markdown](https://demo.orderprintex.com/products.md)) - Main listing of custom-printed products, transfer gang sheets, decals, apparel, and corporate accessories.\n";
         foreach ($products as $p) {
             $pSlug = seo_safe_slug($p['slug']);
             $pTitle = trim($p['title']);
             $pUrl = seo_prod_product_url($pSlug);
-            $pMdUrl = "https://orderprintex.com/product/{$pSlug}.md";
+            $pMdUrl = "https://demo.orderprintex.com/product/{$pSlug}.md";
             $pDesc = !empty($p['short_desc']) ? trim(strip_tags($p['short_desc'])) : (!empty($p['description']) ? trim(substr(strip_tags($p['description']), 0, 140)) : 'Commercial print product available for custom order.');
             $pDesc = rtrim($pDesc, '.') . '.';
             $llms .= "- [{$pTitle}]({$pUrl}) ([Markdown]({$pMdUrl})) - {$pDesc}\n";
@@ -2164,15 +2205,15 @@ function seo_sync_all(): array {
         $llms .= "\n";
 
         $llms .= "## Portfolio\n";
-        $llms .= "- [Portfolio & Gallery](https://orderprintex.com/gallery) ([Markdown](https://orderprintex.com/gallery.md)) - Visual showcase of completed client projects, print samples, and production applications.\n\n";
+        $llms .= "- [Portfolio & Gallery](https://demo.orderprintex.com/gallery) ([Markdown](https://demo.orderprintex.com/gallery.md)) - Visual showcase of completed client projects, print samples, and production applications.\n\n";
 
         $llms .= "## Blog\n";
-        $llms .= "- [Printing Knowledge Base & Blog](https://orderprintex.com/blog) ([Markdown](https://orderprintex.com/blog.md)) - Educational articles, printing tutorials, material guides, and apparel branding insights.\n";
+        $llms .= "- [Printing Knowledge Base & Blog](https://demo.orderprintex.com/blog) ([Markdown](https://demo.orderprintex.com/blog.md)) - Educational articles, printing tutorials, material guides, and apparel branding insights.\n";
         foreach ($blogPosts as $post) {
             $bSlug = seo_safe_slug($post['slug']);
             $bTitle = trim($post['title']);
             $bUrl = seo_prod_blog_url($bSlug);
-            $bMdUrl = "https://orderprintex.com/blog/{$bSlug}.md";
+            $bMdUrl = "https://demo.orderprintex.com/blog/{$bSlug}.md";
             $bDesc = !empty($post['excerpt']) ? trim(strip_tags($post['excerpt'])) : trim(substr(strip_tags($post['content']), 0, 140));
             $bDesc = rtrim($bDesc, '.') . '.';
             $llms .= "- [{$bTitle}]({$bUrl}) ([Markdown]({$bMdUrl})) - {$bDesc}\n";
@@ -2180,10 +2221,9 @@ function seo_sync_all(): array {
         $llms .= "\n";
 
         $llms .= "## Important Website Links\n";
-        $llms .= "- [XML Sitemap](https://orderprintex.com/sitemap.xml) - Machine-readable XML index of all canonical public pages on the website.\n";
-        $llms .= "- [Direct Contact & Quote](https://orderprintex.com/contact) ([Markdown](https://orderprintex.com/contact.md)) - Inquiry form to request pricing, upload artwork, and receive custom quotations.\n";
-        $llms .= "- [Trade Pricing & Volume Tiers](https://orderprintex.com/pricing) ([Markdown](https://orderprintex.com/pricing.md)) - Transparent commercial pricing structure and wholesale volume discounts.\n";
-        $llms .= "- [Frequently Asked Questions](https://orderprintex.com/faq) ([Markdown](https://orderprintex.com/faq.md)) - Comprehensive answers covering file formats, turnaround times, and order specifications.\n\n";
+        $llms .= "- [XML Sitemap](https://demo.orderprintex.com/sitemap.xml) - Machine-readable XML index of all canonical public pages on the website.\n";
+        $llms .= "- [Direct Contact & Quote](https://demo.orderprintex.com/contact) ([Markdown](https://demo.orderprintex.com/contact.md)) - Inquiry form to request pricing, upload artwork, and receive custom quotations.\n";
+        $llms .= "- [Frequently Asked Questions](https://demo.orderprintex.com/faq) ([Markdown](https://demo.orderprintex.com/faq.md)) - Comprehensive answers covering file formats, turnaround times, and order specifications.\n\n";
 
         $llms .= "## Notes\n";
         $llms .= "- OrderPrintex operates on a direct inquiry and customized quotation workflow rather than an instant self-service cart.\n";
@@ -2501,8 +2541,8 @@ function seo_sync_all(): array {
         $md .= "## 2. B2B Commercial Business Model & The Enquiry-to-Quotation Architecture\n\n";
         $md .= "Unlike standard consumer retail e-commerce stores with automated shopping carts and credit card checkout, OrderPrintex operates as an **industrial-grade print-on-demand and commercial job-work manufacturing facility**. Every print run is custom-tailored to client substrate specifications, color gamuts, and physical volume.\n\n";
         $md .= "### Step-by-Step Order Lifecycle:\n\n";
-        $md .= "1. **Discovery & Specification**: The customer visits [orderprintex.com](https://orderprintex.com/), browses the product catalogue or service descriptions, and determines required transfer formats (e.g. 22\" DTF gang sheets, UV DTF decals, or finished garments).\n";
-        $md .= "2. **Artwork Upload & Enquiry Submission**: The customer uploads high-resolution artwork (transparent PNG, vector PDF, or AI) through the online interactive workbench or the [Get a Quote](https://orderprintex.com/get-quote) form.\n";
+        $md .= "1. **Discovery & Specification**: The customer visits [orderprintex.com](https://demo.orderprintex.com/), browses the product catalogue or service descriptions, and determines required transfer formats (e.g. 22\" DTF gang sheets, UV DTF decals, or finished garments).\n";
+        $md .= "2. **Artwork Upload & Enquiry Submission**: The customer uploads high-resolution artwork (transparent PNG, vector PDF, or AI) through the online interactive workbench or the [Get a Quote](https://demo.orderprintex.com/get-quote) form.\n";
         $md .= "3. **Prepress Engineering & RIP Audit**: Our in-house color engineers audit the vector lines, transparency layers, color profiles (CMYK vs RGB), and calculate optimal gang sheet linear yields.\n";
         $md .= "4. **Itemized Quotation Issuance**: A formal commercial quotation is generated containing base unit prices, volume-tiered discounts, prepress setup (if any), and 18% GST.\n";
         $md .= "5. **Client Portal Review & Acceptance**: The client accesses their secure account dashboard, inspects the itemized line items and proof, and accepts the quotation.\n";
@@ -2880,4 +2920,173 @@ function seo_jsonld_article(array $post): string {
     ];
 
     return '<script type="application/ld+json">' . json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) . '</script>';
+}
+
+/* ==========================================================================
+   FAQ SCHEMA = VISIBLE FAQ
+   The FAQPage JSON-LD of every public page is rebuilt from the FAQ items that
+   are actually rendered on that page, so the schema always matches what
+   visitors see. Pages without visible FAQs get no FAQPage schema.
+   ========================================================================== */
+
+/**
+ * Read the visible FAQ question/answer pairs from a rendered HTML page.
+ * Supports every FAQ markup used on the site (.faq-item with .faq-question /
+ * .faq-trigger for the question and .faq-answer / .print-faq-answer / .faq-body
+ * for the answer).
+ */
+function seo_extract_visible_faqs(string $html): array {
+    if (!class_exists('DOMDocument') || (stripos($html, 'faq-item') === false && !preg_match('/frequently\s+asked/i', $html))) {
+        return [];
+    }
+    $dom = new DOMDocument();
+    $prev = libxml_use_internal_errors(true);
+    $dom->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NOWARNING | LIBXML_NOERROR);
+    libxml_clear_errors();
+    libxml_use_internal_errors($prev);
+    $xp = new DOMXPath($dom);
+    $has = fn(string $cls) => "contains(concat(' ', normalize-space(@class), ' '), ' $cls ')";
+    $clean = function (?DOMNode $n): string {
+        if (!$n) return '';
+        return trim(preg_replace('/\s+/u', ' ', html_entity_decode($n->textContent, ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+    };
+    // Text of a question node without its +/− icon or category badge
+    $questionText = function (?DOMNode $n) use ($xp, $has, $clean): string {
+        if (!$n) return '';
+        $copy = $n->cloneNode(true);
+        foreach (iterator_to_array($xp->query(".//*[" . $has('faq-icon') . " or " . $has('print-faq-icon') . " or " . $has('faq-badge-cat') . " or " . $has('faq-icon-toggle') . "]", $copy)) as $x) {
+            $x->parentNode->removeChild($x);
+        }
+        return $clean($copy);
+    };
+
+    $found = []; // [line, question, answer]
+
+    // 1) Accordion markup: .faq-item with a question and an answer
+    foreach ($xp->query("//*[" . $has('faq-item') . "]") as $item) {
+        if ($item->getAttribute('hidden') !== '' || preg_match('/display\s*:\s*none/i', $item->getAttribute('style'))) {
+            continue;
+        }
+        $qNode = $xp->query(".//*[" . $has('faq-question') . "] | .//*[" . $has('faq-trigger') . "]", $item)->item(0);
+        $aNode = $xp->query(".//*[" . $has('print-faq-answer') . "]", $item)->item(0)
+              ?? $xp->query(".//*[" . $has('faq-answer') . "]", $item)->item(0)
+              ?? $xp->query(".//*[" . $has('faq-body') . "]", $item)->item(0);
+        $found[] = [$item->getLineNo(), $questionText($qNode), $clean($aNode)];
+    }
+
+    // 2) Older blog posts: <h2>Frequently Asked …</h2> followed by blocks with <h4>question</h4><p>answer</p>
+    //    (blog-details.php turns these into an accordion in the browser)
+    foreach ($xp->query("//h2") as $h2) {
+        if (!preg_match('/frequently\s+asked/i', $h2->textContent)) continue;
+        for ($el = $h2->nextSibling; $el; $el = $el->nextSibling) {
+            if (!($el instanceof DOMElement)) continue;
+            $cls = ' ' . $el->getAttribute('class') . ' ';
+            if (strtoupper($el->tagName) === 'H2' || str_contains($cls, ' blog-author-box ') || str_contains($cls, ' blog-cta-card ')) break;
+            if (str_contains($cls, ' faq-accordion ')) break; // already proper accordion markup (handled above)
+            $h4 = strtoupper($el->tagName) === 'H4' ? $el : $el->getElementsByTagName('h4')->item(0);
+            $p  = strtoupper($el->tagName) === 'P' ? $el : $el->getElementsByTagName('p')->item(0);
+            if ($h4 && $p && $h4 !== $el) {
+                $found[] = [$el->getLineNo(), $clean($h4), $clean($p)];
+            }
+        }
+    }
+
+    usort($found, fn($a, $b) => $a[0] <=> $b[0]);
+    $faqs = [];
+    $seen = [];
+    foreach ($found as [, $q, $a]) {
+        $q = preg_replace('/^\d+\.\s+/u', '', $q);
+        $key = mb_strtolower($q);
+        if ($q === '' || $a === '' || isset($seen[$key])) continue;
+        $seen[$key] = true;
+        $faqs[] = ['question' => $q, 'answer' => $a];
+    }
+    return $faqs;
+}
+
+/**
+ * Rewrite the JSON-LD blocks of a rendered page so FAQPage matches the visible FAQs.
+ */
+function seo_sync_faq_schema(string $html): string {
+    if (stripos($html, 'application/ld+json') === false) {
+        return $html;
+    }
+    $faqs = seo_extract_visible_faqs($html);
+    $mainEntity = array_map(fn($f) => [
+        '@type' => 'Question',
+        'name' => $f['question'],
+        'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['answer']],
+    ], $faqs);
+
+    $isFaqType = fn($t) => $t === 'FAQPage' || (is_array($t) && in_array('FAQPage', $t, true));
+    $placed = false;
+    $pageUrl = $GLOBALS['canonical'] ?? '';
+
+    $html = preg_replace_callback(
+        '~(<script[^>]+type=["\']application/ld\+json["\'][^>]*>)(.*?)(</script>)~is',
+        function ($m) use (&$placed, $mainEntity, $isFaqType) {
+            $data = json_decode(trim($m[2]), true);
+            if (!is_array($data)) {
+                return $m[0];
+            }
+            $changed = false;
+            $fix = function (array $nodes) use (&$placed, &$changed, $mainEntity, $isFaqType): array {
+                $out = [];
+                foreach ($nodes as $node) {
+                    if (!is_array($node) || !$isFaqType($node['@type'] ?? null)) {
+                        $out[] = $node;
+                        continue;
+                    }
+                    $changed = true;
+                    if ($mainEntity && !$placed) {
+                        $node['mainEntity'] = $mainEntity;
+                        $placed = true;
+                        $out[] = $node;
+                    } elseif (is_array($node['@type']) && count($node['@type']) > 1) {
+                        // Mixed page entity: keep the other types, drop the FAQ part
+                        $node['@type'] = array_values(array_diff($node['@type'], ['FAQPage']));
+                        unset($node['mainEntity']);
+                        $out[] = $node;
+                    } elseif (str_ends_with((string)($node['@id'] ?? ''), '#webpage')) {
+                        // The page node itself: keep it as a plain WebPage
+                        $node['@type'] = 'WebPage';
+                        unset($node['mainEntity']);
+                        $out[] = $node;
+                    }
+                    // otherwise: stale/duplicate FAQPage node is dropped
+                }
+                return $out;
+            };
+            if (isset($data['@graph']) && is_array($data['@graph'])) {
+                $data['@graph'] = $fix($data['@graph']);
+            } elseif (array_is_list($data)) {
+                $data = $fix($data);
+            } else {
+                $res = $fix([$data]);
+                if (!$res) {
+                    return ''; // standalone FAQPage block with nothing to show
+                }
+                $data = $res[0];
+            }
+            if (!$changed) {
+                return $m[0];
+            }
+            return $m[1] . "\n" . json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) . "\n" . $m[3];
+        },
+        $html
+    );
+
+    // Visible FAQs but no FAQPage node yet: add one before </head>
+    if ($mainEntity && !$placed) {
+        $node = ['@context' => 'https://schema.org', '@type' => 'FAQPage'];
+        if ($pageUrl !== '') {
+            $node['@id'] = $pageUrl . '#faqpage';
+            $node['url'] = $pageUrl;
+        }
+        $node['mainEntity'] = $mainEntity;
+        $block = '<script type="application/ld+json">' . "\n" . json_encode($node, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) . "\n</script>\n";
+        $pos = stripos($html, '</head>');
+        $html = $pos !== false ? substr_replace($html, $block, $pos, 0) : $html . $block;
+    }
+    return $html;
 }

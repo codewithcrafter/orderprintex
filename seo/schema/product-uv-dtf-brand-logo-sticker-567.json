@@ -91,33 +91,33 @@
         },
         {
             "@type": "WebPage",
-            "@id": "http://localhost/orderprintex/product/uv-dtf-brand-logo-sticker-567#webpage",
-            "url": "http://localhost/orderprintex/product/uv-dtf-brand-logo-sticker-567",
+            "@id": "http://localhost/OrderPrintex/product/uv-dtf-brand-logo-sticker-567#webpage",
+            "url": "http://localhost/OrderPrintex/product/uv-dtf-brand-logo-sticker-567",
             "name": "UV DTF Brand Logo Stickers | OrderPrintex",
             "description": "Premium UV DTF Brand Logo Stickers with bright colours, glossy finish, sharp details, and strong adhesion. Ideal for custom branding on mugs, bottles, glass, packaging, and other smooth surfaces. Easy to apply without heat.",
             "isPartOf": {
-                "@id": "http://localhost/orderprintex/#website"
+                "@id": "http://localhost/OrderPrintex/#website"
             },
             "about": {
-                "@id": "http://localhost/orderprintex/#organization"
+                "@id": "http://localhost/OrderPrintex/#organization"
             },
             "breadcrumb": {
-                "@id": "http://localhost/orderprintex/product/uv-dtf-brand-logo-sticker-567#breadcrumb"
+                "@id": "http://localhost/OrderPrintex/product/uv-dtf-brand-logo-sticker-567#breadcrumb"
             },
             "mainEntity": {
-                "@id": "http://localhost/orderprintex/product/uv-dtf-brand-logo-sticker-567#product"
+                "@id": "http://localhost/OrderPrintex/product/uv-dtf-brand-logo-sticker-567#product"
             }
         },
         {
             "@type": "Product",
-            "@id": "http://localhost/orderprintex/product/uv-dtf-brand-logo-sticker-567#product",
+            "@id": "http://localhost/OrderPrintex/product/uv-dtf-brand-logo-sticker-567#product",
             "name": "UV DTF Brand Logo Stickers",
-            "url": "http://localhost/orderprintex/product/uv-dtf-brand-logo-sticker-567",
+            "url": "http://localhost/OrderPrintex/product/uv-dtf-brand-logo-sticker-567",
             "mainEntityOfPage": {
-                "@id": "http://localhost/orderprintex/product/uv-dtf-brand-logo-sticker-567#webpage"
+                "@id": "http://localhost/OrderPrintex/product/uv-dtf-brand-logo-sticker-567#webpage"
             },
             "image": [
-                "http://localhost/orderprintex/assets/images/gallery_1.jpg"
+                "http://localhost/OrderPrintex/assets/images/gallery_1.jpg"
             ],
             "description": "Premium UV DTF Brand Logo Stickers with bright colours, glossy finish, sharp details, and strong adhesion. Ideal for custom branding on mugs, bottles, glass, packaging, and other smooth surfaces. Easy to apply without heat.",
             "sku": "UV-001-31",
@@ -126,48 +126,48 @@
                 "name": "OrderPrintex"
             },
             "manufacturer": {
-                "@id": "http://localhost/orderprintex/#organization"
+                "@id": "http://localhost/OrderPrintex/#organization"
             },
             "offers": {
                 "@type": "Offer",
-                "url": "http://localhost/orderprintex/product/uv-dtf-brand-logo-sticker-567",
+                "url": "http://localhost/OrderPrintex/product/uv-dtf-brand-logo-sticker-567",
                 "priceCurrency": "INR",
                 "price": 699,
                 "priceValidUntil": "2027-12-31",
                 "availability": "https://schema.org/InStock",
                 "itemCondition": "https://schema.org/NewCondition",
                 "seller": {
-                    "@id": "http://localhost/orderprintex/#organization"
+                    "@id": "http://localhost/OrderPrintex/#organization"
                 }
             }
         },
         {
             "@type": "BreadcrumbList",
-            "@id": "http://localhost/orderprintex/product/uv-dtf-brand-logo-sticker-567#breadcrumb",
+            "@id": "http://localhost/OrderPrintex/product/uv-dtf-brand-logo-sticker-567#breadcrumb",
             "itemListElement": [
                 {
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "http://localhost/orderprintex/"
+                    "item": "http://localhost/OrderPrintex/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Products",
-                    "item": "http://localhost/orderprintex/products"
+                    "item": "http://localhost/OrderPrintex/products"
                 },
                 {
                     "@type": "ListItem",
                     "position": 3,
                     "name": "UV DTF Decals",
-                    "item": "http://localhost/orderprintex/product/category/uv-dtf-decals"
+                    "item": "http://localhost/OrderPrintex/product/category/uv-dtf-decals"
                 },
                 {
                     "@type": "ListItem",
                     "position": 4,
                     "name": "UV DTF Brand Logo Stickers",
-                    "item": "http://localhost/orderprintex/product/uv-dtf-brand-logo-sticker-567"
+                    "item": "http://localhost/OrderPrintex/product/uv-dtf-brand-logo-sticker-567"
                 }
             ]
         }

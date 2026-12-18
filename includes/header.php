@@ -49,6 +49,9 @@ if (!empty($forceIndex)) {
     $isPrivatePage = false; // set only by blog.php: blog listing, tag and search URLs stay indexable
 }
 $robotsMeta = $isPrivatePage ? 'noindex, follow' : 'index, follow';
+// Capture the page so the FAQPage schema can be synced with the visible FAQs (see footer.php)
+ob_start();
+$GLOBALS['faqSchemaBufferLevel'] = ob_get_level();
 ?>
 <!DOCTYPE html>
 <html lang="en">

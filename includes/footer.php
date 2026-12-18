@@ -185,3 +185,10 @@ $ytUrl = get_setting('youtube_url', 'https://www.youtube.com/@orderprintex');
 </body>
 
 </html>
+<?php
+// Rebuild FAQPage JSON-LD from the FAQs that are actually shown on this page
+if (!empty($GLOBALS['faqSchemaBufferLevel']) && ob_get_level() === $GLOBALS['faqSchemaBufferLevel'] && function_exists('seo_sync_faq_schema')) {
+    $__pageHtml = ob_get_clean();
+    unset($GLOBALS['faqSchemaBufferLevel']);
+    echo seo_sync_faq_schema($__pageHtml);
+}

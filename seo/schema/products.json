@@ -91,75 +91,75 @@
         },
         {
             "@type": "CollectionPage",
-            "@id": "http://localhost/orderprintex/products#webpage",
-            "url": "http://localhost/orderprintex/products",
+            "@id": "http://localhost/OrderPrintex/products#webpage",
+            "url": "http://localhost/OrderPrintex/products",
             "name": "Commercial Print Product Catalog | OrderPrintex",
             "description": "Browse all OrderPrintex manufactured products: DTF gang rolls, UV DTF decals, apparel, and corporate swag kits.",
             "isPartOf": {
-                "@id": "http://localhost/orderprintex/#website"
+                "@id": "http://localhost/OrderPrintex/#website"
             },
             "about": {
-                "@id": "http://localhost/orderprintex/#organization"
+                "@id": "http://localhost/OrderPrintex/#organization"
             },
             "breadcrumb": {
-                "@id": "http://localhost/orderprintex/products#breadcrumb"
+                "@id": "http://localhost/OrderPrintex/products#breadcrumb"
             },
             "mainEntity": {
-                "@id": "http://localhost/orderprintex/products#itemlist"
+                "@id": "http://localhost/OrderPrintex/products#itemlist"
             }
         },
         {
             "@type": "ItemList",
-            "@id": "http://localhost/orderprintex/products#itemlist",
+            "@id": "http://localhost/OrderPrintex/products#itemlist",
             "name": "OrderPrintex Print Products Catalog",
             "itemListElement": [
                 {
                     "@type": "ListItem",
                     "position": 1,
                     "name": "UV DTF Brand Logo Stickers",
-                    "item": "http://localhost/orderprintex/product/uv-dtf-brand-logo-sticker-567"
+                    "item": "http://localhost/OrderPrintex/product/uv-dtf-brand-logo-sticker-567"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Product Label Stickers",
-                    "item": "http://localhost/orderprintex/product/product-label-stickers"
+                    "item": "http://localhost/OrderPrintex/product/product-label-stickers"
                 },
                 {
                     "@type": "ListItem",
                     "position": 3,
                     "name": "Custom DTF Gang Sheet",
-                    "item": "http://localhost/orderprintex/product/custom-dtf-gang-sheet"
+                    "item": "http://localhost/OrderPrintex/product/custom-dtf-gang-sheet"
                 },
                 {
                     "@type": "ListItem",
                     "position": 4,
                     "name": "UV DTF Tumbler & Bottle Wrap",
-                    "item": "http://localhost/orderprintex/product/uv-dtf-tumbler-bottle-wraps"
+                    "item": "http://localhost/OrderPrintex/product/uv-dtf-tumbler-bottle-wraps"
                 },
                 {
                     "@type": "ListItem",
                     "position": 5,
                     "name": "Corporate Welcome Gift Kit",
-                    "item": "http://localhost/orderprintex/product/executive-welcome-hamper"
+                    "item": "http://localhost/OrderPrintex/product/executive-welcome-hamper"
                 }
             ]
         },
         {
             "@type": "BreadcrumbList",
-            "@id": "http://localhost/orderprintex/products#breadcrumb",
+            "@id": "http://localhost/OrderPrintex/products#breadcrumb",
             "itemListElement": [
                 {
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "http://localhost/orderprintex/"
+                    "item": "http://localhost/OrderPrintex/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Products",
-                    "item": "http://localhost/orderprintex/products"
+                    "item": "http://localhost/OrderPrintex/products"
                 }
             ]
         }

@@ -124,22 +124,6 @@
                             "name": "Custom Hoodie & Sweatshirt Printing",
                             "url": "https://demo.orderprintex.com/services/custom-hoodie-printing"
                         }
-                    },
-                    {
-                        "@type": "Offer",
-                        "itemOffered": {
-                            "@type": "Service",
-                            "name": "Direct Flatbed UV Printing",
-                            "url": "https://demo.orderprintex.com/services/uv-printing"
-                        }
-                    },
-                    {
-                        "@type": "Offer",
-                        "itemOffered": {
-                            "@type": "Service",
-                            "name": "Mug, Cup & Drinkware Printing",
-                            "url": "https://demo.orderprintex.com/services/mug-cup-printing"
-                        }
                     }
                 ]
             }

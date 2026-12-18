@@ -91,83 +91,66 @@
         },
         {
             "@type": "WebPage",
-            "@id": "http://localhost/orderprintex/product/bio-washed-cotton-tee#webpage",
-            "url": "http://localhost/orderprintex/product/bio-washed-cotton-tee",
-            "name": "Everyday Cotton T-Shirt (180 GSM) | OrderPrintex",
-            "description": "A breathable combed cotton crewneck with a soft printed design. Easy to wear all day.",
+            "@id": "http://localhost/OrderPrintex/blog/what-is-dtf-printing-and-how-does-it-work#webpage",
+            "url": "http://localhost/OrderPrintex/blog/what-is-dtf-printing-and-how-does-it-work",
+            "name": "What Is DTF Printing and How Does It Work? | OrderPrintex Blog",
+            "description": "Understand what DTF printing is, how it works, the steps involved, and why it is a popular method for creating vibrant, long-lasting designs on different types of fabrics.",
             "isPartOf": {
-                "@id": "http://localhost/orderprintex/#website"
+                "@id": "http://localhost/OrderPrintex/#website"
             },
             "about": {
-                "@id": "http://localhost/orderprintex/#organization"
+                "@id": "http://localhost/OrderPrintex/#organization"
             },
             "breadcrumb": {
-                "@id": "http://localhost/orderprintex/product/bio-washed-cotton-tee#breadcrumb"
+                "@id": "http://localhost/OrderPrintex/blog/what-is-dtf-printing-and-how-does-it-work#breadcrumb"
             },
             "mainEntity": {
-                "@id": "http://localhost/orderprintex/product/bio-washed-cotton-tee#product"
+                "@id": "http://localhost/OrderPrintex/blog/what-is-dtf-printing-and-how-does-it-work#article"
             }
         },
         {
-            "@type": "Product",
-            "@id": "http://localhost/orderprintex/product/bio-washed-cotton-tee#product",
-            "name": "Everyday Cotton T-Shirt (180 GSM)",
-            "url": "http://localhost/orderprintex/product/bio-washed-cotton-tee",
+            "@type": "BlogPosting",
+            "@id": "http://localhost/OrderPrintex/blog/what-is-dtf-printing-and-how-does-it-work#article",
+            "headline": "What Is DTF Printing and How Does It Work?",
+            "url": "http://localhost/OrderPrintex/blog/what-is-dtf-printing-and-how-does-it-work",
             "mainEntityOfPage": {
-                "@id": "http://localhost/orderprintex/product/bio-washed-cotton-tee#webpage"
+                "@id": "http://localhost/OrderPrintex/blog/what-is-dtf-printing-and-how-does-it-work#webpage"
             },
+            "description": "Understand what DTF printing is, how it works, the steps involved, and why it is a popular method for creating vibrant, long-lasting designs on different types of fabrics.",
             "image": [
-                "http://localhost/orderprintex/assets/images/custom_tshirt_apparel.jpg"
+                "http://localhost/OrderPrintex/uploads/blog/blog_20261218_160646_461fcfa17fda.webp"
             ],
-            "description": "A breathable combed cotton crewneck with a soft printed design. Easy to wear all day.",
-            "sku": "TEE-001",
-            "brand": {
-                "@type": "Brand",
-                "name": "OrderPrintex"
+            "datePublished": "2026-12-18T10:36:46+05:30",
+            "dateModified": "2026-12-18T12:16:01+05:30",
+            "author": {
+                "@type": "Person",
+                "name": "Akhil Aggarwal"
             },
-            "manufacturer": {
-                "@id": "http://localhost/orderprintex/#organization"
-            },
-            "offers": {
-                "@type": "Offer",
-                "url": "http://localhost/orderprintex/product/bio-washed-cotton-tee",
-                "priceCurrency": "INR",
-                "price": 299,
-                "priceValidUntil": "2027-12-31",
-                "availability": "https://schema.org/InStock",
-                "itemCondition": "https://schema.org/NewCondition",
-                "seller": {
-                    "@id": "http://localhost/orderprintex/#organization"
-                }
+            "publisher": {
+                "@id": "http://localhost/OrderPrintex/#organization"
             }
         },
         {
             "@type": "BreadcrumbList",
-            "@id": "http://localhost/orderprintex/product/bio-washed-cotton-tee#breadcrumb",
+            "@id": "http://localhost/OrderPrintex/blog/what-is-dtf-printing-and-how-does-it-work#breadcrumb",
             "itemListElement": [
                 {
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "http://localhost/orderprintex/"
+                    "item": "http://localhost/OrderPrintex/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
-                    "name": "Products",
-                    "item": "http://localhost/orderprintex/products"
+                    "name": "Blog",
+                    "item": "http://localhost/OrderPrintex/blog"
                 },
                 {
                     "@type": "ListItem",
                     "position": 3,
-                    "name": "Custom T-Shirts",
-                    "item": "http://localhost/orderprintex/product/category/custom-tshirts"
-                },
-                {
-                    "@type": "ListItem",
-                    "position": 4,
-                    "name": "Everyday Cotton T-Shirt (180 GSM)",
-                    "item": "http://localhost/orderprintex/product/bio-washed-cotton-tee"
+                    "name": "What Is DTF Printing and How Does It Work?",
+                    "item": "http://localhost/OrderPrintex/blog/what-is-dtf-printing-and-how-does-it-work"
                 }
             ]
         }

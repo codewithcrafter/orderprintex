@@ -1913,7 +1913,7 @@ INSERT INTO `site_settings` VALUES
 (21,'seo_url_count','41','seo','2026-11-12 07:35:13'),
 (22,'site_tagline','Manufacturer & Bulk Supplier of DTF and UV DTF in India','general','2026-11-05 07:50:53'),
 (23,'whatsapp_prefill','Hi OrderPrintex, I would like to inquire about printing services.','contact','2026-11-05 07:50:53'),
-(24,'google_maps_url','https://share.google/MWOVYne70asGLsYXn','contact','2026-11-05 07:50:53'),
+(24,'google_maps_url','https://maps.app.goo.gl/ztKs7Coi6sfVqVcY9','contact','2026-11-05 07:50:53'),
 (25,'operating_hours','Mon - Sat: 9:30 AM - 8:00 PM','contact','2026-11-05 07:50:53'),
 (26,'meta_og_image','assets/images/gallery_1.jpg','seo','2026-11-05 07:50:53'),
 (27,'default_gst_rate','18.0','commerce','2026-11-05 07:50:53'),

@@ -91,38 +91,38 @@
         },
         {
             "@type": "ContactPage",
-            "@id": "http://localhost/orderprintex/contact#webpage",
-            "url": "http://localhost/orderprintex/contact",
+            "@id": "http://localhost/OrderPrintex/contact#webpage",
+            "url": "http://localhost/OrderPrintex/contact",
             "name": "Contact OrderPrintex Delhi Production Studio",
             "description": "Get in touch with our New Delhi printing facility. Phone, WhatsApp, email, business hours, and directions to Pankha Road.",
             "isPartOf": {
-                "@id": "http://localhost/orderprintex/#website"
+                "@id": "http://localhost/OrderPrintex/#website"
             },
             "about": {
-                "@id": "http://localhost/orderprintex/#organization"
+                "@id": "http://localhost/OrderPrintex/#organization"
             },
             "mainEntity": {
-                "@id": "http://localhost/orderprintex/#organization"
+                "@id": "http://localhost/OrderPrintex/#organization"
             },
             "breadcrumb": {
-                "@id": "http://localhost/orderprintex/contact#breadcrumb"
+                "@id": "http://localhost/OrderPrintex/contact#breadcrumb"
             }
         },
         {
             "@type": "BreadcrumbList",
-            "@id": "http://localhost/orderprintex/contact#breadcrumb",
+            "@id": "http://localhost/OrderPrintex/contact#breadcrumb",
             "itemListElement": [
                 {
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "http://localhost/orderprintex/"
+                    "item": "http://localhost/OrderPrintex/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Contact Us",
-                    "item": "http://localhost/orderprintex/contact"
+                    "item": "http://localhost/OrderPrintex/contact"
                 }
             ]
         }
