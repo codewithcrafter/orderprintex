@@ -405,7 +405,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
   </div>
 </section> -->
 
-<section class="print-faq" aria-labelledby="print-faq-title">
+<section class="print-faq" id="faq" aria-labelledby="print-faq-title">
   <div class="print-showcase-inner print-faq-layout">
     <header data-print-motion>
       <div class="print-eyebrow">BEFORE YOU PRINT</div>

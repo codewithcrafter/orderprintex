@@ -1856,8 +1856,8 @@ function seo_generate_page_schemas(string $rootDir, array $ctx): array {
     // 8. Products Catalog Schema
     $writeSchema('products.json', seo_build_products_catalog_schema());
 
-    // 9. Pricing Schema
-    $writeSchema('pricing.json', seo_build_pricing_schema());
+    // 9. Pricing page removed
+    @unlink($schemaDir . '/pricing.json');
 
     // 10. Gallery Schema
     $writeSchema('gallery.json', seo_build_gallery_schema());
@@ -1865,8 +1865,8 @@ function seo_generate_page_schemas(string $rootDir, array $ctx): array {
     // 11. Blog Schema
     $writeSchema('blog.json', seo_build_blog_index_schema());
 
-    // 12. FAQ Schema
-    $writeSchema('faq.json', seo_build_faq_schema());
+    // 12. FAQ page removed
+    @unlink($schemaDir . '/faq.json');
 
     // 13. Contact Schema
     $writeSchema('contact.json', seo_build_contact_schema());
@@ -2035,7 +2035,6 @@ function seo_sync_all(): array {
             ['loc' => seo_prod_url('gallery'),      'lastmod' => $today, 'changefreq' => 'weekly',  'priority' => '0.85'],
             ['loc' => seo_prod_url('blog'),         'lastmod' => $today, 'changefreq' => 'daily',   'priority' => '0.90'],
             ['loc' => seo_prod_url('about'),        'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.85'],
-            ['loc' => seo_prod_url('faq'),          'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.80'],
             ['loc' => seo_prod_url('contact'),      'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.80'],
         ];
         foreach ($corePages as $cp) {
@@ -2223,7 +2222,6 @@ function seo_sync_all(): array {
         $llms .= "## Important Website Links\n";
         $llms .= "- [XML Sitemap](https://demo.orderprintex.com/sitemap.xml) - Machine-readable XML index of all canonical public pages on the website.\n";
         $llms .= "- [Direct Contact & Quote](https://demo.orderprintex.com/contact) ([Markdown](https://demo.orderprintex.com/contact.md)) - Inquiry form to request pricing, upload artwork, and receive custom quotations.\n";
-        $llms .= "- [Frequently Asked Questions](https://demo.orderprintex.com/faq) ([Markdown](https://demo.orderprintex.com/faq.md)) - Comprehensive answers covering file formats, turnaround times, and order specifications.\n\n";
 
         $llms .= "## Notes\n";
         $llms .= "- OrderPrintex operates on a direct inquiry and customized quotation workflow rather than an instant self-service cart.\n";
@@ -2473,25 +2471,7 @@ function seo_sync_all(): array {
             ];
         }
 
-        // FAQPage Node
-        $faqEntities = [];
-        foreach ($faqs as $f) {
-            $faqEntities[] = [
-                '@type'           => 'Question',
-                'name'            => $f['question'],
-                'acceptedAnswer'  => [
-                    '@type'         => 'Answer',
-                    'text'          => $f['answer']
-                ]
-            ];
-        }
-        $graph[] = [
-            '@type'             => 'FAQPage',
-            '@id'               => seo_prod_url('faq') . '#faqpage',
-            'name'              => 'OrderPrintex Frequently Asked Questions',
-            'url'               => seo_prod_url('faq'),
-            'mainEntity'        => $faqEntities
-        ];
+        // FAQ page removed: no separate FAQPage node (FAQs are synced per page from what is visible)
 
         $schemaDoc = [
             '@context'          => 'https://schema.org',
