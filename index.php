@@ -28,16 +28,16 @@ $featuredProducts = db_fetch_all("
     LIMIT 4
 ");
 
-// Fetch 3 latest published blog posts
+// 3 latest published blog posts for the home page (newest first)
 $latestBlogPosts = db_fetch_all("
-    SELECT p.id, p.title, p.slug, p.excerpt, p.featured_image, p.read_time, p.created_at,
-           c.name as category_name
+    SELECT p.title, p.slug, p.excerpt, p.featured_image, p.featured_image_alt, p.read_time, p.created_at,
+           c.name AS category_name
     FROM blog_posts p
     LEFT JOIN blog_categories c ON p.category_id = c.id
     WHERE p.status = 'published'
-    ORDER BY p.created_at DESC
+    ORDER BY p.created_at DESC, p.id DESC
     LIMIT 3
-");
+") ?: [];
 
 $heroHeading = get_setting('hero_heading', 'Premium DTF & UV DTF Transfers, Made in Delhi for All of India');
 $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and UV DTF transfers in bulk, with vivid colors, a soft-hand finish and strong wash durability. Trusted by apparel brands, print shops and promotional studios across India.');
@@ -845,8 +845,9 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
 </section> -->
 
 <!-- ========================================================================
-     SECTION 8: LATEST BLOG POSTS & PRINTING GUIDES
+     SECTION 8: LATEST BLOG POSTS (3 newest published posts from admin)
      ======================================================================== -->
+<?php if (!empty($latestBlogPosts)): ?>
 <section class="section section-white">
   <div class="container">
     <div class="section-header text-center reveal slide-up">
@@ -857,55 +858,31 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
       </p>
     </div>
 
-    <?php
-    $guidePosts = [
-      [
-        'category_name' => 'GARMENT & APPAREL',
-        'title' => 'DTF Printing Explained: How Direct-to-Film Transfers Work',
-        'excerpt' => 'Learn how DTF printing works, how it compares with vinyl and screen printing, and the pressing temperature and time that give the best wash durability.',
-        'alt' => 'DTF transfer printed on a dark T-shirt',
-        'featured_image' => $latestBlogPosts[0]['featured_image'] ?? 'assets/images/dtf_fabric_print.jpg',
-        'created_at' => $latestBlogPosts[0]['created_at'] ?? date('Y-m-d'),
-        'read_time' => $latestBlogPosts[0]['read_time'] ?? '5 min read',
-        'slug' => $latestBlogPosts[0]['slug'] ?? 'dtf-printing-explained'
-      ],
-      [
-        'category_name' => 'COMPARISONS',
-        'title' => 'DTF vs UV DTF: Which Transfer Should You Choose?',
-        'excerpt' => 'A simple breakdown of where each one works best: DTF for fabrics and apparel, UV DTF for mugs, bottles, glass and other hard surfaces.',
-        'alt' => 'DTF and UV DTF transfers shown side by side',
-        'featured_image' => $latestBlogPosts[1]['featured_image'] ?? 'assets/images/uv_dtf_drinkware.jpg',
-        'created_at' => $latestBlogPosts[1]['created_at'] ?? date('Y-m-d'),
-        'read_time' => $latestBlogPosts[1]['read_time'] ?? '4 min read',
-        'slug' => $latestBlogPosts[1]['slug'] ?? 'dtf-vs-uv-dtf'
-      ],
-      [
-        'category_name' => 'PRINTING GUIDES',
-        'title' => 'How to Prepare Artwork for DTF Gang Sheets',
-        'excerpt' => 'File formats, 300 DPI resolution, transparent backgrounds and spacing tips that save film and help you avoid reprints.',
-        'alt' => 'Designer arranging artwork on a DTF gang sheet',
-        'featured_image' => $latestBlogPosts[2]['featured_image'] ?? 'assets/images/custom_tshirt_apparel.jpg',
-        'created_at' => $latestBlogPosts[2]['created_at'] ?? date('Y-m-d'),
-        'read_time' => $latestBlogPosts[2]['read_time'] ?? '6 min read',
-        'slug' => $latestBlogPosts[2]['slug'] ?? 'how-to-prepare-artwork-for-dtf-gang-sheets'
-      ]
-    ];
-    ?>
-
-    <div class="home-blog-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:2rem;">
-      <?php foreach ($guidePosts as $idx => $post): ?>
+    <div class="home-blog-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 380px)); justify-content:center; gap:2rem;">
+      <?php foreach ($latestBlogPosts as $idx => $post):
+        $postImage = !empty($post['featured_image']) ? $post['featured_image'] : 'assets/images/dtf_fabric_print.jpg';
+        // Uploaded via the live admin: the file may only exist on the live server, so show it from there
+        $postImageSrc = (preg_match('#^https?://#i', $postImage) || is_file(__DIR__ . '/' . ltrim($postImage, '/')))
+            ? url($postImage)
+            : 'https://orderprintex.com/' . ltrim($postImage, '/');
+        $postAlt = !empty($post['featured_image_alt']) ? $post['featured_image_alt'] : $post['title'];
+        $postExcerpt = trim(strip_tags((string) ($post['excerpt'] ?? '')));
+      ?>
         <article class="blog-card reveal slide-up stagger-<?= $idx + 1 ?>">
-          <div style="position:relative; height:200px; overflow:hidden; background:#121212;">
-            <img src="<?= url($post['featured_image']) ?>" alt="<?= e($post['alt']) ?>" width="1200" height="896" style="width:100%; height:100%; object-fit:cover; transition:transform 0.4s ease;" loading="lazy">
+          <a href="<?= blog_url($post['slug']) ?>" style="position:relative; display:block; height:200px; overflow:hidden; background:#121212;">
+            <img src="<?= e($postImageSrc) ?>" alt="<?= e($postAlt) ?>" width="1200" height="896" style="width:100%; height:100%; object-fit:cover; transition:transform 0.4s ease;" loading="lazy"
+                 onerror="this.onerror=null;this.src='<?= url('assets/images/dtf_fabric_print.jpg') ?>';">
+            <?php if (!empty($post['category_name'])): ?>
             <span style="position:absolute; top:12px; left:12px; background:var(--bg-card); color:var(--primary-gold); border:1px solid rgba(212,175,55,0.4); font-size:0.75rem; font-weight:700; padding:4px 10px; border-radius:4px; text-transform:uppercase; letter-spacing:0.04em;">
               <?= e($post['category_name']) ?>
             </span>
-          </div>
-          
+            <?php endif; ?>
+          </a>
+
           <div style="padding:1.75rem; display:flex; flex-direction:column; flex:1;">
             <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; color:var(--slate-light); margin-bottom:0.75rem;">
               <span><?= date('M d, Y', strtotime($post['created_at'])) ?></span>
-              <span><?= e($post['read_time']) ?></span>
+              <?php if (!empty($post['read_time'])): ?><span><?= e($post['read_time']) ?></span><?php endif; ?>
             </div>
 
             <h3 style="font-size:1.15rem; line-height:1.4; margin-bottom:0.75rem; font-family:var(--font-sans); font-weight:700;">
@@ -914,11 +891,13 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
               </a>
             </h3>
 
+            <?php if ($postExcerpt !== ''): ?>
             <p style="color:var(--slate); font-size:0.88rem; line-height:1.55; margin-bottom:1.5rem; flex:1; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;">
-              <?= e($post['excerpt']) ?>
+              <?= e($postExcerpt) ?>
             </p>
+            <?php endif; ?>
 
-            <div>
+            <div style="margin-top:auto;">
               <a href="<?= blog_url($post['slug']) ?>" style="color:var(--blue); font-weight:700; font-size:0.88rem; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
                 <span>Read Full Article</span> &rarr;
               </a>
@@ -938,6 +917,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
     </div>
   </div>
 </section>
+<?php endif; ?>
 
 <!-- ========================================================================
      SECTION 9: CLOSING STUDIO CALL TO ACTION
