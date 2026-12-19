@@ -2,7 +2,7 @@
 
 > Printex has been around since 2010, a Delhi printing studio that's been churning out top quality DTF, UV DTF and custom t-shirt prints for brands, shops and businesses in Delhi. You can find us on Pankha Road - come on over and say hi.
 
-- URL: <https://demo.orderprintex.com/about>
+- URL: <https://orderprintex.com/about>
 - Updated: 2026-12-18
 
 DELHI Printing Studio • Since 2010

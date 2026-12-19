@@ -2,7 +2,7 @@
 
 > DTF transfers, screen printing, and streetwear fashion tips
 
-- URL: <https://demo.orderprintex.com/blog/category/t-shirts-apparel>
+- URL: <https://orderprintex.com/blog/category/t-shirts-apparel>
 - Updated: 2026-12-18
 
 PRINTING GUIDES & TIPS

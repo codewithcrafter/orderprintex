@@ -2,7 +2,7 @@
 
 > Get in touch with OrderPrintex: Delhi production address, direct phone, WhatsApp prepress support, Google Maps directions, and general inquiries.
 
-- URL: <https://demo.orderprintex.com/contact>
+- URL: <https://orderprintex.com/contact>
 - Updated: 2026-12-18
 
 GET IN TOUCH

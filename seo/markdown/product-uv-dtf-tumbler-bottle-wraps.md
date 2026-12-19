@@ -2,7 +2,7 @@
 
 > Get custom UV DTF Tumbler & Bottle Wraps with vibrant colours, a glossy finish, and durable adhesion. Perfect for personalised bottles and tumblers.
 
-- URL: <https://demo.orderprintex.com/product/uv-dtf-tumbler-bottle-wraps>
+- URL: <https://orderprintex.com/product/uv-dtf-tumbler-bottle-wraps>
 - Updated: 2026-12-18
 
 [Home](http://localhost/orderprintex/) › [Products](http://localhost/orderprintex/products) › [UV DTF Decals](http://localhost/orderprintex/product/category/uv-dtf-decals) › UV DTF Tumbler & Bottle Wrap

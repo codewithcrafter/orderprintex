@@ -2,7 +2,7 @@
 
 > Information on our 24-48 hour dispatch speed, express air cargo, protective tube packaging, and real-time courier tracking.
 
-- URL: <https://demo.orderprintex.com/shipping-policy>
+- URL: <https://orderprintex.com/shipping-policy>
 - Updated: 2026-12-18
 
 [Home](http://localhost/orderprintex/) /Shipping & Delivery Policy

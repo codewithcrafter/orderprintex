@@ -5,187 +5,187 @@
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 
   <url>
-    <loc>https://demo.orderprintex.com/</loc>
+    <loc>https://orderprintex.com/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/products</loc>
+    <loc>https://orderprintex.com/products</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/services</loc>
+    <loc>https://orderprintex.com/services</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/gallery</loc>
+    <loc>https://orderprintex.com/gallery</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/blog</loc>
+    <loc>https://orderprintex.com/blog</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/about</loc>
+    <loc>https://orderprintex.com/about</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/contact</loc>
+    <loc>https://orderprintex.com/contact</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/services/corporate-printing</loc>
+    <loc>https://orderprintex.com/services/corporate-printing</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/services/custom-hoodie-printing</loc>
+    <loc>https://orderprintex.com/services/custom-hoodie-printing</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/services/dtf-printing</loc>
+    <loc>https://orderprintex.com/services/dtf-printing</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/services/t-shirt-printing</loc>
+    <loc>https://orderprintex.com/services/t-shirt-printing</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/services/uv-dtf-printing</loc>
+    <loc>https://orderprintex.com/services/uv-dtf-printing</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/product/category/uv-dtf-decals</loc>
+    <loc>https://orderprintex.com/product/category/uv-dtf-decals</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/product/category/custom-stickers</loc>
+    <loc>https://orderprintex.com/product/category/custom-stickers</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/product/category/custom-stationery</loc>
+    <loc>https://orderprintex.com/product/category/custom-stationery</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/blog/category/printing-basics</loc>
+    <loc>https://orderprintex.com/blog/category/printing-basics</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/blog/category/t-shirts-apparel</loc>
+    <loc>https://orderprintex.com/blog/category/t-shirts-apparel</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/product/uv-dtf-brand-logo-sticker-567</loc>
+    <loc>https://orderprintex.com/product/uv-dtf-brand-logo-sticker-567</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/product/product-label-stickers</loc>
+    <loc>https://orderprintex.com/product/product-label-stickers</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/product/custom-dtf-gang-sheet</loc>
+    <loc>https://orderprintex.com/product/custom-dtf-gang-sheet</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/product/uv-dtf-tumbler-bottle-wraps</loc>
+    <loc>https://orderprintex.com/product/uv-dtf-tumbler-bottle-wraps</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/product/executive-welcome-hamper</loc>
+    <loc>https://orderprintex.com/product/executive-welcome-hamper</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/blog/what-is-dtf-printing-and-how-does-it-work</loc>
+    <loc>https://orderprintex.com/blog/what-is-dtf-printing-and-how-does-it-work</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/blog/dtf-vs-screen-printing-differences-benefits-applications</loc>
+    <loc>https://orderprintex.com/blog/dtf-vs-screen-printing-differences-benefits-applications</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity</loc>
+    <loc>https://orderprintex.com/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/blog/dtf-printing-technology-custom-apparel</loc>
+    <loc>https://orderprintex.com/blog/dtf-printing-technology-custom-apparel</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/blog/uv-dtf-printing-product-branding</loc>
+    <loc>https://orderprintex.com/blog/uv-dtf-printing-product-branding</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/blog/different-t-shirt-printing-techniques</loc>
+    <loc>https://orderprintex.com/blog/different-t-shirt-printing-techniques</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/privacy-policy</loc>
+    <loc>https://orderprintex.com/privacy-policy</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.50</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/terms-and-conditions</loc>
+    <loc>https://orderprintex.com/terms-and-conditions</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.50</priority>
   </url>
   <url>
-    <loc>https://demo.orderprintex.com/shipping-policy</loc>
+    <loc>https://orderprintex.com/shipping-policy</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.50</priority>

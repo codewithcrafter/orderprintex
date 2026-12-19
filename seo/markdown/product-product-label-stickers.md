@@ -2,7 +2,7 @@
 
 > Get custom Product Label Stickers with vibrant colours, clear printing, and quality adhesive. Perfect for product packaging, bottles, jars, and boxes.
 
-- URL: <https://demo.orderprintex.com/product/product-label-stickers>
+- URL: <https://orderprintex.com/product/product-label-stickers>
 - Updated: 2026-12-18
 
 [Home](http://localhost/orderprintex/) › [Products](http://localhost/orderprintex/products) › [Custom Stickers](http://localhost/orderprintex/product/category/custom-stickers) › Product Label Stickers

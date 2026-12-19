@@ -2,7 +2,7 @@
 
 > Holographic, die-cut, and vinyl labels
 
-- URL: <https://demo.orderprintex.com/product/category/custom-stickers>
+- URL: <https://orderprintex.com/product/category/custom-stickers>
 - Updated: 2026-12-18
 
 Custom Stickers

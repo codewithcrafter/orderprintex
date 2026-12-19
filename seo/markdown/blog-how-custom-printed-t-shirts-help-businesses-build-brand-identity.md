@@ -2,7 +2,7 @@
 
 > Discover how custom printed T-shirts for business shape brand identity, build customer recall, and unite teams. Complete guide by Printex Delhi.
 
-- URL: <https://demo.orderprintex.com/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity>
+- URL: <https://orderprintex.com/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity>
 - Updated: 2026-12-18
 
 [Home](http://localhost/orderprintex/) / [Blog](http://localhost/orderprintex/blog) / [T-Shirts & Apparel](http://localhost/orderprintex/blog/category/t-shirts-apparel)

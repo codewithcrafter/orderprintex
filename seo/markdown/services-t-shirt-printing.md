@@ -2,7 +2,7 @@
 
 > We take your brand from concept to production, printing vibrant high-density graphics onto those comfy 180-240 GSM bio-washed combed cotton tees with the perfect oversized fit, or the sleek athletic wear polyester.
 
-- URL: <https://demo.orderprintex.com/services/t-shirt-printing>
+- URL: <https://orderprintex.com/services/t-shirt-printing>
 - Updated: 2026-12-18
 
 Apparel Production & Merchandise - Made to Order

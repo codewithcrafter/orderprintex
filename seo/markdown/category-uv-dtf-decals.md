@@ -2,7 +2,7 @@
 
 > Scratchproof 3D embossed decals for hard surfaces
 
-- URL: <https://demo.orderprintex.com/product/category/uv-dtf-decals>
+- URL: <https://orderprintex.com/product/category/uv-dtf-decals>
 - Updated: 2026-12-18
 
 UV DTF Decals

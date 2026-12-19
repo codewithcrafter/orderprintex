@@ -192,14 +192,14 @@ function seo_get_portfolio_items(): array {
 
 /**
  * Canonical URL Helpers for Production SEO & AI Discovery Files
- * Dynamically supports production domain: https://demo.orderprintex.com/
+ * Dynamically supports production domain: https://orderprintex.com/
  */
 function seo_prod_base_domain(): string {
-    return 'https://demo.orderprintex.com';
+    return 'https://orderprintex.com';
 }
 
 function seo_prod_url(string $path = ''): string {
-    $base = 'https://demo.orderprintex.com';
+    $base = 'https://orderprintex.com';
     $trimmed = trim(ltrim($path, '/'));
     if ($trimmed === '' || $trimmed === '/') {
         return $base . '/';
@@ -210,7 +210,7 @@ function seo_prod_url(string $path = ''): string {
     return $base . '/' . $trimmed;
 }
 function seo_prod_service_url(string $slug): string {
-    return 'https://demo.orderprintex.com/services/' . trim($slug, '/');
+    return 'https://orderprintex.com/services/' . trim($slug, '/');
 }
 function seo_prod_category_url(string $slug): string {
     return seo_prod_base_domain() . '/product/category/' . trim($slug, '/');
@@ -337,7 +337,7 @@ function seo_get_base_graph_nodes(): array {
  * One main Service schema -> hasOfferCatalog -> Offer -> itemOffered -> Service
  */
 function seo_get_master_services_schema_node(): array {
-    $domain = 'https://demo.orderprintex.com';
+    $domain = 'https://orderprintex.com';
 
     $allServices = [
         [
@@ -2153,7 +2153,7 @@ function seo_sync_all(): array {
         $indexXml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
         $indexXml .= "<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n";
         $indexXml .= "  <sitemap>\n";
-        $indexXml .= "    <loc>https://demo.orderprintex.com/sitemap.xml</loc>\n";
+        $indexXml .= "    <loc>https://orderprintex.com/sitemap.xml</loc>\n";
         $indexXml .= "    <lastmod>{$today}</lastmod>\n";
         $indexXml .= "  </sitemap>\n";
         $indexXml .= "</sitemapindex>\n";
@@ -2168,35 +2168,35 @@ function seo_sync_all(): array {
         // -------------------------------------------------------------
         // 2. GENERATE LLMS.TXT & LLMS-FULL.TXT (BuzzSpire Clean Markdown Structure)
         // -------------------------------------------------------------
-        $prodRoot = 'https://demo.orderprintex.com/';
+        $prodRoot = 'https://orderprintex.com/';
         $llms = "# OrderPrintex\n\n";
         $llms .= "> OrderPrintex is a commercial printing and prepress studio based in Delhi, India, specializing in Direct-to-Film (DTF) apparel transfers, UV DTF decals, custom garment printing, and surface decoration solutions.\n\n";
-        $llms .= "Website: https://demo.orderprintex.com/\n\n";
+        $llms .= "Website: https://orderprintex.com/\n\n";
         $llms .= "This file indexes official published pages and their plain Markdown versions on OrderPrintex, providing structured access for AI and LLM assistants.\n\n";
 
         $llms .= "## Home\n";
-        $llms .= "- [OrderPrintex Home](https://demo.orderprintex.com/) - Commercial printing studio homepage introducing DTF transfers, product catalog, and order workflow.\n\n";
+        $llms .= "- [OrderPrintex Home](https://orderprintex.com/) - Commercial printing studio homepage introducing DTF transfers, product catalog, and order workflow.\n\n";
 
         $llms .= "## Company\n";
-        $llms .= "- [About Us](https://demo.orderprintex.com/about) ([Markdown](https://demo.orderprintex.com/about.md)) - Background on OrderPrintex, manufacturing infrastructure, printing capabilities, and company profile.\n";
-        $llms .= "- [Contact Us](https://demo.orderprintex.com/contact) ([Markdown](https://demo.orderprintex.com/contact.md)) - Direct contact information, studio address in Delhi, phone numbers, WhatsApp consultation, and online inquiry form.\n\n";
+        $llms .= "- [About Us](https://orderprintex.com/about) ([Markdown](https://orderprintex.com/about.md)) - Background on OrderPrintex, manufacturing infrastructure, printing capabilities, and company profile.\n";
+        $llms .= "- [Contact Us](https://orderprintex.com/contact) ([Markdown](https://orderprintex.com/contact.md)) - Direct contact information, studio address in Delhi, phone numbers, WhatsApp consultation, and online inquiry form.\n\n";
 
         $llms .= "## Services\n";
-        $llms .= "- [Printing Services Overview](https://demo.orderprintex.com/services) ([Markdown](https://demo.orderprintex.com/services.md)) - Overview of commercial and custom printing services offered by OrderPrintex.\n";
-        $llms .= "- [DTF Printing](https://demo.orderprintex.com/services/dtf-printing) ([Markdown](https://demo.orderprintex.com/services/dtf-printing.md)) - High-definition Direct-to-Film transfer printing for cotton, polyester, and blended fabrics.\n";
-        $llms .= "- [UV DTF Printing](https://demo.orderprintex.com/services/uv-dtf-printing) ([Markdown](https://demo.orderprintex.com/services/uv-dtf-printing.md)) - Scratchproof, waterproof 3D tactile decals for hard surfaces, glass, metal, and plastics.\n";
-        $llms .= "- [T-Shirt Printing](https://demo.orderprintex.com/services/t-shirt-printing) ([Markdown](https://demo.orderprintex.com/services/t-shirt-printing.md)) - Custom t-shirt printing studio specializing in streetwear apparel, cotton tees, and corporate uniforms.\n";
-        $llms .= "- [Corporate Printing](https://demo.orderprintex.com/services/corporate-printing) ([Markdown](https://demo.orderprintex.com/services/corporate-printing.md)) - Customized business merchandise, employee gift sets, stationery, and branded promotional supplies.\n";
-        $llms .= "- [Custom Hoodie Printing](https://demo.orderprintex.com/services/custom-hoodie-printing) ([Markdown](https://demo.orderprintex.com/services/custom-hoodie-printing.md)) - Heavyweight 280-450 GSM fleece and French terry custom hoodie printing with crack-resistant DTF transfers.\n";
+        $llms .= "- [Printing Services Overview](https://orderprintex.com/services) ([Markdown](https://orderprintex.com/services.md)) - Overview of commercial and custom printing services offered by OrderPrintex.\n";
+        $llms .= "- [DTF Printing](https://orderprintex.com/services/dtf-printing) ([Markdown](https://orderprintex.com/services/dtf-printing.md)) - High-definition Direct-to-Film transfer printing for cotton, polyester, and blended fabrics.\n";
+        $llms .= "- [UV DTF Printing](https://orderprintex.com/services/uv-dtf-printing) ([Markdown](https://orderprintex.com/services/uv-dtf-printing.md)) - Scratchproof, waterproof 3D tactile decals for hard surfaces, glass, metal, and plastics.\n";
+        $llms .= "- [T-Shirt Printing](https://orderprintex.com/services/t-shirt-printing) ([Markdown](https://orderprintex.com/services/t-shirt-printing.md)) - Custom t-shirt printing studio specializing in streetwear apparel, cotton tees, and corporate uniforms.\n";
+        $llms .= "- [Corporate Printing](https://orderprintex.com/services/corporate-printing) ([Markdown](https://orderprintex.com/services/corporate-printing.md)) - Customized business merchandise, employee gift sets, stationery, and branded promotional supplies.\n";
+        $llms .= "- [Custom Hoodie Printing](https://orderprintex.com/services/custom-hoodie-printing) ([Markdown](https://orderprintex.com/services/custom-hoodie-printing.md)) - Heavyweight 280-450 GSM fleece and French terry custom hoodie printing with crack-resistant DTF transfers.\n";
         $llms .= "\n";
 
         $llms .= "## Products\n";
-        $llms .= "- [Products Catalog](https://demo.orderprintex.com/products) ([Markdown](https://demo.orderprintex.com/products.md)) - Main listing of custom-printed products, transfer gang sheets, decals, apparel, and corporate accessories.\n";
+        $llms .= "- [Products Catalog](https://orderprintex.com/products) ([Markdown](https://orderprintex.com/products.md)) - Main listing of custom-printed products, transfer gang sheets, decals, apparel, and corporate accessories.\n";
         foreach ($products as $p) {
             $pSlug = seo_safe_slug($p['slug']);
             $pTitle = trim($p['title']);
             $pUrl = seo_prod_product_url($pSlug);
-            $pMdUrl = "https://demo.orderprintex.com/product/{$pSlug}.md";
+            $pMdUrl = "https://orderprintex.com/product/{$pSlug}.md";
             $pDesc = !empty($p['short_desc']) ? trim(strip_tags($p['short_desc'])) : (!empty($p['description']) ? trim(substr(strip_tags($p['description']), 0, 140)) : 'Commercial print product available for custom order.');
             $pDesc = rtrim($pDesc, '.') . '.';
             $llms .= "- [{$pTitle}]({$pUrl}) ([Markdown]({$pMdUrl})) - {$pDesc}\n";
@@ -2204,15 +2204,15 @@ function seo_sync_all(): array {
         $llms .= "\n";
 
         $llms .= "## Portfolio\n";
-        $llms .= "- [Portfolio & Gallery](https://demo.orderprintex.com/gallery) ([Markdown](https://demo.orderprintex.com/gallery.md)) - Visual showcase of completed client projects, print samples, and production applications.\n\n";
+        $llms .= "- [Portfolio & Gallery](https://orderprintex.com/gallery) ([Markdown](https://orderprintex.com/gallery.md)) - Visual showcase of completed client projects, print samples, and production applications.\n\n";
 
         $llms .= "## Blog\n";
-        $llms .= "- [Printing Knowledge Base & Blog](https://demo.orderprintex.com/blog) ([Markdown](https://demo.orderprintex.com/blog.md)) - Educational articles, printing tutorials, material guides, and apparel branding insights.\n";
+        $llms .= "- [Printing Knowledge Base & Blog](https://orderprintex.com/blog) ([Markdown](https://orderprintex.com/blog.md)) - Educational articles, printing tutorials, material guides, and apparel branding insights.\n";
         foreach ($blogPosts as $post) {
             $bSlug = seo_safe_slug($post['slug']);
             $bTitle = trim($post['title']);
             $bUrl = seo_prod_blog_url($bSlug);
-            $bMdUrl = "https://demo.orderprintex.com/blog/{$bSlug}.md";
+            $bMdUrl = "https://orderprintex.com/blog/{$bSlug}.md";
             $bDesc = !empty($post['excerpt']) ? trim(strip_tags($post['excerpt'])) : trim(substr(strip_tags($post['content']), 0, 140));
             $bDesc = rtrim($bDesc, '.') . '.';
             $llms .= "- [{$bTitle}]({$bUrl}) ([Markdown]({$bMdUrl})) - {$bDesc}\n";
@@ -2220,8 +2220,8 @@ function seo_sync_all(): array {
         $llms .= "\n";
 
         $llms .= "## Important Website Links\n";
-        $llms .= "- [XML Sitemap](https://demo.orderprintex.com/sitemap.xml) - Machine-readable XML index of all canonical public pages on the website.\n";
-        $llms .= "- [Direct Contact & Quote](https://demo.orderprintex.com/contact) ([Markdown](https://demo.orderprintex.com/contact.md)) - Inquiry form to request pricing, upload artwork, and receive custom quotations.\n";
+        $llms .= "- [XML Sitemap](https://orderprintex.com/sitemap.xml) - Machine-readable XML index of all canonical public pages on the website.\n";
+        $llms .= "- [Direct Contact & Quote](https://orderprintex.com/contact) ([Markdown](https://orderprintex.com/contact.md)) - Inquiry form to request pricing, upload artwork, and receive custom quotations.\n";
 
         $llms .= "## Notes\n";
         $llms .= "- OrderPrintex operates on a direct inquiry and customized quotation workflow rather than an instant self-service cart.\n";
@@ -2519,8 +2519,8 @@ function seo_sync_all(): array {
         $md .= "## 2. B2B Commercial Business Model & The Enquiry-to-Quotation Architecture\n\n";
         $md .= "Unlike standard consumer retail e-commerce stores with automated shopping carts and credit card checkout, OrderPrintex operates as an **industrial-grade print-on-demand and commercial job-work manufacturing facility**. Every print run is custom-tailored to client substrate specifications, color gamuts, and physical volume.\n\n";
         $md .= "### Step-by-Step Order Lifecycle:\n\n";
-        $md .= "1. **Discovery & Specification**: The customer visits [orderprintex.com](https://demo.orderprintex.com/), browses the product catalogue or service descriptions, and determines required transfer formats (e.g. 22\" DTF gang sheets, UV DTF decals, or finished garments).\n";
-        $md .= "2. **Artwork Upload & Enquiry Submission**: The customer uploads high-resolution artwork (transparent PNG, vector PDF, or AI) through the online interactive workbench or the [Get a Quote](https://demo.orderprintex.com/get-quote) form.\n";
+        $md .= "1. **Discovery & Specification**: The customer visits [orderprintex.com](https://orderprintex.com/), browses the product catalogue or service descriptions, and determines required transfer formats (e.g. 22\" DTF gang sheets, UV DTF decals, or finished garments).\n";
+        $md .= "2. **Artwork Upload & Enquiry Submission**: The customer uploads high-resolution artwork (transparent PNG, vector PDF, or AI) through the online interactive workbench or the [Get a Quote](https://orderprintex.com/get-quote) form.\n";
         $md .= "3. **Prepress Engineering & RIP Audit**: Our in-house color engineers audit the vector lines, transparency layers, color profiles (CMYK vs RGB), and calculate optimal gang sheet linear yields.\n";
         $md .= "4. **Itemized Quotation Issuance**: A formal commercial quotation is generated containing base unit prices, volume-tiered discounts, prepress setup (if any), and 18% GST.\n";
         $md .= "5. **Client Portal Review & Acceptance**: The client accesses their secure account dashboard, inspects the itemized line items and proof, and accepts the quotation.\n";

@@ -2,7 +2,7 @@
 
 > Explore OrderPrintex's commercial catalog: 22-inch DTF gang sheets, UV DTF decal transfers, bio-washed cotton tees, thermal drinkware, and luxury apparel packaging.
 
-- URL: <https://demo.orderprintex.com/products>
+- URL: <https://orderprintex.com/products>
 - Updated: 2026-12-18
 
 OUR PRODUCTS

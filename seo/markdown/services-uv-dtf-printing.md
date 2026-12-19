@@ -2,7 +2,7 @@
 
 > Instant transfer stickers with a 3d embossed tactile finish - they stick to glass, acrylic, stainless steel, wood and plastic like glue and don't need a heat press.
 
-- URL: <https://demo.orderprintex.com/services/uv-dtf-printing>
+- URL: <https://orderprintex.com/services/uv-dtf-printing>
 - Updated: 2026-12-18
 
 Hard-Surface Decal Innovation

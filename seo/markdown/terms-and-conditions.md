@@ -2,7 +2,7 @@
 
 > Review the official terms of service, payment milestones, prepress proofs, and delivery guidelines for OrderPrintex.
 
-- URL: <https://demo.orderprintex.com/terms-and-conditions>
+- URL: <https://orderprintex.com/terms-and-conditions>
 - Updated: 2026-12-18
 
 [Home](http://localhost/orderprintex/) /Terms & Conditions

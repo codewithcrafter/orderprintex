@@ -34,8 +34,8 @@ Unlike standard consumer retail e-commerce stores with automated shopping carts 
 
 ### Step-by-Step Order Lifecycle:
 
-1. **Discovery & Specification**: The customer visits [orderprintex.com](https://demo.orderprintex.com/), browses the product catalogue or service descriptions, and determines required transfer formats (e.g. 22" DTF gang sheets, UV DTF decals, or finished garments).
-2. **Artwork Upload & Enquiry Submission**: The customer uploads high-resolution artwork (transparent PNG, vector PDF, or AI) through the online interactive workbench or the [Get a Quote](https://demo.orderprintex.com/get-quote) form.
+1. **Discovery & Specification**: The customer visits [orderprintex.com](https://orderprintex.com/), browses the product catalogue or service descriptions, and determines required transfer formats (e.g. 22" DTF gang sheets, UV DTF decals, or finished garments).
+2. **Artwork Upload & Enquiry Submission**: The customer uploads high-resolution artwork (transparent PNG, vector PDF, or AI) through the online interactive workbench or the [Get a Quote](https://orderprintex.com/get-quote) form.
 3. **Prepress Engineering & RIP Audit**: Our in-house color engineers audit the vector lines, transparency layers, color profiles (CMYK vs RGB), and calculate optimal gang sheet linear yields.
 4. **Itemized Quotation Issuance**: A formal commercial quotation is generated containing base unit prices, volume-tiered discounts, prepress setup (if any), and 18% GST.
 5. **Client Portal Review & Acceptance**: The client accesses their secure account dashboard, inspects the itemized line items and proof, and accepts the quotation.
@@ -70,30 +70,30 @@ Unlike standard consumer retail e-commerce stores with automated shopping carts 
 
 ## 4. Commercial Printing Services Directory
 
-### [1.DTF Printing in Delhi](https://demo.orderprintex.com/services/dtf-printing)
+### [1.DTF Printing in Delhi](https://orderprintex.com/services/dtf-printing)
 
-- **Canonical URL**: <https://demo.orderprintex.com/services/dtf-printing>
+- **Canonical URL**: <https://orderprintex.com/services/dtf-printing>
 - **Overview**: High-definition industrial printing service.
 - **Turnaround & Dispatch**: 24-48 hours standard. Express same-day production available on pre-approved artwork.
 - **Substrate Compatibility**: 100% Cotton, Poly-Blends, Canvas, Denim, Leather, Stainless Steel, Glass, Acrylic, Ceramics, and Rigid Paperboard.
 
-### [2. UV DTF Printing - A Popular Choice](https://demo.orderprintex.com/services/uv-dtf-printing)
+### [2. UV DTF Printing - A Popular Choice](https://orderprintex.com/services/uv-dtf-printing)
 
-- **Canonical URL**: <https://demo.orderprintex.com/services/uv-dtf-printing>
+- **Canonical URL**: <https://orderprintex.com/services/uv-dtf-printing>
 - **Overview**: High-definition industrial printing service.
 - **Turnaround & Dispatch**: 24-48 hours standard. Express same-day production available on pre-approved artwork.
 - **Substrate Compatibility**: 100% Cotton, Poly-Blends, Canvas, Denim, Leather, Stainless Steel, Glass, Acrylic, Ceramics, and Rigid Paperboard.
 
-### [Delhi's Custom T-Shirt Printing Studio - Where Art Meets Fabric](https://demo.orderprintex.com/services/t-shirt-printing)
+### [Delhi's Custom T-Shirt Printing Studio - Where Art Meets Fabric](https://orderprintex.com/services/t-shirt-printing)
 
-- **Canonical URL**: <https://demo.orderprintex.com/services/t-shirt-printing>
+- **Canonical URL**: <https://orderprintex.com/services/t-shirt-printing>
 - **Overview**: High-definition industrial printing service.
 - **Turnaround & Dispatch**: 24-48 hours standard. Express same-day production available on pre-approved artwork.
 - **Substrate Compatibility**: 100% Cotton, Poly-Blends, Canvas, Denim, Leather, Stainless Steel, Glass, Acrylic, Ceramics, and Rigid Paperboard.
 
-### [4. Corporate Printing Services for Businesses](https://demo.orderprintex.com/services/corporate-printing)
+### [4. Corporate Printing Services for Businesses](https://orderprintex.com/services/corporate-printing)
 
-- **Canonical URL**: <https://demo.orderprintex.com/services/corporate-printing>
+- **Canonical URL**: <https://orderprintex.com/services/corporate-printing>
 - **Overview**: High-definition industrial printing service.
 - **Turnaround & Dispatch**: 24-48 hours standard. Express same-day production available on pre-approved artwork.
 - **Substrate Compatibility**: 100% Cotton, Poly-Blends, Canvas, Denim, Leather, Stainless Steel, Glass, Acrylic, Ceramics, and Rigid Paperboard.
@@ -102,9 +102,9 @@ Unlike standard consumer retail e-commerce stores with automated shopping carts 
 
 ### Category: UV DTF Decals
 
-#### [UV DTF Brand Logo Stickers](https://demo.orderprintex.com/product/uv-dtf-brand-logo-sticker-567)
+#### [UV DTF Brand Logo Stickers](https://orderprintex.com/product/uv-dtf-brand-logo-sticker-567)
 
-- **Direct URL**: <https://demo.orderprintex.com/product/uv-dtf-brand-logo-sticker-567>
+- **Direct URL**: <https://orderprintex.com/product/uv-dtf-brand-logo-sticker-567>
 - **SKU**: `UV-001-31`
 - **Base Pricing**: ₹699.00 (/ Unit)
 - **Minimum Order Quantity (MOQ)**: 1
@@ -116,9 +116,9 @@ Unlike standard consumer retail e-commerce stores with automated shopping carts 
   - Printing: UV-cured CMYK + White Ink.
   - Application: Cold transfer, no heat required.  Surface: Glass, metal, acrylic, plastic, and other smooth surfaces.
 
-#### [Custom DTF Gang Sheet](https://demo.orderprintex.com/product/custom-dtf-gang-sheet)
+#### [Custom DTF Gang Sheet](https://orderprintex.com/product/custom-dtf-gang-sheet)
 
-- **Direct URL**: <https://demo.orderprintex.com/product/custom-dtf-gang-sheet>
+- **Direct URL**: <https://orderprintex.com/product/custom-dtf-gang-sheet>
 - **SKU**: `SDBBHW`
 - **Base Pricing**: ₹699.00 (/ sheet)
 - **Minimum Order Quantity (MOQ)**: 1
@@ -132,9 +132,9 @@ Unlike standard consumer retail e-commerce stores with automated shopping carts 
   - Application: Heat press transfer.
   - Compatible Fabrics: Cotton, polyester, and blended fabrics.
 
-#### [UV DTF Tumbler & Bottle Wrap](https://demo.orderprintex.com/product/uv-dtf-tumbler-bottle-wraps)
+#### [UV DTF Tumbler & Bottle Wrap](https://orderprintex.com/product/uv-dtf-tumbler-bottle-wraps)
 
-- **Direct URL**: <https://demo.orderprintex.com/product/uv-dtf-tumbler-bottle-wraps>
+- **Direct URL**: <https://orderprintex.com/product/uv-dtf-tumbler-bottle-wraps>
 - **SKU**: `UV-001`
 - **Base Pricing**: Custom Quoted (/ sheet)
 - **Minimum Order Quantity (MOQ)**: 1
@@ -149,9 +149,9 @@ Unlike standard consumer retail e-commerce stores with automated shopping carts 
 
 ### Category: Custom Stickers
 
-#### [Product Label Stickers](https://demo.orderprintex.com/product/product-label-stickers)
+#### [Product Label Stickers](https://orderprintex.com/product/product-label-stickers)
 
-- **Direct URL**: <https://demo.orderprintex.com/product/product-label-stickers>
+- **Direct URL**: <https://orderprintex.com/product/product-label-stickers>
 - **SKU**: `PL-01`
 - **Base Pricing**: Custom Quoted (/ Unit)
 - **Minimum Order Quantity (MOQ)**: 1
@@ -162,9 +162,9 @@ Unlike standard consumer retail e-commerce stores with automated shopping carts 
 
 ### Category: Custom Stationery
 
-#### [Corporate Welcome Gift Kit](https://demo.orderprintex.com/product/executive-welcome-hamper)
+#### [Corporate Welcome Gift Kit](https://orderprintex.com/product/executive-welcome-hamper)
 
-- **Direct URL**: <https://demo.orderprintex.com/product/executive-welcome-hamper>
+- **Direct URL**: <https://orderprintex.com/product/executive-welcome-hamper>
 - **SKU**: `HMP-001`
 - **Base Pricing**: Custom Quoted (/ kit)
 - **Minimum Order Quantity (MOQ)**: 1
@@ -189,50 +189,50 @@ To guarantee press-ready color precision and crisp edges, all customer files mus
 Our studio portfolio showcases genuine commercial production runs and demonstration specimens manufactured at our New Delhi studio:
 
 ### Detailed DTF Print on a Dark T-Shirt (DTF)
-- **Image Asset**: <https://demo.orderprintex.com/assets/images/dtf_fabric_print.jpg>
+- **Image Asset**: <https://orderprintex.com/assets/images/dtf_fabric_print.jpg>
 - **Technical Summary**: A DTF transfer with smooth color blends, a bright white base and a soft, stretchy feel that doesn’t turn stiff.
 
 ### UV DTF Decals on Glass & Tumbler Curved Surfaces (UV_DTF)
-- **Image Asset**: <https://demo.orderprintex.com/assets/images/uv_dtf_drinkware.jpg>
+- **Image Asset**: <https://orderprintex.com/assets/images/uv_dtf_drinkware.jpg>
 - **Technical Summary**: Industrial-adhesion 3D tactile UV DTF stickers applied seamlessly onto curved stainless steel bottles and glassware with spot gloss varnish.
 
 ### Heavyweight 240 GSM Streetwear Graphic Tee (TSHIRT)
-- **Image Asset**: <https://demo.orderprintex.com/assets/images/streetwear_tee.jpg>
+- **Image Asset**: <https://orderprintex.com/assets/images/streetwear_tee.jpg>
 - **Technical Summary**: Vintage washed boxy drop-shoulder t-shirt with photographic DTF chest graphic, double-needle stitched seams, and tight retail ribbing.
 
 ### Custom Die-Cut & Holographic Decal Collection (STICKERS)
-- **Image Asset**: <https://demo.orderprintex.com/assets/images/custom_stickers.jpg>
+- **Image Asset**: <https://orderprintex.com/assets/images/custom_stickers.jpg>
 - **Technical Summary**: Multi-surface peel-and-stick vinyl decals with embossed gloss spot varnish, iridescent light reflection, and permanent acrylic bond.
 
 ## 8. Industry Knowledge Base & Educational Guides
 
-### [What Is DTF Printing and How Does It Work?](https://demo.orderprintex.com/blog/what-is-dtf-printing-and-how-does-it-work)
-- **Canonical Route**: <https://demo.orderprintex.com/blog/what-is-dtf-printing-and-how-does-it-work>
+### [What Is DTF Printing and How Does It Work?](https://orderprintex.com/blog/what-is-dtf-printing-and-how-does-it-work)
+- **Canonical Route**: <https://orderprintex.com/blog/what-is-dtf-printing-and-how-does-it-work>
 - **Editorial Author**: Akhil Aggarwal | **Reading Time**: 10 min read
 - **Synopsis**: Understand what DTF printing is, how it works, the steps involved, and why it is a popular method for creating vibrant, long-lasting designs on different types of fabrics.
 
-### [DTF vs Screen Printing: Understanding the Differences, Benefits and Applications](https://demo.orderprintex.com/blog/dtf-vs-screen-printing-differences-benefits-applications)
-- **Canonical Route**: <https://demo.orderprintex.com/blog/dtf-vs-screen-printing-differences-benefits-applications>
+### [DTF vs Screen Printing: Understanding the Differences, Benefits and Applications](https://orderprintex.com/blog/dtf-vs-screen-printing-differences-benefits-applications)
+- **Canonical Route**: <https://orderprintex.com/blog/dtf-vs-screen-printing-differences-benefits-applications>
 - **Editorial Author**: Printex Team | **Reading Time**: 6 min read
 - **Synopsis**: Sooner or later, everyone who orders custom T-shirts runs into the same question: DTF vs screen printing, which one should I go for? Both methods can give you a sharp, good-looking print, but they work very differently, cost differently and suit different kinds of orders.
 
-### [How Custom Printed T-Shirts Help Businesses Build Brand Identity](https://demo.orderprintex.com/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity)
-- **Canonical Route**: <https://demo.orderprintex.com/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity>
+### [How Custom Printed T-Shirts Help Businesses Build Brand Identity](https://orderprintex.com/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity)
+- **Canonical Route**: <https://orderprintex.com/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity>
 - **Editorial Author**: By Printex | **Reading Time**: 5 min read
 - **Synopsis**: Walk into a busy café, an exhibition stall or a corporate office and notice what you remember afterwards. It is rarely the brochure on the counter. It is the person wearing the logo. Custom printed T-shirts for business turn everyday clothing into a small billboard that people see, remember and talk about.
 
-### [How DTF Printing Technology Is Transforming the Custom Apparel Industry](https://demo.orderprintex.com/blog/dtf-printing-technology-custom-apparel)
-- **Canonical Route**: <https://demo.orderprintex.com/blog/dtf-printing-technology-custom-apparel>
+### [How DTF Printing Technology Is Transforming the Custom Apparel Industry](https://orderprintex.com/blog/dtf-printing-technology-custom-apparel)
+- **Canonical Route**: <https://orderprintex.com/blog/dtf-printing-technology-custom-apparel>
 - **Editorial Author**: OrderPrintex Editorial Team | **Reading Time**: 6 min read
 - **Synopsis**: Ask anyone who has tried to start a small clothing brand a few years back, and you will hear the same story. The designs were ready, the idea was solid, but the printing costs ate everything. Screen printing wanted big quantities, and most other options either looked dull or washed out after a few cycles.
 
-### [UV DTF Printing: How It Works and Its Applications in Product Branding](https://demo.orderprintex.com/blog/uv-dtf-printing-product-branding)
-- **Canonical Route**: <https://demo.orderprintex.com/blog/uv-dtf-printing-product-branding>
+### [UV DTF Printing: How It Works and Its Applications in Product Branding](https://orderprintex.com/blog/uv-dtf-printing-product-branding)
+- **Canonical Route**: <https://orderprintex.com/blog/uv-dtf-printing-product-branding>
 - **Editorial Author**: OrderPrintex Editorial Team | **Reading Time**: 5 min read
 - **Synopsis**: Pick up a premium-looking water bottle or a café mug these days and run your thumb over the logo. Chances are it feels slightly raised, glossy, and almost moulded into the surface. Most people assume that kind of finish needs expensive manufacturing. In reality, it is often UV DTF printing, a method that has quietly changed how small and mid-sized brands put their name on products.
 
-### [Different T-Shirt Printing Techniques: A Complete Guide for Businesses](https://demo.orderprintex.com/blog/different-t-shirt-printing-techniques)
-- **Canonical Route**: <https://demo.orderprintex.com/blog/different-t-shirt-printing-techniques>
+### [Different T-Shirt Printing Techniques: A Complete Guide for Businesses](https://orderprintex.com/blog/different-t-shirt-printing-techniques)
+- **Canonical Route**: <https://orderprintex.com/blog/different-t-shirt-printing-techniques>
 - **Editorial Author**: By Printex | **Reading Time**: 8 min read
 - **Synopsis**: If you run a business, sooner or later you will need printed T-shirts. Maybe it is a uniform for your staff, merchandise for a launch, gifts for a corporate event, or a small clothing line of your own. And the moment you start asking for quotes, you run into a confusing list: screen printing, DTF, DTG, heat transfer, sublimation, vinyl, embroidery. Every printer swears by a different one, which makes choosing between T-shirt printing techniques harder than it should be.
 
@@ -328,35 +328,35 @@ Standard production for approved DTF gang sheets and UV DTF decals is typically 
 
 | Public Canonical URL | Category | Change Frequency | Priority |
 | :--- | :--- | :--- | :--- |
-| <https://demo.orderprintex.com/> | Core Landing | daily | 1.0 |
-| <https://demo.orderprintex.com/products> | Core Landing | daily | 0.95 |
-| <https://demo.orderprintex.com/services> | Core Landing | weekly | 0.95 |
-| <https://demo.orderprintex.com/gallery> | Core Landing | weekly | 0.85 |
-| <https://demo.orderprintex.com/blog> | Knowledge Base | daily | 0.90 |
-| <https://demo.orderprintex.com/about> | Core Landing | monthly | 0.85 |
-| <https://demo.orderprintex.com/contact> | Core Landing | monthly | 0.80 |
-| <https://demo.orderprintex.com/services/corporate-printing> | Printing Service | weekly | 0.90 |
-| <https://demo.orderprintex.com/services/custom-hoodie-printing> | Printing Service | weekly | 0.90 |
-| <https://demo.orderprintex.com/services/dtf-printing> | Printing Service | weekly | 0.90 |
-| <https://demo.orderprintex.com/services/t-shirt-printing> | Printing Service | weekly | 0.90 |
-| <https://demo.orderprintex.com/services/uv-dtf-printing> | Printing Service | weekly | 0.90 |
-| <https://demo.orderprintex.com/product/category/uv-dtf-decals> | Product Category | weekly | 0.85 |
-| <https://demo.orderprintex.com/product/category/custom-stickers> | Product Category | weekly | 0.85 |
-| <https://demo.orderprintex.com/product/category/custom-stationery> | Product Category | weekly | 0.85 |
-| <https://demo.orderprintex.com/blog/category/printing-basics> | Knowledge Base | weekly | 0.85 |
-| <https://demo.orderprintex.com/blog/category/t-shirts-apparel> | Knowledge Base | weekly | 0.85 |
-| <https://demo.orderprintex.com/product/uv-dtf-brand-logo-sticker-567> | Product Details | weekly | 0.85 |
-| <https://demo.orderprintex.com/product/product-label-stickers> | Product Details | weekly | 0.85 |
-| <https://demo.orderprintex.com/product/custom-dtf-gang-sheet> | Product Details | weekly | 0.85 |
-| <https://demo.orderprintex.com/product/uv-dtf-tumbler-bottle-wraps> | Product Details | weekly | 0.85 |
-| <https://demo.orderprintex.com/product/executive-welcome-hamper> | Product Details | weekly | 0.85 |
-| <https://demo.orderprintex.com/blog/what-is-dtf-printing-and-how-does-it-work> | Knowledge Base | monthly | 0.80 |
-| <https://demo.orderprintex.com/blog/dtf-vs-screen-printing-differences-benefits-applications> | Knowledge Base | monthly | 0.80 |
-| <https://demo.orderprintex.com/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity> | Knowledge Base | monthly | 0.80 |
-| <https://demo.orderprintex.com/blog/dtf-printing-technology-custom-apparel> | Knowledge Base | monthly | 0.80 |
-| <https://demo.orderprintex.com/blog/uv-dtf-printing-product-branding> | Knowledge Base | monthly | 0.80 |
-| <https://demo.orderprintex.com/blog/different-t-shirt-printing-techniques> | Knowledge Base | monthly | 0.80 |
-| <https://demo.orderprintex.com/privacy-policy> | Legal & Terms | monthly | 0.50 |
-| <https://demo.orderprintex.com/terms-and-conditions> | Core Landing | monthly | 0.50 |
-| <https://demo.orderprintex.com/shipping-policy> | Legal & Terms | monthly | 0.50 |
+| <https://orderprintex.com/> | Core Landing | daily | 1.0 |
+| <https://orderprintex.com/products> | Core Landing | daily | 0.95 |
+| <https://orderprintex.com/services> | Core Landing | weekly | 0.95 |
+| <https://orderprintex.com/gallery> | Core Landing | weekly | 0.85 |
+| <https://orderprintex.com/blog> | Knowledge Base | daily | 0.90 |
+| <https://orderprintex.com/about> | Core Landing | monthly | 0.85 |
+| <https://orderprintex.com/contact> | Core Landing | monthly | 0.80 |
+| <https://orderprintex.com/services/corporate-printing> | Printing Service | weekly | 0.90 |
+| <https://orderprintex.com/services/custom-hoodie-printing> | Printing Service | weekly | 0.90 |
+| <https://orderprintex.com/services/dtf-printing> | Printing Service | weekly | 0.90 |
+| <https://orderprintex.com/services/t-shirt-printing> | Printing Service | weekly | 0.90 |
+| <https://orderprintex.com/services/uv-dtf-printing> | Printing Service | weekly | 0.90 |
+| <https://orderprintex.com/product/category/uv-dtf-decals> | Product Category | weekly | 0.85 |
+| <https://orderprintex.com/product/category/custom-stickers> | Product Category | weekly | 0.85 |
+| <https://orderprintex.com/product/category/custom-stationery> | Product Category | weekly | 0.85 |
+| <https://orderprintex.com/blog/category/printing-basics> | Knowledge Base | weekly | 0.85 |
+| <https://orderprintex.com/blog/category/t-shirts-apparel> | Knowledge Base | weekly | 0.85 |
+| <https://orderprintex.com/product/uv-dtf-brand-logo-sticker-567> | Product Details | weekly | 0.85 |
+| <https://orderprintex.com/product/product-label-stickers> | Product Details | weekly | 0.85 |
+| <https://orderprintex.com/product/custom-dtf-gang-sheet> | Product Details | weekly | 0.85 |
+| <https://orderprintex.com/product/uv-dtf-tumbler-bottle-wraps> | Product Details | weekly | 0.85 |
+| <https://orderprintex.com/product/executive-welcome-hamper> | Product Details | weekly | 0.85 |
+| <https://orderprintex.com/blog/what-is-dtf-printing-and-how-does-it-work> | Knowledge Base | monthly | 0.80 |
+| <https://orderprintex.com/blog/dtf-vs-screen-printing-differences-benefits-applications> | Knowledge Base | monthly | 0.80 |
+| <https://orderprintex.com/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity> | Knowledge Base | monthly | 0.80 |
+| <https://orderprintex.com/blog/dtf-printing-technology-custom-apparel> | Knowledge Base | monthly | 0.80 |
+| <https://orderprintex.com/blog/uv-dtf-printing-product-branding> | Knowledge Base | monthly | 0.80 |
+| <https://orderprintex.com/blog/different-t-shirt-printing-techniques> | Knowledge Base | monthly | 0.80 |
+| <https://orderprintex.com/privacy-policy> | Legal & Terms | monthly | 0.50 |
+| <https://orderprintex.com/terms-and-conditions> | Core Landing | monthly | 0.50 |
+| <https://orderprintex.com/shipping-policy> | Legal & Terms | monthly | 0.50 |
 

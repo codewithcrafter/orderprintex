@@ -2,7 +2,7 @@
 
 > In-depth commercial and technical printing tutorials
 
-- URL: <https://demo.orderprintex.com/blog/category/printing-basics>
+- URL: <https://orderprintex.com/blog/category/printing-basics>
 - Updated: 2026-12-18
 
 PRINTING GUIDES & TIPS

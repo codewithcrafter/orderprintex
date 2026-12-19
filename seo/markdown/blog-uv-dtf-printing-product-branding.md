@@ -2,7 +2,7 @@
 
 > What is UV DTF printing and how does it work? Learn about UV DTF stickers, transfers and their uses in product branding, plus UV DTF printing in Delhi.
 
-- URL: <https://demo.orderprintex.com/blog/uv-dtf-printing-product-branding>
+- URL: <https://orderprintex.com/blog/uv-dtf-printing-product-branding>
 - Updated: 2026-12-18
 
 [Home](http://localhost/orderprintex/) / [Blog](http://localhost/orderprintex/blog) / [Printing Basics](http://localhost/orderprintex/blog/category/printing-basics)

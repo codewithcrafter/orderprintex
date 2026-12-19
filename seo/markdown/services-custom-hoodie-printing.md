@@ -2,7 +2,7 @@
 
 > Custom hoodie and sweatshirt printing in Delhi by OrderPrintex. Premium 280-450 GSM fleece, oversized pullovers, zip-ups, high-density DTF & screen printing with zero cracking.
 
-- URL: <https://demo.orderprintex.com/services/custom-hoodie-printing>
+- URL: <https://orderprintex.com/services/custom-hoodie-printing>
 - Updated: 2026-12-18
 
 Apparel Production • Winterwear Studio

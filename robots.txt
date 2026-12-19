@@ -104,7 +104,7 @@ Allow: /uploads/blog/
 # ------------------------------------------------------------------
 # Sitemap and AI guide
 # ------------------------------------------------------------------
-Sitemap: https://demo.orderprintex.com/sitemap.xml
+Sitemap: https://orderprintex.com/sitemap.xml
 
-# LLM guide: https://demo.orderprintex.com/llms.txt
-# Full LLM guide: https://demo.orderprintex.com/llms-full.txt
+# LLM guide: https://orderprintex.com/llms.txt
+# Full LLM guide: https://orderprintex.com/llms-full.txt

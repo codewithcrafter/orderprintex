@@ -2,7 +2,7 @@
 
 > Browse actual production runs and commercial printing work completed at the OrderPrintex Delhi studio: DTF apparel prints, UV DTF hard-surface decals, and corporate gifts.
 
-- URL: <https://demo.orderprintex.com/gallery>
+- URL: <https://orderprintex.com/gallery>
 - Updated: 2026-12-18
 
 OUR WORK

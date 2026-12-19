@@ -2,7 +2,7 @@
 
 > Order Custom DTF Gang Sheets with vibrant colours, sharp prints and a soft finish. Perfect for cotton, polyester and blended fabrics.
 
-- URL: <https://demo.orderprintex.com/product/custom-dtf-gang-sheet>
+- URL: <https://orderprintex.com/product/custom-dtf-gang-sheet>
 - Updated: 2026-12-18
 
 [Home](http://localhost/orderprintex/) › [Products](http://localhost/orderprintex/products) › [UV DTF Decals](http://localhost/orderprintex/product/category/uv-dtf-decals) › Custom DTF Gang Sheet

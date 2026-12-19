@@ -2,7 +2,7 @@
 
 > If you run a business, sooner or later you will need printed T-shirts. Compare screen printing, DTF, DTG, heat transfer, sublimation, vinyl, and embroidery.
 
-- URL: <https://demo.orderprintex.com/blog/different-t-shirt-printing-techniques>
+- URL: <https://orderprintex.com/blog/different-t-shirt-printing-techniques>
 - Updated: 2026-12-18
 
 [Home](http://localhost/orderprintex/) / [Blog](http://localhost/orderprintex/blog) / [T-Shirts & Apparel](http://localhost/orderprintex/blog/category/t-shirts-apparel)

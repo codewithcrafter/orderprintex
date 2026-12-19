@@ -2,7 +2,7 @@
 
 > Explore expert printing tutorials, DTF transfer advice, paper stock guides, and apparel branding strategies from OrderPrintex's Delhi prepress engineers.
 
-- URL: <https://demo.orderprintex.com/blog>
+- URL: <https://orderprintex.com/blog>
 - Updated: 2026-12-18
 
 PRINTING GUIDES & TIPS

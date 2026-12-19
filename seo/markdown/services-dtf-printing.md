@@ -2,7 +2,7 @@
 
 > DTF printing in Delhi by Printex, a DTF printing manufacturer in India. Bulk DTF transfers and gang sheets on 22 & 24 inch rolls. Upload your design for a quote.
 
-- URL: <https://demo.orderprintex.com/services/dtf-printing>
+- URL: <https://orderprintex.com/services/dtf-printing>
 - Updated: 2026-12-18
 
 DTF Printing Services in Delhi

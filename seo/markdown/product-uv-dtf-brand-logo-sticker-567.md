@@ -2,7 +2,7 @@
 
 > Get custom UV DTF Brand Logo Stickers with vibrant colours, a glossy finish, and durable prints. Perfect for branding mugs, bottles, glass and packaging.
 
-- URL: <https://demo.orderprintex.com/product/uv-dtf-brand-logo-sticker-567>
+- URL: <https://orderprintex.com/product/uv-dtf-brand-logo-sticker-567>
 - Updated: 2026-12-18
 
 [Home](http://localhost/orderprintex/) › [Products](http://localhost/orderprintex/products) › [UV DTF Decals](http://localhost/orderprintex/product/category/uv-dtf-decals) › UV DTF Brand Logo Stickers

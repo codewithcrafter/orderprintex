@@ -2,7 +2,7 @@
 
 > Corporate printing in Delhi: custom corporate merchandise, employee onboarding kits, branded mugs, polos, and promotional gifts with pan-India delivery.
 
-- URL: <https://demo.orderprintex.com/services/corporate-printing>
+- URL: <https://orderprintex.com/services/corporate-printing>
 - Updated: 2026-12-18
 
 Corporate Printing in Delhi

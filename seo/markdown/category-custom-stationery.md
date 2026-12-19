@@ -2,7 +2,7 @@
 
 > Bookmarks, flyers, brochures, and business cards
 
-- URL: <https://demo.orderprintex.com/product/category/custom-stationery>
+- URL: <https://orderprintex.com/product/category/custom-stationery>
 - Updated: 2026-12-18
 
 Custom Stationery

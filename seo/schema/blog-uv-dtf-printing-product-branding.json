@@ -3,17 +3,17 @@
     "@graph": [
         {
             "@type": "Organization",
-            "@id": "https://demo.orderprintex.com/#organization",
+            "@id": "https://orderprintex.com/#organization",
             "name": "OrderPrintex",
             "alternateName": "PRINTEX Delhi",
-            "url": "https://demo.orderprintex.com/",
+            "url": "https://orderprintex.com/",
             "logo": {
                 "@type": "ImageObject",
-                "@id": "https://demo.orderprintex.com/#logo",
-                "url": "https://demo.orderprintex.com/assets/images/logo.png",
+                "@id": "https://orderprintex.com/#logo",
+                "url": "https://orderprintex.com/assets/images/logo.png",
                 "caption": "OrderPrintex Logo"
             },
-            "image": "https://demo.orderprintex.com/assets/images/dtf_fabric_print.jpg",
+            "image": "https://orderprintex.com/assets/images/dtf_fabric_print.jpg",
             "telephone": "+919354028199",
             "email": "sales@orderprintex.com",
             "address": {
@@ -33,15 +33,15 @@
         },
         {
             "@type": "LocalBusiness",
-            "@id": "https://demo.orderprintex.com/#localbusiness",
+            "@id": "https://orderprintex.com/#localbusiness",
             "name": "OrderPrintex Delhi Printing Facility",
-            "image": "https://demo.orderprintex.com/assets/images/dtf_fabric_print.jpg",
-            "url": "https://demo.orderprintex.com/",
+            "image": "https://orderprintex.com/assets/images/dtf_fabric_print.jpg",
+            "url": "https://orderprintex.com/",
             "telephone": "+919354028199",
             "email": "sales@orderprintex.com",
             "priceRange": "₹₹",
             "parentOrganization": {
-                "@id": "https://demo.orderprintex.com/#organization"
+                "@id": "https://orderprintex.com/#organization"
             },
             "address": {
                 "@type": "PostalAddress",
@@ -74,17 +74,17 @@
         },
         {
             "@type": "WebSite",
-            "@id": "https://demo.orderprintex.com/#website",
+            "@id": "https://orderprintex.com/#website",
             "name": "OrderPrintex",
-            "url": "https://demo.orderprintex.com/",
+            "url": "https://orderprintex.com/",
             "publisher": {
-                "@id": "https://demo.orderprintex.com/#organization"
+                "@id": "https://orderprintex.com/#organization"
             },
             "potentialAction": {
                 "@type": "SearchAction",
                 "target": {
                     "@type": "EntryPoint",
-                    "urlTemplate": "https://demo.orderprintex.com/products.php?search={search_term_string}"
+                    "urlTemplate": "https://orderprintex.com/products.php?search={search_term_string}"
                 },
                 "query-input": "required name=search_term_string"
             }

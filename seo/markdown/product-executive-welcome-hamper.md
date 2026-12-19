@@ -2,7 +2,7 @@
 
 > Welcome new employees with the best corporate gift. Welcome Kit for Employees includes a customised mug, diary, metal pen, and branded polo T-shirt
 
-- URL: <https://demo.orderprintex.com/product/executive-welcome-hamper>
+- URL: <https://orderprintex.com/product/executive-welcome-hamper>
 - Updated: 2026-12-18
 
 [Home](http://localhost/orderprintex/) › [Products](http://localhost/orderprintex/products) › [Custom Stationery](http://localhost/orderprintex/product/category/custom-stationery) › Corporate Welcome Gift Kit

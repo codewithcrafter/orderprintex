@@ -2,7 +2,7 @@
 
 > Learn how OrderPrintex protects your personal information, design files, and order details.
 
-- URL: <https://demo.orderprintex.com/privacy-policy>
+- URL: <https://orderprintex.com/privacy-policy>
 - Updated: 2026-12-18
 
 [Home](http://localhost/orderprintex/) /Privacy Policy

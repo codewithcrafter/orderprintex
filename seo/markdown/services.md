@@ -2,7 +2,7 @@
 
 > DTF Printing, UV DTF Stickers, T-Shirt, Hoodie, and Mug Printing in Delhi - We've got you covered. Printex is the go to for brands, shops and businesses across India . We'll get you a quote in no time.
 
-- URL: <https://demo.orderprintex.com/services>
+- URL: <https://orderprintex.com/services>
 - Updated: 2026-12-18
 
 Our Printing Services in Delhi
