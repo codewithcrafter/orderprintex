@@ -1970,7 +1970,7 @@ body.has-sticky-bar {
   }
 }
 
-/* Product detail: the sticky purchase summary gets its own mobile layout.
+/* Product detail: the sticky purchase summary gets it's own mobile layout.
    Keeping contact controls hidden while it is open prevents them covering the
    trust badges, price, or quotation CTA. */
 @media (max-width: 480px) {

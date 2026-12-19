@@ -122,7 +122,7 @@ For very large runs of the same simple design, screen printing is usually more e
 
 ### Can DTF printing be done on different fabrics?
 
-Yes. DTF works well on cotton, polyester and blended fabrics, which is one of its biggest advantages over many other methods. It is a popular choice for T-shirts, hoodies and sweatshirts.
+Yes. DTF works well on cotton, polyester and blended fabrics, which is one of it's biggest advantages over many other methods. It is a popular choice for T-shirts, hoodies and sweatshirts.
 
 ### Is DTF printing good for small orders?
 
@@ -158,7 +158,7 @@ Ask anyone who has tried to start a small clothing brand a few years back, and y
 
 [Read Full Guide →](http://localhost/orderprintex/blog/dtf-printing-technology-custom-apparel)
 
-### [UV DTF Printing: How It Works and Its Applications in Product Branding](http://localhost/orderprintex/blog/uv-dtf-printing-product-branding)
+### [UV DTF Printing: How It Works and it's Applications in Product Branding](http://localhost/orderprintex/blog/uv-dtf-printing-product-branding)
 
 Pick up a premium-looking water bottle or a café mug these days and run your thumb over the logo. Chances a...
 

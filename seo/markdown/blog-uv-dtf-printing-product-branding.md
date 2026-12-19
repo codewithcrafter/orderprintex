@@ -1,4 +1,4 @@
-# UV DTF Printing: How It Works and Its Applications in Product Branding
+# UV DTF Printing: How It Works and it's Applications in Product Branding
 
 > What is UV DTF printing and how does it work? Learn about UV DTF stickers, transfers and their uses in product branding, plus UV DTF printing in Delhi.
 

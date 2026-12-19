@@ -165,7 +165,7 @@ We've got a sharp finish that will knock your socks off - bright colours with a 
 
 With us, you get quality that's consistentsame great results on your first order as you will on your repeat order.
 
-We're all about flexibilitywhether its one sheet or a whole production run, we've got you covered.
+We're all about flexibilitywhether it's one sheet or a whole production run, we've got you covered.
 
 Our UV DTF stickers ship from our Delhi studio to your doorstep all over India.
 
@@ -201,7 +201,7 @@ Lift the clear film: peel away the top film slowly and carefully, leaving your d
 
 #### Step 5
 
-Looking after your decal: wash by hand and avoid harsh scrubbing - its all about keeping it looking new for longer.
+Looking after your decal: wash by hand and avoid harsh scrubbing - it's all about keeping it looking new for longer.
 
 Common Queries
 

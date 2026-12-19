@@ -29,7 +29,7 @@ Allow: /uploads/blog/
 
 # ------------------------------------------------------------------
 # AI assistants, AI search and AI training crawlers: explicitly allowed
-# (A bot that matches its own group ignores the * group, so the same
+# (A bot that matches it's own group ignores the * group, so the same
 # private-area rules are repeated here.)
 # ------------------------------------------------------------------
 # OpenAI (ChatGPT)

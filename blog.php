@@ -63,7 +63,7 @@ if (!empty($categorySlug)) {
 }
 
 if (!empty($searchQuery)) {
-    // Native prepares (no emulation) reject a repeated named placeholder, so each LIKE gets its own
+    // Native prepares (no emulation) reject a repeated named placeholder, so each LIKE gets it's own
     $sql .= " AND (p.title LIKE :q1 OR p.excerpt LIKE :q2 OR p.content LIKE :q3)";
     $params['q1'] = $params['q2'] = $params['q3'] = '%' . $searchQuery . '%';
 }

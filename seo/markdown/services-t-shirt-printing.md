@@ -107,7 +107,7 @@ Occasions
 
 ## Custom T-Shirt Printing for Weddings, Events, Colleges and Companies
 
-Every occasion needs its own look, and custom t-shirt printing makes a group feel like a team. Here is what our customers order most:
+Every occasion needs it's own look, and custom t-shirt printing makes a group feel like a team. Here is what our customers order most:
 
 Wedding squad tees for the bride, groom and friends
 
@@ -172,7 +172,7 @@ Garment Care
 
 ## How to Keep Your Printed T-Shirts Looking their Best
 
-When you're washing your custom tees, try keeping them on the inside out in either cold or warm water, and steer clear of bleach altogether. Don't iron straight onto the print either - follow these simple tips and your custom t-shirt printing will stay looking its best for longer.
+When you're washing your custom tees, try keeping them on the inside out in either cold or warm water, and steer clear of bleach altogether. Don't iron straight onto the print either - follow these simple tips and your custom t-shirt printing will stay looking it's best for longer.
 
 The Printex Advantage
 

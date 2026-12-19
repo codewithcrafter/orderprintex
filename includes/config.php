@@ -85,7 +85,7 @@ if (!defined('BASE_URL')) {
         $subDir = trim(substr($root, strlen($docRoot)), '/');
     }
 
-    // Check if the actual incoming request uses /OrderPrintex/ in its URI
+    // Check if the actual incoming request uses /OrderPrintex/ in it's URI
     if (!empty($_SERVER['REQUEST_URI'])) {
         $reqPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '';
         if (preg_match('~^/([^/?#]+)~', $reqPath, $matches)) {

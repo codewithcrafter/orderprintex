@@ -26,7 +26,7 @@
 3. **High — CMS image uploads could throw a PHP type error.** Product and service upload callers supplied an extension array where the helper required a path. The upload helper now accepts an explicit extension allowlist.
 4. **High — CMS images could be stored in a protected artwork path.** Product, service, category, and gallery image uploads now use public `uploads/`; customer artwork remains in protected `uploads/artwork/`.
 5. **Medium — avoidable internal redirects.** Normalized 13 CTA, filter, reset, and form URLs from trailing-slash or `.php` forms to their final clean URLs.
-6. **Medium — open redirect in enquiry errors.** The enquiry endpoint now accepts a `Referer` redirect only when its host matches the active site; otherwise it safely returns to `/get-quote`.
+6. **Medium — open redirect in enquiry errors.** The enquiry endpoint now accepts a `Referer` redirect only when it's host matches the active site; otherwise it safely returns to `/get-quote`.
 
 ## Remaining issues requiring business-owner confirmation
 
@@ -43,10 +43,10 @@ C:\xampp\php\php.exe -S 127.0.0.1:8080 router.php
 node scratch/test_final_audit.js
 ```
 
-Before using the existing Playwright audit, change its hard-coded `CHROME_PATH` to:
+Before using the existing Playwright audit, change it's hard-coded `CHROME_PATH` to:
 
 ```text
 C:\Program Files\Google\Chrome\Application\chrome.exe
 ```
 
-The test script also requires the local PHP server above and its expected seeded admin account. Run full browser checks at 320, 375, 425, 768, 1024, 1440, and 1920 pixels, including successful and invalid form submissions, after business data is confirmed.
+The test script also requires the local PHP server above and it's expected seeded admin account. Run full browser checks at 320, 375, 425, 768, 1024, 1440, and 1920 pixels, including successful and invalid form submissions, after business data is confirmed.

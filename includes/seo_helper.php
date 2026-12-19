@@ -1116,7 +1116,7 @@ function seo_get_page_schema_entities(string $key = '', array $data = []): array
 
 /**
  * Render independent Schema.org JSON-LD <script> blocks for a page.
- * Each entity is output in its own independent <script type="application/ld+json"> tag.
+ * Each entity is output in it's own independent <script type="application/ld+json"> tag.
  */
 function seo_render_page_schemas(string $key = '', array $data = []): string {
     $entities = seo_get_page_schema_entities($key, $data);
@@ -2935,7 +2935,7 @@ function seo_extract_visible_faqs(string $html): array {
         if (!$n) return '';
         return trim(preg_replace('/\s+/u', ' ', html_entity_decode($n->textContent, ENT_QUOTES | ENT_HTML5, 'UTF-8')));
     };
-    // Text of a question node without its +/− icon or category badge
+    // Text of a question node without it's +/− icon or category badge
     $questionText = function (?DOMNode $n) use ($xp, $has, $clean): string {
         if (!$n) return '';
         $copy = $n->cloneNode(true);
@@ -3079,7 +3079,7 @@ function seo_sync_faq_schema(string $html): string {
 /**
  * =========================================================================
  * PAGE MARKDOWN (.md) BUILT FROM THE REAL RENDERED PAGES
- * Every sitemap page except the home page gets a .md copy of its visible
+ * Every sitemap page except the home page gets a .md copy of it's visible
  * content. Pages that are deleted or unpublished lose their .md file.
  * =========================================================================
  */
@@ -3482,7 +3482,7 @@ function seo_generate_markdown_from_urls(string $rootDir, array $urls, ?string $
                 continue;
             }
         }
-        // Page could not be fetched this time: keep its previous .md rather than lose it
+        // Page could not be fetched this time: keep it's previous .md rather than lose it
         if (is_file($target)) {
             $created[] = $file;
         }
@@ -3573,7 +3573,7 @@ function seo_generate_llms_full(string $rootDir, array $urls, array $info = [], 
         $file = seo_markdown_file_for_url($loc);
         $md = '';
         if ($file === null) {
-            // Home page: render it now (it has no .md file of its own)
+            // Home page: render it now (it has no .md file of it's own)
             $tries = [$fetchBase . '/', $fetchBase . '/index.php'];
             $html = seo_fetch_pages_html($tries, 1, true);
             foreach ($tries as $t) {
@@ -3621,7 +3621,7 @@ function seo_generate_llms_full(string $rootDir, array $urls, array $info = [], 
     $out  = "# {$siteName}: Full Website Content\n\n";
     $out .= '> ' . ($info['description'] ?? 'OrderPrintex is a commercial printing studio in Delhi, India, specializing in DTF transfers, UV DTF decals, custom t-shirt and hoodie printing, and corporate merchandise.') . "\n\n";
     $out .= "This file contains the complete text of every public page on {$base}/, grouped by section, for AI assistants and LLMs. ";
-    $out .= "For a short index of links, see {$base}/llms.txt. Each page is also available on its own as Markdown (add .md to the page URL).\n\n";
+    $out .= "For a short index of links, see {$base}/llms.txt. Each page is also available on it's own as Markdown (add .md to the page URL).\n\n";
     $out .= "- Website: {$base}/\n";
     $out .= "- Generated: " . date('Y-m-d') . "\n";
     $out .= "- Pages included: " . count($pages) . "\n\n";

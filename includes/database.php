@@ -25,7 +25,7 @@ class Database {
                 ];
 
                 // Connection profiles: only the live database (see config.php).
-                // On the Hostinger server DB_HOST is 'localhost'; 127.0.0.1 is tried as its loopback twin.
+                // On the Hostinger server DB_HOST is 'localhost'; 127.0.0.1 is tried as it's loopback twin.
                 // There is deliberately NO fallback to a local XAMPP database.
                 $rawProfiles = [
                     [
@@ -150,7 +150,7 @@ class Database {
            . '<body style="font-family:system-ui,sans-serif;background:#0c0c0c;color:#F5F1E8;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0">'
            . '<div style="max-width:560px;padding:2rem;border:1px solid #40351E;border-radius:12px;background:#141414">'
            . '<h1 style="color:#FFD76A;font-size:1.4rem;margin:0 0 .75rem">Database connection failed</h1>'
-           . '<p style="color:#B8B1A3;line-height:1.6;margin:0">The site could not connect to its database. Please try again in a minute.</p>';
+           . '<p style="color:#B8B1A3;line-height:1.6;margin:0">The site could not connect to it's database. Please try again in a minute.</p>';
         if ($isLocal) {
             // Details only for the developer on this machine
             echo '<pre style="white-space:pre-wrap;margin:1rem 0 0;padding:.75rem;background:#0c0c0c;border-radius:6px;color:#fca5a5;font-size:.8rem">'

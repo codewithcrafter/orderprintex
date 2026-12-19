@@ -79,7 +79,7 @@ Substrate Engineering
 ## Application & Heat Press Guide
 
 1. Clean the surface before applying the sticker and let it dry
-2. Carefully peel the sticker from its backing paper.
+2. Carefully peel the sticker from it's backing paper.
 3. Place the sticker on the desired surface and press gently.
 4. Smooth out any air bubbles for a clean finish.
 

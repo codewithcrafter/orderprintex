@@ -2254,7 +2254,7 @@ body.home-page {
 
 /* ==========================================================================
    OUR PRINTING PROCESS — refined card layout (desktop) + note panel
-   Mobile (<= 900px) keeps its vertical scroll timeline untouched.
+   Mobile (<= 900px) keeps it's vertical scroll timeline untouched.
    ========================================================================== */
 @media (min-width: 901px) {
   .printing-process .printing-timeline {

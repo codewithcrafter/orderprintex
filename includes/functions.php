@@ -65,7 +65,7 @@ function blog_category_url(string $slug): string {
 
 /**
  * Split a blog post's comma-separated tags into a clean, de-duplicated list.
- * A leading "#" typed in admin is dropped (the page adds its own).
+ * A leading "#" typed in admin is dropped (the page adds it's own).
  */
 function blog_parse_tags(?string $tags): array {
     $out = [];

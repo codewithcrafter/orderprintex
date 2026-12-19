@@ -398,7 +398,7 @@ $countConverted = db_fetch_one("SELECT COUNT(*) as c FROM enquiries WHERE status
                         </a>
                     <?php endif; ?>
 
-                    <form method="POST" action="<?= url('admin/enquiries.php') ?>" onsubmit="return confirm('Are you sure you want to delete this enquiry and its uploaded artwork?');" style="margin-top: 10px; text-align: right;">
+                    <form method="POST" action="<?= url('admin/enquiries.php') ?>" onsubmit="return confirm('Are you sure you want to delete this enquiry and it's uploaded artwork?');" style="margin-top: 10px; text-align: right;">
                         <input type="hidden" name="csrf_token" value="<?= csrf_token() ?>">
                         <input type="hidden" name="action" value="delete_enquiry">
                         <input type="hidden" name="enquiry_id" value="<?= $activeEnquiry['id'] ?>">

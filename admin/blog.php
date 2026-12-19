@@ -278,7 +278,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 'published_at' => ($newStatus === 'published' ? date('Y-m-d H:i:s') : null),
                 'updated_at'   => date('Y-m-d H:i:s')
             ], 'id = :id', ['id' => $postId]);
-            // A post moved to draft is no longer public: remove its .md / schema files too
+            // A post moved to draft is no longer public: remove it's .md / schema files too
             if ($newStatus !== 'published' && !empty($post['slug']) && function_exists('seo_delete_content_files')) {
                 seo_delete_content_files('blog', $post['slug']);
             }
@@ -1537,7 +1537,7 @@ table.admin-table.blog-admin-table td.col-actions {
             });
         }
 
-        // One non-inline TinyMCE instance owns the editor and its toolbar.
+        // One non-inline TinyMCE instance owns the editor and it's toolbar.
         if (typeof tinymce !== 'undefined') {
             tinymce.init({
                 selector: '#articleContentTextarea',

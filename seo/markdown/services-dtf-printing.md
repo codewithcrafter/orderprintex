@@ -27,7 +27,7 @@ Direct-to-Film
 
 ## What's All this About DTF Printing (and how does it work?)
 
-You probably know it as Direct-to-Film. Here's the lowdown: your design gets printed directly onto a special film that's coated with a bit of adhesive. Then, with a bit of heat, its pressed onto the garment. The result is colours that stay bright on even the darkest fabrics, and the fine details are still as sharp as can be.
+You probably know it as Direct-to-Film. Here's the lowdown: your design gets printed directly onto a special film that's coated with a bit of adhesive. Then, with a bit of heat, it's pressed onto the garment. The result is colours that stay bright on even the darkest fabrics, and the fine details are still as sharp as can be.
 
 Our DTF transfer printing service here in Delhi is geared towards brands, print shops, resellers and anyone new to the game. You can send us your artwork and we will make ready-to-press transfers for you to apply yourself, or send us your garments and we will do the pressing for you. These films work like a charm on cotton, polyester, blends - you name it.
 
@@ -77,7 +77,7 @@ We supply all sorts of print shops and brands across India, and we ship all over
 
 Our Process
 
-## How Printex Do DTF
+## How Printex Does DTF
 
 01
 

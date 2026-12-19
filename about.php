@@ -417,7 +417,7 @@ require_once __DIR__ . '/includes/header.php';
         What Goes into Every Print
       </h2>
       <p class="section-subtitle" style="font-size:1.05rem; color:var(--slate); margin:0 auto; line-height:1.68;">
-        Every print that comes out of our Pankha Road workshop gets the full treatment - printing, curing, cutting, pressing and a quality check all the way to the end. Then its all packaged up and shipped out to you.
+        Every print that comes out of our Pankha Road workshop gets the full treatment - printing, curing, cutting, pressing and a quality check all the way to the end. Then it's all packaged up and shipped out to you.
       </p>
     </div>
 

@@ -290,7 +290,7 @@ require __DIR__ . '/../includes/service_hero.php';
         Custom T-Shirt Printing for Weddings, Events, Colleges and Companies
       </h2>
       <p class="section-subtitle" style="max-width:850px; margin:0 auto 1.5rem; text-align:left; color:#CBD5E1; font-size:1.05rem; line-height:1.75;">
-        Every occasion needs its own look, and custom t-shirt printing makes a group feel like a team. Here is what our customers order most:
+        Every occasion needs it's own look, and custom t-shirt printing makes a group feel like a team. Here is what our customers order most:
       </p>
     </div>
 
@@ -448,7 +448,7 @@ require __DIR__ . '/../includes/service_hero.php';
 
     <div class="reveal slide-up" style="background:#111111; border:1px solid rgba(212,175,55,0.25); border-left:4px solid var(--primary-gold, #D4AF37); border-radius:14px; padding:2rem 2.25rem; max-width:920px; box-shadow:0 6px 20px rgba(0,0,0,0.35);">
       <p style="line-height:1.85; color:#CBD5E1; font-size:1.05rem; margin:0;">
-        When you're washing your custom tees, try keeping them on the inside out in either cold or warm water, and steer clear of bleach altogether. Don't iron straight onto the print either - follow these simple tips and your custom t-shirt printing will stay looking its best for longer.
+        When you're washing your custom tees, try keeping them on the inside out in either cold or warm water, and steer clear of bleach altogether. Don't iron straight onto the print either - follow these simple tips and your custom t-shirt printing will stay looking it's best for longer.
       </p>
     </div>
   </div>

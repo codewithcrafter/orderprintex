@@ -66,8 +66,8 @@ try {
 }
 
 /**
- * Give every H2/H3 in the article an id (slug of its text) and collect a Table of Contents.
- * Existing ids are kept. The "Frequently Asked Questions" H2 and its H3s get ids but stay out of
+ * Give every H2/H3 in the article an id (slug of it's text) and collect a Table of Contents.
+ * Existing ids are kept. The "Frequently Asked Questions" H2 and it's H3s get ids but stay out of
  * the TOC. Returns [html with ids, [['id','text','level'], ...]].
  */
 function blog_headings_with_toc(string $html): array {

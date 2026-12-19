@@ -48,7 +48,7 @@ require __DIR__ . '/../includes/service_hero.php';
         <div class="tech-accent-line line-gold"></div>
 
         <p class="tech-desc" style="color:#CBD5E1;">
-          You probably know it as Direct-to-Film. Here's the lowdown: your design gets printed directly onto a special film that's coated with a bit of adhesive. Then, with a bit of heat, its pressed onto the garment. The result is colours that stay bright on even the darkest fabrics, and the fine details are still as sharp as can be.
+          You probably know it as Direct-to-Film. Here's the lowdown: your design gets printed directly onto a special film that's coated with a bit of adhesive. Then, with a bit of heat, it's pressed onto the garment. The result is colours that stay bright on even the darkest fabrics, and the fine details are still as sharp as can be.
         </p>
         <p class="tech-desc" style="color:#CBD5E1;">
           Our DTF transfer printing service here in Delhi is geared towards brands, print shops, resellers and anyone new to the game. You can send us your artwork and we will make ready-to-press transfers for you to apply yourself, or send us your garments and we will do the pressing for you. These films work like a charm on cotton, polyester, blends - you name it.
@@ -205,13 +205,13 @@ require __DIR__ . '/../includes/service_hero.php';
   </div>
 </section>
 
-<!-- How Printex Do DTF -->
+<!-- How Printex Does DTF -->
 <section class="section section-navy" style="padding-top:clamp(4.5rem, 6.5vw, 6.5rem); padding-bottom:clamp(4.5rem, 6.5vw, 6.5rem); background: radial-gradient(circle at 50% 10%, rgba(212, 175, 55, 0.16) 0%, transparent 60%), #080808;">
   <div class="container">
     <div class="section-header text-center reveal slide-up" style="max-width:740px; margin:0 auto clamp(2.5rem, 4vw, 3.5rem);">
       <span class="section-label" style="justify-content:center; color:var(--bright-gold, #FFD76A);">Our Process</span>
       <h2 style="font-size:clamp(2rem, 3.2vw, 2.75rem); color:#FFFFFF; font-weight:800; line-height:1.2; margin-bottom:0.85rem;">
-        How Printex Do DTF
+        How Printex Does DTF
       </h2>
     </div>
 

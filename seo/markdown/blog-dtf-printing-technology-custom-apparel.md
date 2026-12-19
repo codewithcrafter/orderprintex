@@ -158,7 +158,7 @@ Recommended Reading
 
 Printing Basics
 
-### [UV DTF Printing: How It Works and Its Applications in Product Branding](http://localhost/orderprintex/blog/uv-dtf-printing-product-branding)
+### [UV DTF Printing: How It Works and it's Applications in Product Branding](http://localhost/orderprintex/blog/uv-dtf-printing-product-branding)
 
 Pick up a premium-looking water bottle or a café mug these days and run your thumb over the logo. Chances a...
 

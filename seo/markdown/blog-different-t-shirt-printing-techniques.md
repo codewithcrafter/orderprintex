@@ -62,7 +62,7 @@ DTG works like a home inkjet printer, except the paper is a T-shirt. The ink goe
 
 - Highly detailed artwork and photographs
 - Very small orders, even a single piece
-- 100% cotton garments, where it gives its best results
+- 100% cotton garments, where it gives it's best results
 
 - Polyester and blended fabrics, where colours can look dull
 - Dark garments, which usually need a pre-treatment step and push up the cost
@@ -142,7 +142,7 @@ Under 50 pieces usually points towards DTF, DTG or heat transfer. Above 100 piec
 
 ## Which T-shirt printing techniques do most businesses in Delhi choose?
 
-In our experience of T-shirt printing in Delhi at Printex, most corporate and startup clients in Delhi end up choosing DTF printing for its flexibility, or screen printing for very large, simple uniform orders. Sports clubs and gyms often go for sublimation, and boutique brands with small drops lean towards DTG or DTF.
+In our experience of T-shirt printing in Delhi at Printex, most corporate and startup clients in Delhi end up choosing DTF printing for it's flexibility, or screen printing for very large, simple uniform orders. Sports clubs and gyms often go for sublimation, and boutique brands with small drops lean towards DTG or DTF.
 
 There is no shortcut, though. The right answer depends on your design, quantity and budget, and a good printer will tell you honestly when a cheaper method will do the job.
 
@@ -230,7 +230,7 @@ Ask anyone who has tried to start a small clothing brand a few years back, and y
 
 [Read Full Guide →](http://localhost/orderprintex/blog/dtf-printing-technology-custom-apparel)
 
-### [UV DTF Printing: How It Works and Its Applications in Product Branding](http://localhost/orderprintex/blog/uv-dtf-printing-product-branding)
+### [UV DTF Printing: How It Works and it's Applications in Product Branding](http://localhost/orderprintex/blog/uv-dtf-printing-product-branding)
 
 Pick up a premium-looking water bottle or a café mug these days and run your thumb over the logo. Chances a...
 

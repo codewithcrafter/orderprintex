@@ -415,7 +415,7 @@ require __DIR__ . '/../includes/service_hero.php';
       </div>
       <div class="service-feature-card reveal slide-up stagger-4">
         <span style="color:#16A34A; font-weight:800; font-size:1.25rem; line-height:1;">✓</span>
-        <p style="font-weight:600;">We're all about flexibilitywhether its one sheet or a whole production run, we've got you covered.</p>
+        <p style="font-weight:600;">We're all about flexibilitywhether it's one sheet or a whole production run, we've got you covered.</p>
       </div>
       <div class="service-feature-card reveal slide-up stagger-5" style="grid-column:1 / -1;">
         <span style="color:#16A34A; font-weight:800; font-size:1.25rem; line-height:1;">✓</span>
@@ -472,7 +472,7 @@ require __DIR__ . '/../includes/service_hero.php';
         <div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.12em; color:var(--primary-gold, #D4AF37); margin-bottom:0.65rem;">05 / Care</div>
         <h4 style="color:var(--primary-gold); margin-bottom:0.5rem;">Step 5</h4>
         <p style="font-size:0.95rem; color:#CBD5E1; line-height:1.6; margin:0;">
-          Looking after your decal: wash by hand and avoid harsh scrubbing - its all about keeping it looking new for longer.
+          Looking after your decal: wash by hand and avoid harsh scrubbing - it's all about keeping it looking new for longer.
         </p>
       </div>
     </div>
