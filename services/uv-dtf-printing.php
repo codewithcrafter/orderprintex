@@ -68,7 +68,7 @@ require __DIR__ . '/../includes/service_hero.php';
         </p>
 
         <div class="service-cta-group" style="display:flex; gap:1rem; flex-wrap:wrap;">
-          <a href="#upload-uv" class="btn btn-primary btn-lg">
+          <a href="#serviceLeadHeroForm" class="btn btn-primary btn-lg">
             <span>Upload Design for UV DTF Quote</span> &rarr;
           </a>
           <a href="<?= url('contact') ?>" class="btn btn-outline btn-lg" style="border-color:rgba(212,175,55,0.4); color:#D4AF37;">
@@ -340,7 +340,7 @@ require __DIR__ . '/../includes/service_hero.php';
 
     <div class="reveal slide-up" style="background:#111111; border:1px solid rgba(212,175,55,0.25); border-radius:14px; padding:2rem 2.25rem; max-width:920px; box-shadow:0 6px 20px rgba(15,23,42,0.04);">
       <p style="margin-bottom:1.25rem; line-height:1.8; color:#CBD5E1; font-size:1.05rem;">
-        Our UV DTF printing starts with a single sheet - so you can trial a design or order bulk decals for your whole product run. Send us your logo or artwork, along with the size and quantity you need, and we'll fit as many decals as we can onto each sheet to keep your costs down. Our rates start from ₹____ per sheet.
+        Our UV DTF printing starts with a single sheet - so you can trial a design or order bulk decals for your whole product run. Send us your logo or artwork, along with the size and quantity you need, and we'll fit as many decals as we can onto each sheet to keep your costs down.
       </p>
       <p style="margin:0; line-height:1.8; color:#CBD5E1; font-size:1.05rem;">
         And, to make things even easier, every order comes with carrier tape pre-applied, so your customers just need to peel, stick and rub. If you're a regular customer, you'll qualify for better rates as you order more - so let us know your monthly requirements and we'll quote you accordingly.
@@ -415,7 +415,7 @@ require __DIR__ . '/../includes/service_hero.php';
       </div>
       <div class="service-feature-card reveal slide-up stagger-4">
         <span style="color:#16A34A; font-weight:800; font-size:1.25rem; line-height:1;">✓</span>
-        <p style="font-weight:600;">We're all about flexibilitywhether its one sheet or a whole production run, we've got you covered.</p>
+        <p style="font-weight:600;">We're all about flexibilitywhether it's one sheet or a whole production run, we've got you covered.</p>
       </div>
       <div class="service-feature-card reveal slide-up stagger-5" style="grid-column:1 / -1;">
         <span style="color:#16A34A; font-weight:800; font-size:1.25rem; line-height:1;">✓</span>
@@ -472,151 +472,9 @@ require __DIR__ . '/../includes/service_hero.php';
         <div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.12em; color:var(--primary-gold, #D4AF37); margin-bottom:0.65rem;">05 / Care</div>
         <h4 style="color:var(--primary-gold); margin-bottom:0.5rem;">Step 5</h4>
         <p style="font-size:0.95rem; color:#CBD5E1; line-height:1.6; margin:0;">
-          Looking after your decal: wash by hand and avoid harsh scrubbing - its all about keeping it looking new for longer.
+          Looking after your decal: wash by hand and avoid harsh scrubbing - it's all about keeping it looking new for longer.
         </p>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- Direct Upload Card / CTA Section -->
-<section class="section section-white" id="upload-uv" style="padding-top:clamp(4.5rem, 6.5vw, 6.5rem); padding-bottom:clamp(4.5rem, 6.5vw, 6.5rem);">
-  <div class="container">
-    <div class="section-header text-center reveal slide-up">
-      <div class="section-label">Order UV DTF Transfers</div>
-      <h2>Get an Instant UV DTF Printing Quote</h2>
-      <p class="section-subtitle">
-        Upload your transparent artwork or logo sheet for quick turnaround production. UV DTF decals are supplied pre-masked with carrier tape for peel, stick and rub application.
-      </p>
-    </div>
-
-    <?= render_flash() ?>
-
-    <div class="upload-card reveal scale-in artwork-upload-component">
-      <form action="<?= url('api/submit-enquiry.php') ?>" method="POST" enctype="multipart/form-data">
-        <?= csrf_field() ?>
-        <input type="hidden" name="service_name" value="UV DTF Printing">
-
-        <div class="upload-studio-grid">
-          <div>
-            <div class="dropzone-container">
-              <input type="file" name="artwork_file" class="file-input" accept=".png,.jpg,.jpeg,.pdf,.ai,.psd,.svg" style="display:none;">
-              <div class="dropzone-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                  <polyline points="17 8 12 3 7 8"/>
-                  <line x1="12" y1="3" x2="12" y2="15"/>
-                </svg>
-              </div>
-              <div class="dropzone-title">Upload UV DTF artwork (transparent PNG or vector)</div>
-              <div class="dropzone-hint">Minimum 300 DPI, outlined fonts, 25 MB max</div>
-              <button type="button" class="btn btn-sm btn-outline-gold">Browse Files</button>
-            </div>
-
-            <div class="file-preview-area"></div>
-
-            <!-- UV DTF Estimated Print Summary Box -->
-            <div class="dtf-calc-result-box" style="background:#111111; border:1.5px solid #40351E; border-radius:10px; padding:1.25rem; margin-top:1.25rem;">
-              <div style="font-size:0.8rem; font-weight:800; color:#D4AF37; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.75rem;">
-                UV DTF Print Estimate Summary
-              </div>
-
-              <div class="dtf-calc-metrics">
-                <div class="dtf-metric-item">
-                  <span class="dtf-metric-label">Calculated Decal Area:</span>
-                  <span class="dtf-metric-value" id="uvCalcAreaDisplay">—</span>
-                </div>
-                <div class="dtf-metric-item">
-                  <span class="dtf-metric-label">Unit Rate</span>
-                  <span class="dtf-metric-value" id="uvCalcUnitRateDisplay">₹299.00</span>
-                </div>
-                <div class="dtf-metric-item">
-                  <span class="dtf-metric-label">Varnish Grade</span>
-                  <span class="dtf-metric-value" id="uvCalcFinishDisplay" style="color:#4ade80; font-size:1rem;">Gloss 3D</span>
-                </div>
-              </div>
-
-              <div style="display:flex; justify-content:space-between; align-items:baseline; padding-top:0.75rem; border-top:1px dashed #40351E;">
-                <div>
-                  <span style="font-weight:700; color:#F5F1E8; font-size:1.05rem;">Estimated Total:</span>
-                  <div style="font-size:0.75rem; color:#B8B1A3;">(Estimated, incl. 18% GST)</div>
-                </div>
-                <div style="text-align:right;">
-                  <span class="dtf-metric-value highlight-gold" id="uvCalcGrandTotalDisplay" style="font-size:1.6rem;">₹352.82</span>
-                </div>
-              </div>
-
-              <div style="background:rgba(212,175,55,0.08); border:1px solid #40351E; border-radius:6px; padding:0.6rem 0.85rem; margin-top:0.85rem; font-size:0.78rem; color:#FFD76A;">
-                ℹ UV DTF decals are supplied pre-masked with carrier tape for peel, stick, and rub application.
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <div class="form-grid">
-              <div class="form-group">
-                <label class="form-label">Target Substrate / Material <span class="required">*</span></label>
-                <select name="target_surface" class="form-control"
-                        data-enable-other="true"
-                        data-other-name="custom_target_surface"
-                        data-other-label="Specify Custom Substrate"
-                        data-other-placeholder="e.g. Anodized Aluminum, Powder-Coated Metal, Raw Timber">
-                  <option value="glassware" selected>Glassware / Bottles</option>
-                  <option value="tumblers">Stainless Steel Tumblers / Mugs</option>
-                  <option value="acrylic">Clear Acrylic / Plastic Packaging</option>
-                  <option value="wood_metal">Finished Wood / Metal Plates</option>
-                  <option value="general_hard">General Hard Surface</option>
-                  <option value="other">Other (Specify Custom Substrate)</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Quantity of Decals <span class="required">*</span></label>
-                <input type="number" name="quantity" id="uvQtyInput" class="form-control" value="1" min="1" oninput="runUvCalculation()" required>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Decal Width (Inches)</label>
-                <input type="number" step="0.1" name="width_inches" id="uvWidthInput" class="form-control" value="3.5" min="0.5" oninput="runUvCalculation()">
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Decal Height (Inches)</label>
-                <input type="number" step="0.1" name="height_inches" id="uvHeightInput" class="form-control" value="3.5" min="0.5" oninput="runUvCalculation()">
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Your Name <span class="required">*</span></label>
-                <input type="text" name="customer_name" class="form-control" placeholder="e.g. Priya Sharma" required>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Email Address <span class="required">*</span></label>
-                <input type="email" name="customer_email" class="form-control" placeholder="e.g. priya@studio.com" required>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Phone / WhatsApp <span class="required">*</span></label>
-                <input type="tel" name="customer_phone" class="form-control" placeholder="e.g. +91 93540 28199" required>
-              </div>
-
-              <div class="form-group full-width">
-                <label class="form-label">Special Finish or Spot Varnish Notes</label>
-                <textarea name="customer_notes" class="form-control" placeholder="Target substrate details (glass, metal, wood, acrylic), spot varnish requirements, or delivery deadline..."></textarea>
-              </div>
-            </div>
-
-            <div style="margin-top:2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
-              <small style="color:var(--slate-subtle); font-size:0.825rem;">
-                ✓ Waterproof &bull; Scratch-Resistant &bull; No Heat Press Needed
-              </small>
-              <button type="submit" class="btn btn-primary btn-lg">
-                <span>Request UV DTF Quotation</span> &rarr;
-              </button>
-            </div>
-          </div>
-        </div>
-      </form>
     </div>
   </div>
 </section>
@@ -753,67 +611,15 @@ require __DIR__ . '/../includes/service_hero.php';
   </div>
 </section>
 
-<!-- Visit Studio Section -->
-<section class="section section-white" style="padding-top:clamp(4.5rem, 6.5vw, 6.5rem); padding-bottom:clamp(4.5rem, 6.5vw, 6.5rem);">
-  <div class="container container-narrow text-center reveal slide-up">
-    <div class="section-label" style="justify-content:center; color:var(--crimson, #DC2626);">Location</div>
-    <h2 style="font-size:clamp(1.9rem, 3vw, 2.5rem); color:#F8FAFC; font-weight:800; line-height:1.24; margin-bottom:1rem;">
-      UV DTF Printing in Delhi: Visit Our Studio
-    </h2>
-    <p style="font-size:1.08rem; color:#CBD5E1; margin-bottom:1.5rem; line-height:1.65;">
-      Order UV DTF stickers and decals from our Delhi studio.
-    </p>
-    <div style="background:#111111; border:1px solid rgba(212,175,55,0.3); border-top:3px solid var(--primary-gold, #D4AF37); border-radius:14px; padding:1.75rem 2rem; margin:1.5rem auto; max-width:650px; box-shadow:0 8px 24px rgba(15,25,45,0.06);">
-      <p style="font-weight:700; color:#FFD76A; font-size:1.05rem; margin-bottom:0.5rem; line-height:1.5;">
-        Shop E-6, Chanakya Palace, Street No 21, Pankha Rd, near 40 Feet Road, Delhi 110059
-      </p>
-      <p style="margin:0; color:#CBD5E1; font-size:0.95rem;">
-        Call / WhatsApp:
-      </p>
-    </div>
-    <div style="margin-top:2rem;">
-      <a href="<?= url('contact') ?>" class="btn btn-primary btn-lg">
-        <span>Contact Printex Studio</span> &rarr;
-      </a>
-    </div>
-  </div>
-</section>
+<?php
+$locationTitle = 'UV DTF Printing in Delhi: Visit Our Studio';
+$locationIntro = 'Order UV DTF stickers and decals from our Delhi studio.';
+require __DIR__ . '/../includes/service-location.php';
+?>
 
 <script>
 function runUvCalculation() {
-  const w = parseFloat(document.getElementById('uvWidthInput')?.value) || 3.5;
-  const h = parseFloat(document.getElementById('uvHeightInput')?.value) || 3.5;
-  const qty = Math.max(1, parseInt(document.getElementById('uvQtyInput')?.value, 10) || 1);
-
-  const sqInches = w * h;
-  const totalSqIn = sqInches * qty;
-
-  const areaDisp = document.getElementById('uvCalcAreaDisplay');
-  if (areaDisp) {
-    areaDisp.textContent = `${w.toFixed(1)}" x ${h.toFixed(1)}" (${sqInches.toFixed(1)} sq in / decal)`;
-  }
-
-  let ratePerDecal = 45;
-  if (sqInches > 25) ratePerDecal = 95;
-  else if (sqInches > 12) ratePerDecal = 65;
-  else if (sqInches > 6) ratePerDecal = 45;
-  else ratePerDecal = 25;
-
-  let discountPct = 0;
-  if (qty >= 100) discountPct = 25;
-  else if (qty >= 50) discountPct = 15;
-  else if (qty >= 20) discountPct = 8;
-
-  const finalUnitPrice = ratePerDecal * (1 - (discountPct / 100));
-  const subtotal = finalUnitPrice * qty;
-  const gst = subtotal * 0.18;
-  const grandTotal = subtotal + gst;
-
-  const unitDisp = document.getElementById('uvCalcUnitRateDisplay');
-  if (unitDisp) unitDisp.textContent = '₹' + finalUnitPrice.toFixed(2);
-
-  const grandDisp = document.getElementById('uvCalcGrandTotalDisplay');
-  if (grandDisp) grandDisp.textContent = '₹' + grandTotal.toFixed(2);
+  // Prices are shared on request only, so no estimate is calculated on the page.
 }
 
 document.addEventListener('DOMContentLoaded', function() {

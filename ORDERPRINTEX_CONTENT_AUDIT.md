@@ -8,7 +8,7 @@
 
 ## EXECUTIVE SUMMARY & QUICK REFERENCE
 
-This document is a complete, line-by-line audit of all 14 primary public pages on the OrderPrintex website. Its purpose is to provide the website owner and development team with an exact roadmap of where every piece of text, headline, image, spec sheet, form field, and metadata originates, and precisely how each element should be edited.
+This document is a complete, line-by-line audit of all 14 primary public pages on the OrderPrintex website. it's purpose is to provide the website owner and development team with an exact roadmap of where every piece of text, headline, image, spec sheet, form field, and metadata originates, and precisely how each element should be edited.
 
 ### Simple Summary Table
 
@@ -610,7 +610,7 @@ This section clarifies exactly how catalog products, product detail pages, and p
 4. Click the **Edit** button in the Actions column next to the article.
 5. In the Edit Blog Article Form:
    - To change the headline: Edit the **Post Title** field.
-   - To change the clean URL: Edit the **URL Slug** field (note: modifying an existing slug will change its live URL).
+   - To change the clean URL: Edit the **URL Slug** field (note: modifying an existing slug will change it's live URL).
    - To change the category: Select from the **Category** dropdown.
    - To update the teaser: Edit the **Excerpt** field.
    - To edit the article body: Update the text/HTML inside the **Article Content** textarea.

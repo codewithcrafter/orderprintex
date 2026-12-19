@@ -64,7 +64,7 @@ require __DIR__ . '/../includes/service_hero.php';
         </p>
 
         <div class="service-cta-group" style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem;">
-          <a href="#upload-corporate" class="btn btn-primary btn-lg">
+          <a href="#serviceLeadHeroForm" class="btn btn-primary btn-lg">
             <span>Send us a Request Corporate Proposal</span> &rarr;
           </a>
           <a href="<?= url('contact') ?>" class="btn btn-outline btn-lg" style="border-color:rgba(212,175,55,0.4); color:#D4AF37;">
@@ -502,117 +502,6 @@ require __DIR__ . '/../includes/service_hero.php';
   </div>
 </section>
 
-<!-- Quote Form Section -->
-<section class="section section-white" id="upload-corporate" style="padding-top:clamp(4.5rem, 6.5vw, 6.5rem); padding-bottom:clamp(4.5rem, 6.5vw, 6.5rem);">
-  <div class="container">
-    <div class="section-header text-center reveal slide-up">
-      <div class="section-label">Proposal Studio</div>
-      <h2>Get an Instant Corporate Printing Quote</h2>
-      <p class="section-subtitle">
-        Upload your vector logo or brand kit with the product and quantity, and our team will send an itemised quotation. All corporate runs include a digital 3D mockup, official GST invoicing and optional luxury packaging.
-      </p>
-    </div>
-
-    <?= render_flash() ?>
-
-    <div class="upload-card reveal scale-in artwork-upload-component">
-      <form action="<?= url('api/submit-enquiry.php') ?>" method="POST" enctype="multipart/form-data">
-        <?= csrf_field() ?>
-        <input type="hidden" name="service_name" value="Corporate Printing">
-
-        <div class="upload-studio-grid">
-          <div>
-            <div class="dropzone-container">
-              <input type="file" name="artwork_file" class="file-input" accept=".ai,.eps,.pdf,.psd,.svg,.png" style="display:none;">
-              <div class="dropzone-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                  <polyline points="17 8 12 3 7 8"/>
-                  <line x1="12" y1="3" x2="12" y2="15"/>
-                </svg>
-              </div>
-              <div class="dropzone-title">Upload Company Logo or Brand Kit</div>
-              <div class="dropzone-hint">AI, EPS, PDF, PSD, SVG or PNG (Max 50MB)</div>
-              <button type="button" class="btn btn-sm btn-outline-gold">Select Brand Files</button>
-            </div>
-
-            <div class="file-preview-area"></div>
-
-            <div style="background:#111111; padding:1.25rem; border-radius:10px; margin-top:1.25rem; border:1.5px solid #40351E;">
-              <div style="font-size:0.85rem; font-weight:700; color:#D4AF37; margin-bottom:0.35rem; text-transform:uppercase; letter-spacing:0.06em;">
-                Corporate Production Highlights
-              </div>
-              <small style="color:#B8B1A3; display:block; font-size:0.8rem; line-height:1.5;">
-                ✓ Official GST Invoicing &bull; PAN-India Logistics &bull; Dedicated B2B Prepress Manager
-              </small>
-            </div>
-          </div>
-
-          <div>
-            <div class="form-grid">
-              <div class="form-group">
-                <label class="form-label">Product Category <span class="required">*</span></label>
-                <select name="product_category" class="form-control"
-                        data-enable-other="true"
-                        data-other-name="custom_product_category"
-                        data-other-label="Specify Custom Corporate Merchandise / Kit"
-                        data-other-placeholder="e.g. Leather Executive Folders, Wireless Charging Desk Mats, Custom Metal Medals">
-                  <option value="Executive Welcome Kit" selected>Executive Welcome / Onboarding Kits</option>
-                  <option value="Drinkware & Mugs">Ceramic Mugs & Stainless Steel Bottles</option>
-                  <option value="Corporate Apparel">Polo T-Shirts, Hoodies & Uniforms</option>
-                  <option value="Event Giveaways">Lanyards, Badges & Tote Bags</option>
-                  <option value="Packaging & Boxes">Custom Rigid Mailer Boxes</option>
-                  <option value="Multiple Products">Combination / Multi-Product Order</option>
-                  <option value="other">Other (Specify Custom Corporate Merchandise)</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Estimated Quantity <span class="required">*</span></label>
-                <input type="number" name="quantity" class="form-control" value="50" min="10" required>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Company Name <span class="required">*</span></label>
-                <input type="text" name="company_name" class="form-control" placeholder="Company Name" required>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Contact Person <span class="required">*</span></label>
-                <input type="text" name="customer_name" class="form-control" placeholder="Contact Person" required>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Work Email <span class="required">*</span></label>
-                <input type="email" name="customer_email" class="form-control" placeholder="work@company.com" required>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Phone / WhatsApp <span class="required">*</span></label>
-                <input type="tel" name="customer_phone" class="form-control" placeholder="+91 93540 28199" required>
-              </div>
-
-              <div class="form-group full-width">
-                <label class="form-label">Project Scope &amp; Target Delivery Date</label>
-                <textarea name="customer_notes" class="form-control" placeholder="Describe the occasion, items desired, recipient count, and target in-hand date..."></textarea>
-              </div>
-            </div>
-
-            <div style="margin-top:2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
-              <small style="color:var(--slate-subtle); font-size:0.825rem;">
-                ✓ Official GST Invoice &bull; Pre-production Proofing &bull; Express Metro Dispatch
-              </small>
-              <button type="submit" class="btn btn-primary btn-lg">
-                <span>Request Corporate Proposal</span> &rarr;
-              </button>
-            </div>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
-</section>
-
 <!-- Frequently Asked Questions About Corporate Printing -->
 <section class="section section-ivory" style="padding-top:clamp(4.5rem, 6.5vw, 6.5rem); padding-bottom:clamp(4.5rem, 6.5vw, 6.5rem);">
   <div class="container container-narrow">
@@ -735,31 +624,11 @@ require __DIR__ . '/../includes/service_hero.php';
   </div>
 </section>
 
-<!-- Visit Studio Section -->
-<section class="section section-white" style="padding-top:clamp(4.5rem, 6.5vw, 6.5rem); padding-bottom:clamp(4.5rem, 6.5vw, 6.5rem);">
-  <div class="container container-narrow text-center reveal slide-up">
-    <div class="section-label" style="justify-content:center; color:var(--crimson, #DC2626);">Location</div>
-    <h2 style="font-size:clamp(1.9rem, 3vw, 2.5rem); color:#F8FAFC; font-weight:800; line-height:1.24; margin-bottom:1rem;">
-      Corporate Printing in Delhi: Visit Our Studio
-    </h2>
-    <p style="font-size:1.08rem; color:#CBD5E1; margin-bottom:1.5rem; line-height:1.65;">
-      Order corporate merchandise from our Delhi studio.
-    </p>
-    <div style="background:#111111; border:1px solid rgba(212,175,55,0.3); border-top:3px solid var(--primary-gold, #D4AF37); border-radius:14px; padding:1.75rem 2rem; margin:1.5rem auto; max-width:650px; box-shadow:0 8px 24px rgba(15,25,45,0.06);">
-      <p style="font-weight:700; color:#FFD76A; font-size:1.05rem; margin-bottom:0.5rem; line-height:1.5;">
-        Shop E-6, Chanakya Palace, Street No 21, Pankha Rd, near 40 Feet Road, Delhi 110059
-      </p>
-      <p style="margin:0; color:#CBD5E1; font-size:0.95rem;">
-        Call / WhatsApp:
-      </p>
-    </div>
-    <div style="margin-top:2rem;">
-      <a href="<?= url('contact') ?>" class="btn btn-primary btn-lg">
-        <span>Contact Printex Studio</span> &rarr;
-      </a>
-    </div>
-  </div>
-</section>
+<?php
+$locationTitle = 'Corporate Printing in Delhi: Visit Our Studio';
+$locationIntro = 'Order corporate merchandise from our Delhi studio.';
+require __DIR__ . '/../includes/service-location.php';
+?>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {

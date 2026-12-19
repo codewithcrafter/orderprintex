@@ -62,9 +62,7 @@ $ytUrl = get_setting('youtube_url', 'https://www.youtube.com/@orderprintex');
           <a href="<?= service_url('t-shirt-printing') ?>">T-Shirt Printing</a>
           <a href="<?= service_url('corporate-printing') ?>">Corporate Printing</a>
           <a href="<?= service_url('custom-hoodie-printing') ?>">Custom Hoodie Printing</a>
-          <a href="<?= service_url('uv-printing') ?>">UV Printing Services</a>
-          <a href="<?= service_url('mug-cup-printing') ?>">Mug &amp; Cup Printing</a>
-        </div>
+         </div>
       </div>
 
       <!-- Col 3: Quick Navigation (Matches Primary Nav Pages) -->
@@ -187,3 +185,10 @@ $ytUrl = get_setting('youtube_url', 'https://www.youtube.com/@orderprintex');
 </body>
 
 </html>
+<?php
+// Rebuild FAQPage JSON-LD from the FAQs that are actually shown on this page
+if (!empty($GLOBALS['faqSchemaBufferLevel']) && ob_get_level() === $GLOBALS['faqSchemaBufferLevel'] && function_exists('seo_sync_faq_schema')) {
+    $__pageHtml = ob_get_clean();
+    unset($GLOBALS['faqSchemaBufferLevel']);
+    echo seo_sync_faq_schema($__pageHtml);
+}

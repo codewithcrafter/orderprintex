@@ -28,16 +28,16 @@ $featuredProducts = db_fetch_all("
     LIMIT 4
 ");
 
-// Fetch 3 latest published blog posts
+// 3 latest published blog posts for the home page (newest first)
 $latestBlogPosts = db_fetch_all("
-    SELECT p.id, p.title, p.slug, p.excerpt, p.featured_image, p.read_time, p.created_at,
-           c.name as category_name
+    SELECT p.title, p.slug, p.excerpt, p.featured_image, p.featured_image_alt, p.read_time, p.created_at,
+           c.name AS category_name
     FROM blog_posts p
     LEFT JOIN blog_categories c ON p.category_id = c.id
     WHERE p.status = 'published'
-    ORDER BY p.created_at DESC
+    ORDER BY p.created_at DESC, p.id DESC
     LIMIT 3
-");
+") ?: [];
 
 $heroHeading = get_setting('hero_heading', 'Premium DTF & UV DTF Transfers, Made in Delhi for All of India');
 $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and UV DTF transfers in bulk, with vivid colors, a soft-hand finish and strong wash durability. Trusted by apparel brands, print shops and promotional studios across India.');
@@ -47,7 +47,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
 <link rel="stylesheet" href="<?= url('assets/css/home-information.css?v=' . filemtime(__DIR__ . '/assets/css/home-information.css')) ?>">
 <div class="homepage-information" id="homepage-information">
 <!-- Meet Printex: Full-Width Photographic Banner Intro & Studio Philosophy -->
-<section class="studio-intro-section" id="meet-printex-section" aria-labelledby="meet-printex-title">
+<!-- <section class="studio-intro-section" id="meet-printex-section" aria-labelledby="meet-printex-title">
   <!-- Cinematic Full-Width Photographic Banner (75–85vh Desktop) -->
   <div class="studio-photo-banner">
     <!-- Background Production Visual with Carefully Balanced Gradient Overlay -->
@@ -78,36 +78,16 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
     </div>
   </div>
 
-  <!-- Studio Philosophy Section (Refined Layout Underneath the Banner) -->
-  <div class="studio-philosophy-section">
-    <div class="print-showcase-inner">
-      <div class="studio-bottom-editorial" data-print-motion>
-        <!-- Left: Studio Philosophy & Button -->
-        <div class="studio-bottom-left">
-          <div class="studio-kicker-label">&mdash; STUDIO PHILOSOPHY</div>
-          <p class="studio-philosophy-p">Printex is a Delhi-based printing studio specializing in DTF garment transfers and UV DTF decals.</p>
-          <p class="studio-philosophy-p">We help apparel brands, print shops, creators and businesses turn artwork into custom clothing, branded products and corporate gifts.</p>
-          <p class="studio-philosophy-p">From artwork checks to colour and finish checks, we take care of the details that make a print ready for your customers.</p>
-          <a class="print-explore studio-more-btn" href="<?= url('about') ?>"><span>More about Printex</span><span aria-hidden="true">&nearr;</span></a>
-        </div>
-
-        <!-- Right: Made for Bulk Orders Feature Box -->
-        <div class="studio-bottom-right">
-          <div class="studio-bulk-card">
-            <h3 class="bulk-card-title">MADE FOR BULK ORDERS</h3>
-            <p class="bulk-card-text">Soft-hand finish &bull; Strong adhesion &bull; Wash-durable &bull; Consistent batches</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+ 
 </section>
 
 <section class="print-showcase" aria-labelledby="print-showcase-title">
   <div class="print-showcase-inner">
     <header class="print-showcase-heading" data-print-motion>
-      <div class="print-eyebrow">OUR SPECIALTIES &bull; WHAT WE DO</div>
-      <h2 id="print-showcase-title">Our DTF, UV DTF and<br>Custom Printing Services</h2>
+      <div class="print-showcase-title">
+        <div class="print-eyebrow">OUR SPECIALTIES &bull; WHAT WE DO</div>
+        <h2 id="print-showcase-title">Our DTF, UV DTF and<br>Custom Printing Services</h2>
+      </div>
       <p>From DTF transfers for apparel to UV DTF decals for hard surfaces, we handle printing, curing and quality checks under one roof in Delhi.</p>
     </header>
 
@@ -222,7 +202,145 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
   </div>
 </section>
 
-<section class="printing-process" aria-labelledby="printing-process-title">
+<!-- DTF vs UV DTF comparison -->
+<section class="print-compare" id="dtf-vs-uv-dtf" aria-labelledby="print-compare-title">
+  <div class="print-showcase-inner">
+    <header class="print-showcase-heading">
+      <div class="print-showcase-title">
+        <div class="print-eyebrow">DTF VS UV DTF &bull; QUICK COMPARISON</div>
+        <h2 id="print-compare-title">DTF or UV DTF?<br>Pick the <em>Right Transfer</em></h2>
+      </div>
+      <p>
+        Choosing between DTF and UV DTF printing depends on which surface you want to print. If you want custom designs on T-shirts and more DTF printing is good for you and if you want to print on designs on mugs or other hard surfaces UV DTF printing is a better option.  
+      </p>
+    </header>
+
+    <div class="compare-duel">
+      <article class="compare-card">
+        <div class="compare-card-media">
+          <picture>
+            <source srcset="<?= url('assets/images/dtf_fabric_print.webp') ?>" type="image/webp">
+            <img src="<?= url('assets/images/dtf_fabric_print.jpg') ?>" alt="DTF transfer heat-pressed on a dark T-shirt" width="1200" height="896" loading="lazy" decoding="async">
+          </picture>
+          <span class="compare-card-badge">FOR FABRIC</span>
+        </div>
+        <div class="compare-card-body">
+          <h3>DTF Printing</h3>
+          <p>
+            Heat-press transfers for clothing. Get soft, flexible and long-lasting prints that stay bright wash after wash.
+          </p>
+          <ul class="compare-chips" aria-label="DTF works best on">
+            <li>T-shirts</li><li>Hoodies</li><li>Tote bags</li><li>Uniforms</li>
+          </ul>
+          <a class="print-explore" href="<?= service_url('dtf-printing') ?>"><span>Explore DTF Printing</span><span aria-hidden="true">&nearr;</span></a>
+        </div>
+      </article>
+
+      <div class="compare-vs" aria-hidden="true"><span>VS</span></div>
+
+      <article class="compare-card">
+        <div class="compare-card-media">
+          <picture>
+            <source srcset="<?= url('assets/images/uv_dtf_drinkware.webp') ?>" type="image/webp">
+            <img src="<?= url('assets/images/uv_dtf_drinkware.jpg') ?>" alt="UV DTF decal applied on a steel bottle" width="1200" height="896" loading="lazy" decoding="async">
+          </picture>
+          <span class="compare-card-badge">FOR HARD SURFACES</span>
+        </div>
+        <div class="compare-card-body">
+          <h3>UV DTF Printing</h3>
+          <p>
+            Peel-and-stick transfers with a raised, glossy finish. No heat press needed. Just peel, stick and rub onto a clean, dry surface.
+          </p>
+          <ul class="compare-chips" aria-label="UV DTF works best on">
+            <li>Bottles &amp; tumblers</li><li>Glass</li><li>Mugs</li><li>Packaging</li>
+          </ul>
+          <a class="print-explore" href="<?= service_url('uv-dtf-printing') ?>"><span>Explore UV DTF Printing</span><span aria-hidden="true">&nearr;</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- DTF & UV DTF raw material supply -->
+<section class="print-supplies" id="dtf-raw-materials" aria-labelledby="print-supplies-title">
+  <div class="print-showcase-inner">
+    <header class="print-showcase-heading">
+      <div class="print-showcase-title">
+        <div class="print-eyebrow">RAW MATERIAL SUPPLY &bull; DTF &amp; UV DTF</div>
+        <h2 id="print-supplies-title">We Also Supply<br><em>DTF &amp; UV DTF</em> Raw Material</h2>
+      </div>
+      <p>
+        Get high-quality DTF Roll, powder and ink from Printex. We provide the same quality materials we use for our own printing work. Contact us today for the latest prices and special bulk rates.
+      </p>
+    </header>
+
+    <div class="supply-grid">
+      <article class="supply-card">
+        <div class="supply-card-media supply-card-media--photo">
+          <picture>
+            <source srcset="<?= url('assets/images/supplies/dtf-roll-hot-peel-24inch.webp') ?>" type="image/webp">
+            <img src="<?= url('assets/images/supplies/dtf-roll-hot-peel-24inch.png') ?>" alt="White DTF film rolls, hot peel, 24 inch wide" width="920" height="928" loading="lazy" decoding="async">
+          </picture>
+          <span class="supply-card-badge">DTF FILM</span>
+        </div>
+        <div class="supply-card-body">
+          <h3>DTF Roll</h3>
+          <p>PET transfer film for DTF printers, designed for smooth printing and clean hot-peel transfer.</p>
+          <dl class="supply-specs">
+            <div><dt>Type</dt><dd>Hot Peel</dd></div>
+            <div><dt>Width</dt><dd>24 inch</dd></div>
+          </dl>
+          <a href="<?= url('contact') ?>" class="supply-btn" data-open-contact-modal data-app-name="DTF Roll (Hot Peel, 24 inch)"><span>Get Price</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="supply-card">
+        <div class="supply-card-media">
+          <picture>
+            <source srcset="<?= url('assets/images/supplies/dtf-hot-melt-powder.webp') ?>" type="image/webp">
+            <img src="<?= url('assets/images/supplies/dtf-hot-melt-powder.jpg') ?>" alt="White DTF hot melt adhesive powder with a foil pouch" width="766" height="755" loading="lazy" decoding="async">
+          </picture>
+          <span class="supply-card-badge">DTF POWDER</span>
+        </div>
+        <div class="supply-card-body">
+          <h3>DTF Hot Melt Powder</h3>
+          <p>Adhesive powder that bonds the DTF print to the fabric during heat pressing.</p>
+          <dl class="supply-specs">
+            <div><dt>Type</dt><dd>Hot Melt Adhesive</dd></div>
+            <div><dt>Use</dt><dd>DTF Transfers</dd></div>
+          </dl>
+          <a href="<?= url('contact') ?>" class="supply-btn" data-open-contact-modal data-app-name="DTF Hot Melt Powder"><span>Get Price</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="supply-card">
+        <div class="supply-card-media">
+          <picture>
+            <source srcset="<?= url('assets/images/supplies/dtf-5603-bulk-ink-cmyk.webp') ?>" type="image/webp">
+            <img src="<?= url('assets/images/supplies/dtf-5603-bulk-ink-cmyk.jpg') ?>" alt="DTF 5603 bulk ink bottles in cyan, magenta, yellow, black and white" width="1000" height="750" loading="lazy" decoding="async">
+          </picture>
+          <span class="supply-card-badge">DTF INK</span>
+        </div>
+        <div class="supply-card-body">
+          <h3>DTF 5603 Bulk Ink</h3>
+          <p>DTF printing ink available in CMYK colours (Cyan, Magenta, Yellow and Black) and White. It is made for DTF printers to produce bright colours, sharp details and smooth prints on transfer film.</p>
+          <dl class="supply-specs">
+            <div><dt>Series</dt><dd>5603</dd></div>
+            <div><dt>Colours</dt><dd class="supply-cmyk"><span class="c" title="Cyan">C</span><span class="m" title="Magenta">M</span><span class="y" title="Yellow">Y</span><span class="k" title="Black">K</span></dd></div>
+          </dl>
+          <a href="<?= url('contact') ?>" class="supply-btn" data-open-contact-modal data-app-name="DTF 5603 Bulk Ink (CMYK)"><span>Get Price</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="supply-note">
+      <p><strong>Need UV DTF material or a bulk order?</strong> Tell us what you need and how much, and we will send you a quote.</p>
+      <a href="<?= url('contact') ?>" class="compare-cta-btn" data-open-contact-modal data-app-name="DTF / UV DTF Raw Material"><span>Ask for a Quote</span><span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- <section class="printing-process" aria-labelledby="printing-process-title">
   <div class="print-showcase-inner">
     <header class="printing-process-heading" data-print-motion>
       <div><div class="print-eyebrow">CARE AT EVERY STAGE</div><h2 id="printing-process-title">Our Printing Process</h2></div>
@@ -283,225 +401,11 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
         </li>
       </ol>
     </div>
-    <div class="printing-process-note" data-print-motion>
-      <span class="print-eyebrow">PRINTING FOR YOUR BUSINESS</span>
-      <p>Gang sheets, branded apparel and corporate merchandise support your product range, team needs and promotional projects. A dependable print partner for apparel brands, designers, print shops and corporate teams who need consistent quality at scale.</p>
-      <span>Free prepress file check</span>
-    </div>
+
   </div>
-</section>
+</section> -->
 
-<section class="print-solutions" id="print-solutions-section" data-print-motion aria-labelledby="print-solutions-title">
-  <div class="print-showcase-inner">
-    <header class="solutions-heading">
-      <span class="print-eyebrow">PRINTING SOLUTIONS &amp; APPLICATIONS</span>
-      <h2 id="print-solutions-title">Custom Printing for Brands,<br>Businesses &amp; <em>Every Occasion</em></h2>
-      <p>From a personal gift to your next collection, put your design where it belongs.</p>
-    </header>
-
-    <div class="expanding-gallery-container" role="region" aria-label="Printing Applications Gallery">
-      <!-- ROW 1 -->
-      <div class="expanding-gallery-row" data-gallery-row="1">
-        <!-- 1. Personal Gifts (Default Expanded Panel) -->
-        <article class="gallery-panel active" data-panel-index="0" tabindex="0" role="button" aria-expanded="true" aria-label="Personal Gifts: Print a personal design for someone special.">
-          <div class="gallery-panel-bg">
-            <picture>
-              <source srcset="<?= url('assets/images/custom_stickers.webp') ?>" type="image/webp">
-              <img src="<?= url('assets/images/custom_stickers.jpg') ?>" alt="Personal Gifts - Personalized gift stickers and customized products" width="1200" height="896" loading="lazy">
-            </picture>
-            <div class="gallery-panel-overlay"></div>
-          </div>
-          <div class="gallery-vertical-label" aria-hidden="true">
-            <span class="gallery-panel-vtitle">Personal Gifts</span>
-          </div>
-          <div class="gallery-panel-content">
-            <div class="gallery-panel-header">
-              <span class="gallery-panel-tag">PERSONAL GIFTS</span>
-            </div>
-            <h3 class="gallery-panel-title">Personal Gifts</h3>
-            <p class="gallery-panel-desc">Print a personal design for someone special.</p>
-            <div class="gallery-panel-footer">
-              <a class="gallery-panel-link" href="<?= url('contact') ?>" data-app-name="Personal Gifts"><span>Inquire About Personal Gifts</span><span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 2. Couple T-Shirts -->
-        <article class="gallery-panel" data-panel-index="1" tabindex="0" role="button" aria-expanded="false" aria-label="Couple T-Shirts: Matching designs for two.">
-          <div class="gallery-panel-bg">
-            <picture>
-              <source srcset="<?= url('assets/images/custom_tshirt_apparel.webp') ?>" type="image/webp">
-              <img src="<?= url('assets/images/custom_tshirt_apparel.jpg') ?>" alt="Couple T-Shirts - Matching studio apparel and designs for two" width="1200" height="896" loading="lazy">
-            </picture>
-            <div class="gallery-panel-overlay"></div>
-          </div>
-          <div class="gallery-vertical-label" aria-hidden="true">
-            <span class="gallery-panel-vtitle">Couple T-Shirts</span>
-          </div>
-          <div class="gallery-panel-content">
-            <div class="gallery-panel-header">
-              <span class="gallery-panel-tag">COUPLE APPAREL</span>
-            </div>
-            <h3 class="gallery-panel-title">Couple T-Shirts</h3>
-            <p class="gallery-panel-desc">Matching designs for two.</p>
-            <div class="gallery-panel-footer">
-              <a class="gallery-panel-link" href="<?= service_url('t-shirt-printing') ?>" data-app-name="Couple T-Shirts"><span>Explore Couple T-Shirts</span><span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 3. Occasion Gifts -->
-        <article class="gallery-panel" data-panel-index="2" tabindex="0" role="button" aria-expanded="false" aria-label="Occasion Gifts: Personalized prints for celebrations.">
-          <div class="gallery-panel-bg">
-            <picture>
-              <source srcset="<?= url('assets/images/dtf_fabric_print.webp') ?>" type="image/webp">
-              <img src="<?= url('assets/images/dtf_fabric_print.jpg') ?>" alt="Occasion Gifts - Birthday and celebration custom prints" width="1200" height="896" loading="lazy">
-            </picture>
-            <div class="gallery-panel-overlay"></div>
-          </div>
-          <div class="gallery-vertical-label" aria-hidden="true">
-            <span class="gallery-panel-vtitle">Occasion Gifts</span>
-          </div>
-          <div class="gallery-panel-content">
-            <div class="gallery-panel-header">
-              <span class="gallery-panel-tag">OCCASION GIFTS</span>
-            </div>
-            <h3 class="gallery-panel-title">Occasion Gifts</h3>
-            <p class="gallery-panel-desc">Personalized prints for celebrations.</p>
-            <div class="gallery-panel-footer">
-              <a class="gallery-panel-link" href="<?= url('contact') ?>" data-app-name="Occasion Gifts"><span>Inquire About Occasion Gifts</span><span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 4. Wedding Packages -->
-        <article class="gallery-panel" data-panel-index="3" tabindex="0" role="button" aria-expanded="false" aria-label="Wedding Packages: Coordinated printing for your wedding occasion.">
-          <div class="gallery-panel-bg">
-            <picture>
-              <source srcset="<?= url('assets/images/packaging_box.webp') ?>" type="image/webp">
-              <img src="<?= url('assets/images/packaging_box.jpg') ?>" alt="Wedding Packages - Customized wedding gift and box packaging" width="1200" height="896" loading="lazy">
-            </picture>
-            <div class="gallery-panel-overlay"></div>
-          </div>
-          <div class="gallery-vertical-label" aria-hidden="true">
-            <span class="gallery-panel-vtitle">Wedding Packages</span>
-          </div>
-          <div class="gallery-panel-content">
-            <div class="gallery-panel-header">
-              <span class="gallery-panel-tag">WEDDING SUITES</span>
-            </div>
-            <h3 class="gallery-panel-title">Wedding Packages</h3>
-            <p class="gallery-panel-desc">Coordinated printing for your wedding occasion.</p>
-            <div class="gallery-panel-footer">
-              <a class="gallery-panel-link" href="<?= url('contact') ?>" data-app-name="Wedding Packages"><span>Inquire About Wedding Packages</span><span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <!-- ROW 2 -->
-      <div class="expanding-gallery-row" data-gallery-row="2">
-        <!-- 5. Corporate Gifts -->
-        <article class="gallery-panel" data-panel-index="4" tabindex="0" role="button" aria-expanded="false" aria-label="Corporate Gifts: Branded gifts for clients and teams.">
-          <div class="gallery-panel-bg">
-            <picture>
-              <source srcset="<?= url('assets/images/corporate_swag_kit.webp') ?>" type="image/webp">
-              <img src="<?= url('assets/images/corporate_swag_kit.jpg') ?>" alt="Corporate Gifts - Branded corporate welcome kits and gift sets" width="1200" height="896" loading="lazy">
-            </picture>
-            <div class="gallery-panel-overlay"></div>
-          </div>
-          <div class="gallery-vertical-label" aria-hidden="true">
-            <span class="gallery-panel-vtitle">Corporate Gifts</span>
-          </div>
-          <div class="gallery-panel-content">
-            <div class="gallery-panel-header">
-              <span class="gallery-panel-tag">CORPORATE SWAG</span>
-            </div>
-            <h3 class="gallery-panel-title">Corporate Gifts</h3>
-            <p class="gallery-panel-desc">Branded gifts for clients and teams.</p>
-            <div class="gallery-panel-footer">
-              <a class="gallery-panel-link" href="<?= service_url('corporate-printing') ?>" data-app-name="Corporate Gifts"><span>Explore Corporate Printing</span><span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 6. Custom T-Shirts -->
-        <article class="gallery-panel" data-panel-index="5" tabindex="0" role="button" aria-expanded="false" aria-label="Custom T-Shirts: Your artwork on everyday apparel.">
-          <div class="gallery-panel-bg">
-            <picture>
-              <source srcset="<?= url('assets/images/streetwear_tee.webp') ?>" type="image/webp">
-              <img src="<?= url('assets/images/streetwear_tee.jpg') ?>" alt="Custom T-Shirts - Premium graphic tees and custom apparel" width="1200" height="896" loading="lazy">
-            </picture>
-            <div class="gallery-panel-overlay"></div>
-          </div>
-          <div class="gallery-vertical-label" aria-hidden="true">
-            <span class="gallery-panel-vtitle">Custom T-Shirts</span>
-          </div>
-          <div class="gallery-panel-content">
-            <div class="gallery-panel-header">
-              <span class="gallery-panel-tag">CUSTOM APPAREL</span>
-            </div>
-            <h3 class="gallery-panel-title">Custom T-Shirts</h3>
-            <p class="gallery-panel-desc">Your artwork on everyday apparel.</p>
-            <div class="gallery-panel-footer">
-              <a class="gallery-panel-link" href="<?= service_url('t-shirt-printing') ?>" data-app-name="Custom T-Shirts"><span>Explore T-Shirt Printing</span><span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 7. Printed Mugs -->
-        <article class="gallery-panel" data-panel-index="6" tabindex="0" role="button" aria-expanded="false" aria-label="Printed Mugs: Personal messages and logos on drinkware.">
-          <div class="gallery-panel-bg">
-            <picture>
-              <source srcset="<?= url('assets/images/uv_dtf_drinkware.webp') ?>" type="image/webp">
-              <img src="<?= url('assets/images/uv_dtf_drinkware.jpg') ?>" alt="Printed Mugs - Personalized printed mugs, tumblers and drinkware" width="1200" height="896" loading="lazy">
-            </picture>
-            <div class="gallery-panel-overlay"></div>
-          </div>
-          <div class="gallery-vertical-label" aria-hidden="true">
-            <span class="gallery-panel-vtitle">Printed Mugs</span>
-          </div>
-          <div class="gallery-panel-content">
-            <div class="gallery-panel-header">
-              <span class="gallery-panel-tag">DRINKWARE &amp; MUGS</span>
-            </div>
-            <h3 class="gallery-panel-title">Printed Mugs</h3>
-            <p class="gallery-panel-desc">Personal messages and logos on drinkware.</p>
-            <div class="gallery-panel-footer">
-              <a class="gallery-panel-link" href="<?= service_url('uv-dtf-printing') ?>" data-app-name="Printed Mugs"><span>Explore UV DTF Printing</span><span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 8. Branded Merchandise (Default Expanded Panel for Row 2) -->
-        <article class="gallery-panel active" data-panel-index="7" tabindex="0" role="button" aria-expanded="true" aria-label="Branded Merchandise: Products that carry your business identity.">
-          <div class="gallery-panel-bg">
-            <picture>
-              <source srcset="<?= url('assets/images/branding_stationery.webp') ?>" type="image/webp">
-              <img src="<?= url('assets/images/branding_stationery.jpg') ?>" alt="Branded Merchandise - Custom promotional products and stationery" width="1200" height="896" loading="lazy">
-            </picture>
-            <div class="gallery-panel-overlay"></div>
-          </div>
-          <div class="gallery-vertical-label" aria-hidden="true">
-            <span class="gallery-panel-vtitle">Branded Merchandise</span>
-          </div>
-          <div class="gallery-panel-content">
-            <div class="gallery-panel-header">
-              <span class="gallery-panel-tag">BRANDED MERCH</span>
-            </div>
-            <h3 class="gallery-panel-title">Branded Merchandise</h3>
-            <p class="gallery-panel-desc">Products that carry your business identity.</p>
-            <div class="gallery-panel-footer">
-              <a class="gallery-panel-link" href="<?= service_url('corporate-printing') ?>" data-app-name="Branded Merchandise"><span>Explore Corporate Merchandise</span><span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="print-faq" aria-labelledby="print-faq-title">
+<section class="print-faq" id="faq" aria-labelledby="print-faq-title">
   <div class="print-showcase-inner print-faq-layout">
     <header data-print-motion>
       <div class="print-eyebrow">BEFORE YOU PRINT</div>
@@ -511,28 +415,14 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
     <div class="print-faq-list">
       <article class="faq-item active" data-category="all">
         <h3>
-          <button type="button" class="faq-trigger" id="home-faq-question-0" aria-expanded="true" aria-controls="home-faq-answer-0">
-            <span>What's the difference between DTF and UV DTF?</span>
+          <button type="button" class="faq-trigger" id="home-faq-question-5" aria-expanded="true" aria-controls="home-faq-answer-5">
+            <span>Why Choose Printex?</span>
             <span class="print-faq-icon" aria-hidden="true">+</span>
           </button>
         </h3>
-        <div class="print-faq-panel" id="home-faq-answer-0" role="region" aria-labelledby="home-faq-question-0">
+        <div class="print-faq-panel" id="home-faq-answer-5" role="region" aria-labelledby="home-faq-question-5">
           <div class="print-faq-answer">
-            <p><strong>DTF (Direct-to-Film)</strong> is designed for apparel and fabrics (cotton, poly, canvas, hoodies). Artwork is printed onto PET transfer film and heat-pressed onto garments. <strong>UV DTF</strong> creates peel-and-stick decals for hard, non-porous surfaces such as glass, metal sipper bottles, acrylic, ceramic, wood, and rigid packaging with no heat press required.</p>
-          </div>
-        </div>
-      </article>
-
-      <article class="faq-item" data-category="all">
-        <h3>
-          <button type="button" class="faq-trigger" id="home-faq-question-1" aria-expanded="false" aria-controls="home-faq-answer-1">
-            <span>What file formats and specifications should I upload?</span>
-            <span class="print-faq-icon" aria-hidden="true">+</span>
-          </button>
-        </h3>
-        <div class="print-faq-panel" id="home-faq-answer-1" role="region" aria-labelledby="home-faq-question-1">
-          <div class="print-faq-answer">
-            <p>We accept <strong>PNG, PDF, AI, PSD, and SVG</strong> up to 25 MB via our upload form. For best results, supply artwork at <strong>300 DPI</strong> at 100% target print size with a <strong>transparent background</strong>. Convert all typography to outlines in vector formats, and embed color profiles. Every submitted file receives a complimentary prepress check before production.</p>
+            <p>Printex offers high-quality products and a great printing experience. With over <strong>12 years of experience</strong>, we understand our customers' needs and focus on delivering the best results. We also provide reliable <strong>after-sales support</strong> to help our customers whenever they need us.</p>
           </div>
         </div>
       </article>
@@ -546,7 +436,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
         </h3>
         <div class="print-faq-panel" id="home-faq-answer-2" role="region" aria-labelledby="home-faq-question-2">
           <div class="print-faq-answer">
-            <p>Standard production time is <strong>24–48 hours</strong> for DTF gang sheets and UV DTF decals once artwork is approved. Custom garment printing and corporate welcome kits generally dispatch within <strong>2–4 business days</strong>. We ship PAN-India with express tracked courier partners directly to your doorstep.</p>
+            <p>Orders dispatch within <strong>2–4 business days</strong> of artwork approval, for DTF gang sheets, UV DTF decals, custom garments and corporate welcome kits alike. We ship PAN-India with express tracked courier partners directly to your doorstep.</p>
           </div>
         </div>
       </article>
@@ -575,20 +465,6 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
         <div class="print-faq-panel" id="home-faq-answer-4" role="region" aria-labelledby="home-faq-question-4">
           <div class="print-faq-answer">
             <p>Our DTF transfers are tested for <strong>50+ machine washes</strong> without cracking or color loss when heat-pressed properly. For maximum longevity, wash garments inside-out in cold or lukewarm water, tumble dry on low or line dry in shade, and do not iron directly on the printed graphic.</p>
-          </div>
-        </div>
-      </article>
-
-      <article class="faq-item" data-category="all">
-        <h3>
-          <button type="button" class="faq-trigger" id="home-faq-question-5" aria-expanded="false" aria-controls="home-faq-answer-5">
-            <span>Can I gang multiple designs onto one single roll or sheet?</span>
-            <span class="print-faq-icon" aria-hidden="true">+</span>
-          </button>
-        </h3>
-        <div class="print-faq-panel" id="home-faq-answer-5" role="region" aria-labelledby="home-faq-question-5">
-          <div class="print-faq-answer">
-            <p>Yes! Gang sheets are our specialty. You can pack as many different graphics, chest logos, sleeve prints, and neck tags onto a 22-inch wide roll as will fit, with no per-design setup fees. Simply leave at least 0.25 to 0.5 inches of spacing between graphics for easy cutting.</p>
           </div>
         </div>
       </article>
@@ -623,7 +499,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
         </p>
 
         <div class="hero-ctas">
-          <a href="#upload-studio" class="btn btn-primary btn-lg">
+          <a href="<?= url('contact') ?>#contact-form" class="btn btn-primary btn-lg">
             <span>Get Bulk Quote</span>
             <svg style="width:16px;height:16px;fill:currentColor;" viewBox="0 0 20 20">
               <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
@@ -659,7 +535,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
             </div>
             <div>
               <div class="highlight-text">Delivery Across India</div>
-              <small style="color:var(--slate-light);">Dispatch in 1–3 business days after proof approval</small>
+              <small style="color:var(--slate-light);">Dispatch in 2–4 business days after proof approval</small>
             </div>
           </div>
         </div>
@@ -692,7 +568,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
     <div class="marquee-item">WASH-DURABLE DTF PRINTS <span class="marquee-dot"></span></div>
     <div class="marquee-item">ICC-CALIBRATED COLOR <span class="marquee-dot"></span></div>
     <div class="marquee-item">TIERED BULK PRICING <span class="marquee-dot"></span></div>
-    <div class="marquee-item">1–3 DAY TURNAROUND <span class="marquee-dot"></span></div>
+    <div class="marquee-item">2–4 DAY TURNAROUND <span class="marquee-dot"></span></div>
     <div class="marquee-item">TRACKED DELIVERY PAN-INDIA <span class="marquee-dot"></span></div>
     <div class="marquee-item">PREMIUM INKS &amp; FILMS <span class="marquee-dot"></span></div>
   </div>
@@ -700,7 +576,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
     <div class="marquee-item">WASH-DURABLE DTF PRINTS <span class="marquee-dot"></span></div>
     <div class="marquee-item">ICC-CALIBRATED COLOR <span class="marquee-dot"></span></div>
     <div class="marquee-item">TIERED BULK PRICING <span class="marquee-dot"></span></div>
-    <div class="marquee-item">1–3 DAY TURNAROUND <span class="marquee-dot"></span></div>
+    <div class="marquee-item">2–4 DAY TURNAROUND <span class="marquee-dot"></span></div>
     <div class="marquee-item">TRACKED DELIVERY PAN-INDIA <span class="marquee-dot"></span></div>
     <div class="marquee-item">PREMIUM INKS &amp; FILMS <span class="marquee-dot"></span></div>
   </div>
@@ -709,136 +585,12 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
 <!-- ========================================================================
      SECTION 2: PROMINENT UPLOAD YOUR DESIGN WORKBENCH
      ======================================================================== -->
-<section class="section section-white" id="upload-studio">
-  <div class="container">
-    <div class="section-header text-center reveal slide-up">
-      <div class="section-label">FREE PREPRESS CHECK</div>
-      <h2>Send Your Artwork, Get a Detailed Quote</h2>
-      <p class="section-subtitle">
-        Upload your design and our prepress team will check the resolution, transparency and sheet layout before quoting. No advance payment needed.
-      </p>
-    </div>
 
-    <?= render_flash() ?>
-
-    <div class="upload-card reveal scale-in artwork-upload-component">
-      <form action="<?= url('api/submit-enquiry.php') ?>" method="POST" enctype="multipart/form-data" id="homepageUploadForm">
-        <?= csrf_field() ?>
-
-        <div class="upload-studio-grid">
-          
-          <!-- Left: Drag & Drop Dropzone + File Preview -->
-          <div>
-            <div class="dropzone-container" id="artworkDropzone">
-              <input type="file" name="artwork_file" class="file-input" id="artworkFileInput" accept=".png,.jpg,.jpeg,.pdf,.ai,.psd,.svg" style="display:none;">
-              <div class="dropzone-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                  <polyline points="17 8 12 3 7 8"/>
-                  <line x1="12" y1="3" x2="12" y2="15"/>
-                </svg>
-              </div>
-              <div class="dropzone-title">Drag and drop your artwork here, or <span class="text-gold" style="text-decoration:underline; cursor:pointer;">Browse Files</span></div>
-              <div class="dropzone-hint">PNG, JPG, PDF, AI, PSD, SVG (max 25 MB). 300 DPI with a transparent background.</div>
-              <button type="button" class="btn btn-sm btn-outline-gold" onclick="document.getElementById('artworkFileInput').click();">Choose Artwork File</button>
-            </div>
-
-            <!-- Real-time File Preview Area -->
-            <div class="file-preview-area" id="filePreviewArea"></div>
-
-            <!-- Print Dimensions Footprint Meter -->
-            <div style="background:var(--ivory); padding:1.25rem; border-radius:var(--radius-sm); margin-top:1.25rem; border:1px solid var(--border-light);">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-size:0.85rem; font-weight:700; color:var(--navy);">Estimated Print Area</span>
-                <strong class="sq-inches-display text-navy" style="font-size:1.15rem; color:var(--blue);">—</strong>
-              </div>
-              <small style="color:var(--slate-light); display:block; margin-top:4px; font-size:0.78rem;">
-                Enter width and height to see the sheet area. It helps us plan your layout and keep your cost low.
-              </small>
-            </div>
-          </div>
-
-          <!-- Right: Print Specs & Customer Details -->
-          <div>
-            <div class="form-grid">
-              <div class="form-group">
-                <label class="form-label" for="serviceSelect">
-                  Service Required <span class="required">*</span>
-                </label>
-                <select name="service_name" id="serviceSelect" class="form-control" required
-                        data-enable-other="true"
-                        data-other-name="custom_service_name"
-                        data-other-label="Specify Custom Printing Service"
-                        data-other-placeholder="e.g. Sublimation Mugs, Screen Printed Posters, Metallic Decals">
-                  <option value="DTF Printing" selected>DTF Printing (Garment Transfers)</option>
-                  <option value="UV DTF Printing">UV DTF Printing (Hard Surface Decals)</option>
-                  <option value="T-Shirt Printing">T-Shirt Printing</option>
-                  <option value="Corporate Printing">Corporate Gifts &amp; Merchandise</option>
-                  <option value="other">Other (Specify Custom Service)</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="qtyInput">
-                  Quantity / Sheets <span class="required">*</span>
-                </label>
-                <input type="number" name="quantity" id="qtyInput" class="form-control" min="1" placeholder="e.g. 50" required>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="widthInput">Width (Inches)</label>
-                <input type="number" step="0.1" name="width_inches" id="widthInput" class="form-control" placeholder="e.g. 22">
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="heightInput">Height / Length (Inches)</label>
-                <input type="number" step="0.1" name="height_inches" id="heightInput" class="form-control" placeholder="e.g. 36">
-              </div>
-
-              <div class="form-group full-width">
-                <label class="form-label" for="notesInput">Special Instructions</label>
-                <textarea name="customer_notes" id="notesInput" class="form-control" placeholder="Fabric or surface type, color notes, deadline or any other detail"></textarea>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="custName">Your Name / Brand <span class="required">*</span></label>
-                <input type="text" name="customer_name" id="custName" class="form-control" placeholder="e.g. Rahul Sharma / Your Brand" required>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="custEmail">Email Address <span class="required">*</span></label>
-                <input type="email" name="customer_email" id="custEmail" class="form-control" placeholder="you@example.com" required>
-              </div>
-
-              <div class="form-group full-width">
-                <label class="form-label" for="custPhone">Phone / WhatsApp Number <span class="required">*</span></label>
-                <input type="tel" name="customer_phone" id="custPhone" class="form-control" placeholder="+91 98XXX XXXXX" required>
-              </div>
-            </div>
-
-            <div class="quote-submit-bar" style="margin-top:2rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1.25rem;">
-              <small style="color:var(--slate-subtle); font-size:0.825rem;">
-                ✓ Free file check &bull; Quote within 24 hours &bull; Dispatch across India
-              </small>
-              <button type="submit" class="btn btn-primary btn-lg quote-submit-btn">
-                <span>Submit Artwork &amp; Get Quote</span>
-                <svg style="width:16px;height:16px;fill:currentColor;" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
-                </svg>
-              </button>
-            </div>
-          </div>
-
-        </div>
-      </form>
-    </div>
-  </div>
-</section>
 
 <!-- ========================================================================
      SECTION 3: COMMERCIAL SHOWCASE / POPULAR PRINTING PRODUCTS (EXACTLY 3 PRODUCTS)
      ======================================================================== -->
-<section class="section section-ivory" id="products-showcase">
+<!-- <section class="section section-ivory" id="products-showcase">
   <div class="container">
     <div class="section-header text-center reveal slide-up">
       <div class="section-label" style="justify-content:center;">OUR BESTSELLERS</div>
@@ -849,11 +601,9 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
     </div>
 
     <?php
-    // Fetch live product data mapped strictly by exact product slug to guarantee correct routing
     $showcaseDb = [];
     $rawShowcase = db_fetch_all("
-        SELECT p.id, p.sku, p.title, p.slug, p.short_desc, p.image_url, p.badge,
-               p.starting_price, p.price_unit, p.min_order, c.name as category_name
+        SELECT p.*, c.name as category_name
         FROM products p
         LEFT JOIN categories c ON p.category_id = c.id
         WHERE p.slug IN ('custom-dtf-gang-sheet', 'custom-uv-dtf-decal-sheet', 'streetwear-oversized-tee')
@@ -939,13 +689,9 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
               <?= e($prod['short_desc']) ?>
             </p>
 
-            <!-- Starting Price Row -->
+           
             <div class="product-pricing-row">
-              <div class="product-price-box">
-                <span class="price-label">Starting at</span>
-                <span class="price-val"><?= format_product_price($prod['starting_price']) ?></span>
-                <span class="price-unit"><?= e($prod['price_unit']) ?></span>
-              </div>
+              <?= render_card_price($prod + ['price_on_request' => $showcaseDb[$prod['slug']]['price_on_request'] ?? 0]) ?>
               <span class="product-min-order"><?= e($prod['min_order']) ?></span>
             </div>
 
@@ -962,7 +708,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
       <?php endforeach; ?>
     </div>
 
-    <!-- Prominent "View All Products" Button -->
+   
     <div style="text-align:center; margin-top:3.5rem;" class="reveal slide-up">
       <a href="<?= url('products') ?>" class="btn btn-outline btn-lg cta-wide-btn" style="border-color:var(--primary-gold); color:var(--bright-gold); background:var(--bg-surface);">
         <span>View All Products</span>
@@ -977,12 +723,12 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
       </div>
     </div>
   </div>
-</section>
+</section> -->
 
 <!-- ========================================================================
      SECTION 4: FEATURED PORTFOLIO SHOWCASE (4 PREVIEWS)
      ======================================================================== -->
-<section class="section section-white">
+<!-- <section class="section section-white">
   <div class="container">
     <div class="section-header text-center reveal slide-up">
       <div class="section-label" style="justify-content:center;">OUR WORK</div>
@@ -1034,7 +780,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
       <?php endforeach; ?>
     </div>
 
-    <!-- Prominent "View Full Portfolio" Button -->
+   
     <div style="text-align:center; margin-top:3.25rem;" class="reveal slide-up">
       <a href="<?= url('gallery') ?>" class="btn btn-outline btn-lg cta-wide-btn">
         <span>View Full Portfolio</span>
@@ -1044,12 +790,12 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
       </a>
     </div>
   </div>
-</section>
+</section> -->
 
 <!-- ========================================================================
      SECTION 7: FORWARD WORKFLOW
      ======================================================================== -->
-<section class="section section-workflow" id="workflow">
+<!-- <section class="section section-workflow" id="workflow">
   <div class="container">
     <div class="section-header text-center reveal slide-up">
       <div class="section-label" style="justify-content:center;">HOW IT WORKS</div>
@@ -1060,7 +806,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
     </div>
 
     <div class="workflow-grid">
-      <!-- 01 -->
+     
       <div class="workflow-card reveal slide-up stagger-1">
         <div class="workflow-header">
           <span class="workflow-num">01</span>
@@ -1072,7 +818,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
         </p>
       </div>
 
-      <!-- 02 -->
+     
       <div class="workflow-card reveal slide-up stagger-2">
         <div class="workflow-header">
           <span class="workflow-num">02</span>
@@ -1084,7 +830,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
         </p>
       </div>
 
-      <!-- 03 -->
+     
       <div class="workflow-card reveal slide-up stagger-3">
         <div class="workflow-header">
           <span class="workflow-num">03</span>
@@ -1096,11 +842,12 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
       </div>
     </div>
   </div>
-</section>
+</section> -->
 
 <!-- ========================================================================
-     SECTION 8: LATEST BLOG POSTS & PRINTING GUIDES
+     SECTION 8: LATEST BLOG POSTS (3 newest published posts from admin)
      ======================================================================== -->
+<?php if (!empty($latestBlogPosts)): ?>
 <section class="section section-white">
   <div class="container">
     <div class="section-header text-center reveal slide-up">
@@ -1111,55 +858,31 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
       </p>
     </div>
 
-    <?php
-    $guidePosts = [
-      [
-        'category_name' => 'GARMENT & APPAREL',
-        'title' => 'DTF Printing Explained: How Direct-to-Film Transfers Work',
-        'excerpt' => 'Learn how DTF printing works, how it compares with vinyl and screen printing, and the pressing temperature and time that give the best wash durability.',
-        'alt' => 'DTF transfer printed on a dark T-shirt',
-        'featured_image' => $latestBlogPosts[0]['featured_image'] ?? 'assets/images/dtf_fabric_print.jpg',
-        'created_at' => $latestBlogPosts[0]['created_at'] ?? date('Y-m-d'),
-        'read_time' => $latestBlogPosts[0]['read_time'] ?? '5 min read',
-        'slug' => $latestBlogPosts[0]['slug'] ?? 'dtf-printing-explained'
-      ],
-      [
-        'category_name' => 'COMPARISONS',
-        'title' => 'DTF vs UV DTF: Which Transfer Should You Choose?',
-        'excerpt' => 'A simple breakdown of where each one works best: DTF for fabrics and apparel, UV DTF for mugs, bottles, glass and other hard surfaces.',
-        'alt' => 'DTF and UV DTF transfers shown side by side',
-        'featured_image' => $latestBlogPosts[1]['featured_image'] ?? 'assets/images/uv_dtf_drinkware.jpg',
-        'created_at' => $latestBlogPosts[1]['created_at'] ?? date('Y-m-d'),
-        'read_time' => $latestBlogPosts[1]['read_time'] ?? '4 min read',
-        'slug' => $latestBlogPosts[1]['slug'] ?? 'dtf-vs-uv-dtf'
-      ],
-      [
-        'category_name' => 'PRINTING GUIDES',
-        'title' => 'How to Prepare Artwork for DTF Gang Sheets',
-        'excerpt' => 'File formats, 300 DPI resolution, transparent backgrounds and spacing tips that save film and help you avoid reprints.',
-        'alt' => 'Designer arranging artwork on a DTF gang sheet',
-        'featured_image' => $latestBlogPosts[2]['featured_image'] ?? 'assets/images/custom_tshirt_apparel.jpg',
-        'created_at' => $latestBlogPosts[2]['created_at'] ?? date('Y-m-d'),
-        'read_time' => $latestBlogPosts[2]['read_time'] ?? '6 min read',
-        'slug' => $latestBlogPosts[2]['slug'] ?? 'how-to-prepare-artwork-for-dtf-gang-sheets'
-      ]
-    ];
-    ?>
-
-    <div class="home-blog-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:2rem;">
-      <?php foreach ($guidePosts as $idx => $post): ?>
+    <div class="home-blog-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 380px)); justify-content:center; gap:2rem;">
+      <?php foreach ($latestBlogPosts as $idx => $post):
+        $postImage = !empty($post['featured_image']) ? $post['featured_image'] : 'assets/images/dtf_fabric_print.jpg';
+        // Uploaded via the live admin: the file may only exist on the live server, so show it from there
+        $postImageSrc = (preg_match('#^https?://#i', $postImage) || is_file(__DIR__ . '/' . ltrim($postImage, '/')))
+            ? url($postImage)
+            : 'https://orderprintex.com/' . ltrim($postImage, '/');
+        $postAlt = !empty($post['featured_image_alt']) ? $post['featured_image_alt'] : $post['title'];
+        $postExcerpt = trim(strip_tags((string) ($post['excerpt'] ?? '')));
+      ?>
         <article class="blog-card reveal slide-up stagger-<?= $idx + 1 ?>">
-          <div style="position:relative; height:200px; overflow:hidden; background:#121212;">
-            <img src="<?= url($post['featured_image']) ?>" alt="<?= e($post['alt']) ?>" width="1200" height="896" style="width:100%; height:100%; object-fit:cover; transition:transform 0.4s ease;" loading="lazy">
+          <a href="<?= blog_url($post['slug']) ?>" style="position:relative; display:block; height:200px; overflow:hidden; background:#121212;">
+            <img src="<?= e($postImageSrc) ?>" alt="<?= e($postAlt) ?>" width="1200" height="896" style="width:100%; height:100%; object-fit:cover; transition:transform 0.4s ease;" loading="lazy"
+                 onerror="this.onerror=null;this.src='<?= url('assets/images/dtf_fabric_print.jpg') ?>';">
+            <?php if (!empty($post['category_name'])): ?>
             <span style="position:absolute; top:12px; left:12px; background:var(--bg-card); color:var(--primary-gold); border:1px solid rgba(212,175,55,0.4); font-size:0.75rem; font-weight:700; padding:4px 10px; border-radius:4px; text-transform:uppercase; letter-spacing:0.04em;">
               <?= e($post['category_name']) ?>
             </span>
-          </div>
-          
+            <?php endif; ?>
+          </a>
+
           <div style="padding:1.75rem; display:flex; flex-direction:column; flex:1;">
             <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; color:var(--slate-light); margin-bottom:0.75rem;">
               <span><?= date('M d, Y', strtotime($post['created_at'])) ?></span>
-              <span><?= e($post['read_time']) ?></span>
+              <?php if (!empty($post['read_time'])): ?><span><?= e($post['read_time']) ?></span><?php endif; ?>
             </div>
 
             <h3 style="font-size:1.15rem; line-height:1.4; margin-bottom:0.75rem; font-family:var(--font-sans); font-weight:700;">
@@ -1168,11 +891,13 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
               </a>
             </h3>
 
+            <?php if ($postExcerpt !== ''): ?>
             <p style="color:var(--slate); font-size:0.88rem; line-height:1.55; margin-bottom:1.5rem; flex:1; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;">
-              <?= e($post['excerpt']) ?>
+              <?= e($postExcerpt) ?>
             </p>
+            <?php endif; ?>
 
-            <div>
+            <div style="margin-top:auto;">
               <a href="<?= blog_url($post['slug']) ?>" style="color:var(--blue); font-weight:700; font-size:0.88rem; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
                 <span>Read Full Article</span> &rarr;
               </a>
@@ -1192,11 +917,12 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
     </div>
   </div>
 </section>
+<?php endif; ?>
 
 <!-- ========================================================================
      SECTION 9: CLOSING STUDIO CALL TO ACTION
      ======================================================================== -->
-<section class="section section-navy" style="text-align:center; border-top:2px solid var(--border-gold);">
+<!-- <section class="section section-navy" style="text-align:center; border-top:2px solid var(--border-gold);">
   <div class="container container-readable reveal slide-up">
     <div class="section-label" style="justify-content:center;">READY TO PRINT?</div>
     <h2 style="font-size:clamp(2.2rem, 3.8vw, 3.5rem); margin-bottom:1.25rem;">
@@ -1210,7 +936,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
       <a href="https://wa.me/919354028199" target="_blank" rel="noopener" class="btn btn-navy btn-lg" style="color:#25D366; border-color:#25D366;">
         <span>Chat on WhatsApp</span>
       </a>
-      <a href="#upload-studio" class="btn btn-primary btn-lg">
+      <a href="<?= url('contact') ?>#contact-form" class="btn btn-primary btn-lg">
         <span>Upload Your Design</span>
         <svg style="width:16px;height:16px;fill:currentColor;" viewBox="0 0 20 20">
           <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
@@ -1218,7 +944,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
       </a>
     </div>
   </div>
-</section>
+</section> -->
 
 <script src="<?= url('assets/js/home-services.js?v=' . filemtime(__DIR__ . '/assets/js/home-services.js')) ?>"></script>
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

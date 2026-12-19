@@ -595,7 +595,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Delegated click listener for gallery links and external open buttons
     document.addEventListener('click', function(e) {
-      const trigger = e.target.closest('.gallery-panel-link, [data-open-contact-modal]');
+      // Gallery items set to "Open link" in admin (data-direct-link) navigate normally
+      const trigger = e.target.closest('.gallery-panel-link:not([data-direct-link]), [data-open-contact-modal]');
       if (trigger) {
         e.preventDefault();
         e.stopPropagation();
@@ -664,9 +665,9 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!firstErrorField) firstErrorField = mobileInput;
       }
 
-      // Email validation
+      // Email is optional: only check the format when one was typed
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-      if (!email || !emailRegex.test(email)) {
+      if (email && !emailRegex.test(email)) {
         if (errorEmail) errorEmail.textContent = 'Please enter a valid email address.';
         if (emailInput) emailInput.classList.add('has-error');
         hasError = true;

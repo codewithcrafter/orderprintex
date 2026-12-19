@@ -11,7 +11,7 @@ PART 1: GLOBAL UI & COMPONENT FIXES
 =================================================================
 
 A. Footer / Header WhatsApp Social Icon Fix:
-- Look at the social icon row (Instagram, YouTube, WhatsApp). The WhatsApp icon currently renders as an empty green speech-bubble outline without the inner phone handset glyph (and its color/alignment looks off next to the gold Instagram/YouTube icons).
+- Look at the social icon row (Instagram, YouTube, WhatsApp). The WhatsApp icon currently renders as an empty green speech-bubble outline without the inner phone handset glyph (and it's color/alignment looks off next to the gold Instagram/YouTube icons).
 - Fix the WhatsApp SVG icon so it includes the proper inner phone receiver path inside the speech bubble, aligns cleanly in size/stroke with the Instagram and YouTube icons, and looks sharp on dark backgrounds.
 
 B. Service Detail Pages UI Overhaul (`services/dtf-printing.php`, `services/uv-dtf-printing.php`, `services/corporate-printing.php`, and `services/t-shirt-printing.php`):
@@ -96,7 +96,7 @@ Intro: Logo t-shirt printing is our most popular order. Choose where your design
 Closing: Send your logo as a transparent PNG at 300 DPI, or as a vector file, and we will place it exactly where you want it.
 
 Section: Custom T-Shirt Printing for Weddings, Events, Colleges and Companies
-Intro: Every occasion needs its own look, and custom t-shirt printing makes a group feel like a team. Here is what our customers order most:
+Intro: Every occasion needs it's own look, and custom t-shirt printing makes a group feel like a team. Here is what our customers order most:
 - Wedding squad tees for the bride, groom and friends
 - College fest and society batches with names and logos
 - Corporate team-building, offsite and staff appreciation tees
@@ -122,7 +122,7 @@ Section: How to Get Your Design Ready for Our Custom T-Shirt Printing
 Don't upload a random .jpg, come prepared with a transparent PNG at 300 DPI, or a vector file (like an Adobe Illustrator file) in AI, SVG or PDF format. Make sure any fonts have been knocked up into outlines and steer clear of super thin lines on dark coloured tees - and don't forget to mention your size breakdown (XS to 3XL, for example) and any colour preferences you might have, so we can get it spot on from the get go.
 
 Section: How to Keep Your Printed T-Shirts Looking their Best
-When you're washing your custom tees, try keeping them on the inside out in either cold or warm water, and steer clear of bleach altogether. Don't iron straight onto the print either - follow these simple tips and your custom t-shirt printing will stay looking its best for longer.
+When you're washing your custom tees, try keeping them on the inside out in either cold or warm water, and steer clear of bleach altogether. Don't iron straight onto the print either - follow these simple tips and your custom t-shirt printing will stay looking it's best for longer.
 
 Section: Why Should You Choose Printex for Your T-Shirt Printing in Delhi?
 - We only use the best fabrics: pre-shrunk, bio-washed combed cotton tees with double-needle stitching for a top-notch finish.
@@ -255,7 +255,7 @@ H2: Frequently Asked Questions
 4. Which is better for bulk orders, DTF or screen printing?
    For very large runs of the same simple design, screen printing is usually more economical. For bulk orders with different designs, names, numbers or many colours, DTF is often the more practical choice.
 5. Can DTF printing be done on different fabrics?
-   Yes. DTF works well on cotton, polyester and blended fabrics, which is one of its biggest advantages over many other methods. It is a popular choice for T-shirts, hoodies and sweatshirts.
+   Yes. DTF works well on cotton, polyester and blended fabrics, which is one of it's biggest advantages over many other methods. It is a popular choice for T-shirts, hoodies and sweatshirts.
 6. Is DTF printing good for small orders?
    Yes. Since there is no minimum order and no screen setup, DTF is ideal for samples, one-off pieces and small batches, including custom T-shirts for events, teams or new brands.
 7. Where can I get DTF printing in Delhi?

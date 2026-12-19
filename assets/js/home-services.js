@@ -148,7 +148,7 @@ runWhenReady(() => {
       const cRect = circle.getBoundingClientRect();
       const circleCenterY = cRect.top + cRect.height / 2;
 
-      // Stage becomes active when the scroll line reaches its circle center
+      // Stage becomes active when the scroll line reaches it's circle center
       const hasReached = focalY >= (circleCenterY - 4);
       stage.classList.toggle('stage-active', hasReached);
     });
@@ -415,7 +415,7 @@ runWhenReady(() => {
         }
       });
 
-      // Immediate desktop hover expansion within its row (disabled on touch/mobile)
+      // Immediate desktop hover expansion within it's row (disabled on touch/mobile)
       panel.addEventListener('mouseenter', () => {
         clearTimeout(leaveTimer);
         if (window.innerWidth > 768) {

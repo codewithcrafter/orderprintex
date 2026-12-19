@@ -20,9 +20,11 @@ DirectorySlash Off
     RewriteRule ^uploads/(?:artwork|proofs)/ - [F,L,NC]
     RewriteRule ^api/?$ - [F,L,NC]
 
-    # Staging: Serve Disallow / for demo.orderprintex.com robots.txt
-    RewriteCond %{HTTP_HOST} demo\.orderprintex\.com [NC]
-    RewriteRule ^robots\.txt$ robots-demo.txt [L]
+    # Removed pages: FAQ -> FAQ section on the home page, Pricing -> contact (price on request)
+    RewriteCond %{REQUEST_URI} ^(.*/)faq(\.php|\.md|/)?$ [NC]
+    RewriteRule ^faq %1#faq [R=301,NE,L]
+    RewriteCond %{REQUEST_URI} ^(.*/)pricing(\.php|\.md|/)?$ [NC]
+    RewriteRule ^pricing %1contact [R=301,L]
 
     # 0. Serve existing physical static files directly (assets, images, scripts, root files like robots.txt, sitemap.xml, llms.txt, ORDERPRINTEX.md, SITE_OVERVIEW.md, schema.json)
     RewriteCond %{REQUEST_FILENAME} -f
@@ -48,9 +50,6 @@ DirectorySlash Off
     RewriteCond %{THE_REQUEST} \s(?:/OrderPrintex)?/products\.php(\s|\?) [NC]
     RewriteRule ^products\.php$ products [R=301,L,QSA]
 
-    RewriteCond %{THE_REQUEST} \s(?:/OrderPrintex)?/pricing\.php(\s|\?) [NC]
-    RewriteRule ^pricing\.php$ pricing [R=301,L,QSA]
-
     RewriteCond %{THE_REQUEST} \s(?:/OrderPrintex)?/cart\.php(\s|\?) [NC]
     RewriteRule ^cart\.php$ cart [R=301,L,QSA]
 
@@ -63,6 +62,10 @@ DirectorySlash Off
     RewriteCond %{THE_REQUEST} \s(?:/OrderPrintex)?/services\.php(\s|\?) [NC]
     RewriteRule ^services\.php$ services [R=301,L,QSA]
 
+    # Removed service pages (UV Printing, Mug & Cup) -> services overview
+    RewriteCond %{REQUEST_URI} ^(.*/)services/(uv-printing|mug-cup-printing)(\.php|\.md|/)?$ [NC]
+    RewriteRule ^services/ %1services [R=301,L]
+
     RewriteCond %{THE_REQUEST} \s(?:/OrderPrintex)?/contact\.php(\s|\?) [NC]
     RewriteRule ^contact\.php$ contact [R=301,L,QSA]
 
@@ -71,9 +74,6 @@ DirectorySlash Off
 
     RewriteCond %{THE_REQUEST} \s(?:/OrderPrintex)?/gallery\.php(\s|\?) [NC]
     RewriteRule ^gallery\.php$ gallery [R=301,L,QSA]
-
-    RewriteCond %{THE_REQUEST} \s(?:/OrderPrintex)?/faq\.php(\s|\?) [NC]
-    RewriteRule ^faq\.php$ faq [R=301,L,QSA]
 
     RewriteCond %{THE_REQUEST} \s(?:/OrderPrintex)?/get-quote\.php(\s|\?) [NC]
     RewriteRule ^get-quote\.php$ get-quote [R=301,L,QSA]
@@ -109,8 +109,7 @@ DirectorySlash Off
     # 9. Clean Products Catalog: /products -> products.php
     RewriteRule ^products/?$ products.php [L,QSA]
 
-    # 10. Clean Shopping Pages: /pricing, /cart, /checkout
-    RewriteRule ^pricing/?$ pricing.php [L,QSA]
+    # 10. Clean Shopping Pages: /cart, /checkout
     RewriteRule ^cart/?$ cart.php [L,QSA]
     RewriteRule ^checkout/?$ checkout.php [L,QSA]
 
@@ -150,9 +149,6 @@ DirectorySlash Off
 
     # 21. Clean Get Quote: /get-quote -> 301 Redirect to /contact
     RewriteRule ^get-quote/?$ contact [R=301,L]
-
-    # 22. Clean FAQ: /faq -> faq.php
-    RewriteRule ^faq/?$ faq.php [L,QSA]
 
     # 22b. Sitemap-indexed CMS legal pages
     RewriteRule ^(privacy-policy|terms-and-conditions|shipping-policy)/?$ page.php?slug=$1 [L,QSA,NC]

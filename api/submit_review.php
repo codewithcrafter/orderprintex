@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 // Verify CSRF
 $token = $_POST['csrf_token'] ?? '';
-if (!verify_csrf_token($token)) {
+if (!csrf_verify($token)) {
     http_response_code(403);
     echo json_encode(['success' => false, 'error' => 'Security token expired. Please refresh the page.']);
     exit;

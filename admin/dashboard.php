@@ -14,15 +14,19 @@ $adminUser = auth_user();
 
 // 1. PRIMARY METRICS (Dynamic Real-Time Aggregations)
 $totalEnquiries       = (int) (db_fetch_one("SELECT COUNT(*) as cnt FROM enquiries")['cnt'] ?? 0);
-$newEnquiries         = (int) (db_fetch_one("SELECT COUNT(*) as cnt FROM enquiries WHERE status = 'pending'")['cnt'] ?? 0);
+// enquiries.status enum: received, under_review, quoted, converted, rejected, closed
+// (a new enquiry is 'received' — same count as the sidebar badge and the Enquiries "Received" tab)
+$newEnquiries         = (int) (db_fetch_one("SELECT COUNT(*) as cnt FROM enquiries WHERE status = 'received'")['cnt'] ?? 0);
 $underReviewEnquiries = (int) (db_fetch_one("SELECT COUNT(*) as cnt FROM enquiries WHERE status = 'under_review'")['cnt'] ?? 0);
 
-$pendingQuotes        = (int) (db_fetch_one("SELECT COUNT(*) as cnt FROM quotations WHERE status IN ('draft', 'sent')")['cnt'] ?? 0);
+// quotations.status enum: draft, sent, accepted, rejected, change_requested.
+// "Expired" is not a status: it is a sent quote whose valid_until date has passed.
+$pendingQuotes        = (int) (db_fetch_one("SELECT COUNT(*) as cnt FROM quotations WHERE status = 'sent' AND (valid_until IS NULL OR valid_until >= CURDATE())")['cnt'] ?? 0);
 $approvedQuotes       = (int) (db_fetch_one("SELECT COUNT(*) as cnt FROM quotations WHERE status = 'accepted'")['cnt'] ?? 0);
-$rejectedQuotes       = (int) (db_fetch_one("SELECT COUNT(*) as cnt FROM quotations WHERE status IN ('rejected', 'declined', 'expired')")['cnt'] ?? 0);
+$rejectedQuotes       = (int) (db_fetch_one("SELECT COUNT(*) as cnt FROM quotations WHERE status = 'rejected' OR (status = 'sent' AND valid_until IS NOT NULL AND valid_until < CURDATE())")['cnt'] ?? 0);
 
 $totalActiveProducts  = (int) (db_fetch_one("SELECT COUNT(*) as cnt FROM products WHERE is_active = 1")['cnt'] ?? 0);
-$totalPortfolioItems  = (int) (db_fetch_one("SELECT COUNT(*) as cnt FROM gallery")['cnt'] ?? 0);
+$totalPortfolioItems  = (int) (db_fetch_one("SELECT COUNT(*) as cnt FROM gallery WHERE is_published = 1")['cnt'] ?? 0);
 
 // 2. RECENT ENTITIES
 // Recent Customer Enquiries

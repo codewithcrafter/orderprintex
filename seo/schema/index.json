@@ -3,17 +3,17 @@
     "@graph": [
         {
             "@type": "Organization",
-            "@id": "https://demo.orderprintex.com/#organization",
+            "@id": "https://orderprintex.com/#organization",
             "name": "OrderPrintex",
             "alternateName": "PRINTEX Delhi",
-            "url": "https://demo.orderprintex.com/",
+            "url": "https://orderprintex.com/",
             "logo": {
                 "@type": "ImageObject",
-                "@id": "https://demo.orderprintex.com/#logo",
-                "url": "https://demo.orderprintex.com/assets/images/logo.png",
+                "@id": "https://orderprintex.com/#logo",
+                "url": "https://orderprintex.com/assets/images/logo.png",
                 "caption": "OrderPrintex Logo"
             },
-            "image": "https://demo.orderprintex.com/assets/images/dtf_fabric_print.jpg",
+            "image": "https://orderprintex.com/assets/images/dtf_fabric_print.jpg",
             "telephone": "+919354028199",
             "email": "sales@orderprintex.com",
             "address": {
@@ -33,15 +33,15 @@
         },
         {
             "@type": "LocalBusiness",
-            "@id": "https://demo.orderprintex.com/#localbusiness",
+            "@id": "https://orderprintex.com/#localbusiness",
             "name": "OrderPrintex Delhi Printing Facility",
-            "image": "https://demo.orderprintex.com/assets/images/dtf_fabric_print.jpg",
-            "url": "https://demo.orderprintex.com/",
+            "image": "https://orderprintex.com/assets/images/dtf_fabric_print.jpg",
+            "url": "https://orderprintex.com/",
             "telephone": "+919354028199",
             "email": "sales@orderprintex.com",
             "priceRange": "₹₹",
             "parentOrganization": {
-                "@id": "https://demo.orderprintex.com/#organization"
+                "@id": "https://orderprintex.com/#organization"
             },
             "address": {
                 "@type": "PostalAddress",
@@ -74,21 +74,21 @@
         },
         {
             "@type": "WebPage",
-            "@id": "https://demo.orderprintex.com/#webpage",
-            "url": "https://demo.orderprintex.com/",
+            "@id": "https://orderprintex.com/#webpage",
+            "url": "https://orderprintex.com/",
             "name": "OrderPrintex — Commercial DTF & UV DTF Printing Facility in Delhi",
             "description": "Direct-to-Film (DTF) transfers, UV DTF 3D tactile decals, custom apparel, and corporate merchandise manufactured at Pankha Road, New Delhi with nationwide delivery.",
             "about": {
                 "@type": "Organization",
                 "name": "OrderPrintex",
-                "url": "https://demo.orderprintex.com/"
+                "url": "https://orderprintex.com/"
             }
         },
         {
             "@type": "Service",
-            "@id": "https://demo.orderprintex.com/#service",
+            "@id": "https://orderprintex.com/#service",
             "name": "OrderPrintex Commercial Printing Services",
-            "url": "https://demo.orderprintex.com/",
+            "url": "https://orderprintex.com/",
             "areaServed": {
                 "@type": "Country",
                 "name": "India"
@@ -102,7 +102,7 @@
                         "itemOffered": {
                             "@type": "Service",
                             "name": "DTF Printing Services",
-                            "url": "https://demo.orderprintex.com/services/dtf-printing"
+                            "url": "https://orderprintex.com/services/dtf-printing"
                         }
                     },
                     {
@@ -110,7 +110,7 @@
                         "itemOffered": {
                             "@type": "Service",
                             "name": "UV DTF Printing & 3D Gloss Decals",
-                            "url": "https://demo.orderprintex.com/services/uv-dtf-printing"
+                            "url": "https://orderprintex.com/services/uv-dtf-printing"
                         }
                     },
                     {
@@ -118,7 +118,7 @@
                         "itemOffered": {
                             "@type": "Service",
                             "name": "Custom T-Shirt Printing",
-                            "url": "https://demo.orderprintex.com/services/t-shirt-printing"
+                            "url": "https://orderprintex.com/services/t-shirt-printing"
                         }
                     },
                     {
@@ -126,7 +126,7 @@
                         "itemOffered": {
                             "@type": "Service",
                             "name": "Corporate Printing & Swag Kits",
-                            "url": "https://demo.orderprintex.com/services/corporate-printing"
+                            "url": "https://orderprintex.com/services/corporate-printing"
                         }
                     },
                     {
@@ -134,23 +134,7 @@
                         "itemOffered": {
                             "@type": "Service",
                             "name": "Custom Hoodie & Sweatshirt Printing",
-                            "url": "https://demo.orderprintex.com/services/custom-hoodie-printing"
-                        }
-                    },
-                    {
-                        "@type": "Offer",
-                        "itemOffered": {
-                            "@type": "Service",
-                            "name": "Direct Flatbed UV Printing",
-                            "url": "https://demo.orderprintex.com/services/uv-printing"
-                        }
-                    },
-                    {
-                        "@type": "Offer",
-                        "itemOffered": {
-                            "@type": "Service",
-                            "name": "Mug, Cup & Drinkware Printing",
-                            "url": "https://demo.orderprintex.com/services/mug-cup-printing"
+                            "url": "https://orderprintex.com/services/custom-hoodie-printing"
                         }
                     }
                 ]

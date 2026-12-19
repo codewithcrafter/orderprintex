@@ -65,12 +65,79 @@ try {
     $postFaqs = [];
 }
 
+/**
+ * Give every H2/H3 in the article an id (slug of it's text) and collect a Table of Contents.
+ * Existing ids are kept. The "Frequently Asked Questions" H2 and it's H3s get ids but stay out of
+ * the TOC. Returns [html with ids, [['id','text','level'], ...]].
+ */
+function blog_headings_with_toc(string $html): array {
+    $toc = [];
+    $used = [];
+    $inFaq = false;
+    $n = 0;
+
+    $html = preg_replace_callback('~<h([23])(\s[^>]*)?>(.*?)</h\1>~is', function ($m) use (&$toc, &$used, &$inFaq, &$n) {
+        $level = (int)$m[1];
+        $attrs = $m[2] ?? '';
+        $inner = $m[3];
+        $n++;
+
+        $text = html_entity_decode(strip_tags($inner), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $text = trim(preg_replace('/[\s\x{00A0}]+/u', ' ', $text));
+        if ($text === '') {
+            return $m[0];
+        }
+
+        if (preg_match('~\bid\s*=\s*["\']([^"\']+)["\']~i', $attrs, $idm)) {
+            $id = $idm[1];
+        } else {
+            $base = trim(preg_replace('/[^a-z0-9]+/', '-', strtolower($text)), '-');
+            if ($base === '') {
+                $base = 'section-' . $n;
+            }
+            $id = $base;
+            for ($i = 2; isset($used[$id]); $i++) {
+                $id = $base . '-' . $i;
+            }
+            $attrs = ' id="' . htmlspecialchars($id, ENT_QUOTES, 'UTF-8') . '"' . $attrs;
+        }
+        $used[$id] = true;
+
+        if ($level === 2) {
+            $inFaq = (bool)preg_match('/frequently\s+asked/i', $text);
+        }
+        if (!$inFaq) {
+            $toc[] = ['id' => $id, 'text' => $text, 'level' => $level];
+        }
+
+        return '<h' . $level . $attrs . '>' . $inner . '</h' . $level . '>';
+    }, $html) ?? $html;
+
+    return [$html, $toc];
+}
+
+[$articleHtml, $articleToc] = blog_headings_with_toc((string)($post['content'] ?? ''));
+$postTags = blog_parse_tags($post['tags'] ?? '');
+
+/**
+ * Render the TOC links (shared by the desktop sidebar and the mobile dropdown).
+ */
+function blog_render_toc_links(array $toc): string {
+    $out = '';
+    foreach ($toc as $item) {
+        $out .= '<a href="#' . e($item['id']) . '" class="blog-toc-link' . ($item['level'] === 3 ? ' is-sub' : '') . '" data-target="' . e($item['id']) . '">'
+              . e($item['text']) . '</a>';
+    }
+    return $out;
+}
+
 
 $pageTitle = $post['seo_title'] ?: $post['title'] . ' | OrderPrintex Blog';
 $pageDesc  = $post['seo_description'] ?: $post['excerpt'];
 $canonical = !empty($post['canonical_url']) ? $post['canonical_url'] : blog_url($post['slug']);
 $ogImage   = !empty($post['og_image']) ? url($post['og_image']) : (!empty($post['featured_image']) ? url($post['featured_image']) : url('assets/images/logo.png'));
 $ogType    = 'article';
+$articleTags = $postTags; // header prints one <meta property="article:tag"> per #tag
 
 $pageSchemaKey = 'blog-details';
 $pageSchemaData = [
@@ -125,6 +192,72 @@ section.blog-reading-section,
   letter-spacing: 0.08em;
   display: inline-flex;
   align-items: center;
+}
+
+/* Category + #tags row (top of hero) */
+.blog-hero-taxonomy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.65rem;
+  margin-bottom: 1.35rem;
+}
+.blog-hero-taxonomy .blog-category-pill {
+  background: linear-gradient(135deg, #D4AF37, #F5D06F);
+  color: #0B0E14;
+  border-color: transparent;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.blog-hero-taxonomy a.blog-category-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.38);
+}
+.blog-hash-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.38rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  color: #CBD5E1;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.blog-hash-tag:hover,
+.blog-hash-tag:focus-visible {
+  background: rgba(212, 175, 55, 0.12);
+  border-color: rgba(212, 175, 55, 0.55);
+  color: #FFD76A;
+  transform: translateY(-1px);
+}
+
+/* Published date + read time beside the author */
+.blog-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+  margin-left: 1rem;
+  padding-left: 1.25rem;
+  border-left: 1px solid rgba(212, 175, 55, 0.2);
+  font-size: 0.85rem;
+  color: #94A3B8;
+}
+.blog-hero-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.blog-hero-meta svg { color: #D4AF37; }
+@media (max-width: 640px) {
+  .blog-hash-tag { font-size: 0.8rem; padding: 0.32rem 0.75rem; }
+  .blog-hero-meta { margin-left: 0; padding-left: 0; border-left: 0; width: 100%; }
 }
 
 .blog-hero-title {
@@ -304,6 +437,105 @@ section.blog-reading-section,
   padding-left: 0.85rem;
 }
 
+/* TOC: links list, H3 sub-items, count badge */
+.blog-toc-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.blog-toc-link.is-sub {
+  margin-left: 0.85rem;
+  font-size: 0.8rem;
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+
+.blog-toc-count {
+  margin-left: auto;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--primary-gold, #D4AF37);
+}
+
+.blog-layout-grid.no-toc {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Mobile / tablet: collapsible TOC above the article; sidebar hidden */
+.blog-toc-mobile {
+  display: none;
+  margin-bottom: 1.75rem;
+  background: var(--bg-surface, #12151C);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.blog-toc-mobile summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  user-select: none;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.blog-toc-mobile summary::-webkit-details-marker {
+  display: none;
+}
+
+.blog-toc-mobile-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex: 1;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #F5F1E8;
+}
+
+.blog-toc-chevron {
+  color: var(--primary-gold, #D4AF37);
+  transition: transform 0.2s ease;
+}
+
+.blog-toc-mobile[open] .blog-toc-chevron {
+  transform: rotate(180deg);
+}
+
+.blog-toc-mobile .blog-toc-nav {
+  padding: 0.5rem 0.75rem 0.85rem;
+  max-height: 60vh;
+  overflow-y: auto;
+  border-top: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+@media (max-width: 991px) {
+  .blog-toc-mobile {
+    display: block;
+  }
+
+  .blog-sidebar-col {
+    display: none;
+  }
+}
+
+/* Headings opened via #link: html scroll-padding-top (style.css) already clears the sticky header; this adds a little breathing room */
+.article-body-content h2[id],
+.article-body-content h3[id] {
+  scroll-margin-top: 20px;
+}
+
 /* Article Body Typography */
 .blog-main-content {
   min-width: 0;
@@ -326,7 +558,7 @@ section.blog-reading-section,
   padding-bottom: 0.5rem;
   border-bottom: 1px solid rgba(212, 175, 55, 0.2);
   position: relative;
-  scroll-margin-top: 145px;
+  scroll-margin-top: 20px;
 }
 
 .article-body-content h2::after {
@@ -346,7 +578,7 @@ section.blog-reading-section,
   margin-bottom: 0.85rem;
   font-weight: 700;
   line-height: 1.4;
-  scroll-margin-top: 145px;
+  scroll-margin-top: 20px;
 }
 
 .article-body-content p {
@@ -564,19 +796,16 @@ section.blog-reading-section,
 <!-- Clean Dark / Gold Editorial Hero Header -->
 <header class="blog-editorial-hero">
   <div class="container" style="max-width:1200px; margin:0 auto;">
-    <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.15rem; flex-wrap:wrap;">
-      <span class="blog-category-pill">
-        <?= e($post['category_name'] ?? 'Printing Guide') ?>
-      </span>
-      <span style="color:rgba(212,175,55,0.4);">&bull;</span>
-      <span style="font-size:0.875rem; color:#CBD5E1; font-weight:600; display:inline-flex; align-items:center; gap:5px;">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        <?= e($post['read_time'] ?? '5 min read') ?>
-      </span>
-      <span style="color:rgba(212,175,55,0.4);">&bull;</span>
-      <span style="font-size:0.875rem; color:#94A3B8;">
-        <?= date('F j, Y', strtotime($post['created_at'])) ?>
-      </span>
+    <!-- Category + #tags row -->
+    <div class="blog-hero-taxonomy">
+      <?php if (!empty($post['category_slug'])): ?>
+        <a href="<?= blog_category_url($post['category_slug']) ?>" class="blog-category-pill"><?= e($post['category_name'] ?? 'Printing Guide') ?></a>
+      <?php else: ?>
+        <span class="blog-category-pill"><?= e($post['category_name'] ?? 'Printing Guide') ?></span>
+      <?php endif; ?>
+      <?php foreach ($postTags as $tagItem): ?>
+        <a href="<?= blog_tag_url($tagItem) ?>" class="blog-hash-tag" rel="tag">#<?= e($tagItem) ?></a>
+      <?php endforeach; ?>
     </div>
 
     <h1 class="blog-hero-title">
@@ -593,7 +822,7 @@ section.blog-reading-section,
 
     <!-- Author & Social Share Strip -->
     <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1.25rem; padding-top:1.25rem; border-top:1px solid rgba(212,175,55,0.18);">
-      <div style="display:flex; align-items:center; gap:0.85rem;">
+      <div style="display:flex; align-items:center; gap:0.85rem; flex-wrap:wrap;">
         <div class="blog-author-avatar">
           OP
         </div>
@@ -604,6 +833,16 @@ section.blog-reading-section,
           <div style="font-size:0.8rem; color:#94A3B8;">
             OrderPrintex Technical Prepress Studio
           </div>
+        </div>
+        <div class="blog-hero-meta">
+          <span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Published on <?= date('F j, Y', strtotime($post['created_at'])) ?>
+          </span>
+          <span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <?= e($post['read_time'] ?? '5 min read') ?>
+          </span>
         </div>
       </div>
 
@@ -625,7 +864,7 @@ section.blog-reading-section,
 <section class="section section-white blog-reading-section" style="padding-top:2.75rem; padding-bottom:5rem; background:var(--bg-primary, #0B0E14); overflow:visible !important;">
   <div class="container" style="max-width:1200px; margin:0 auto; overflow:visible !important;">
 
-    <div class="blog-layout-grid">
+    <div class="blog-layout-grid<?= empty($articleToc) ? ' no-toc' : '' ?>">
       <!-- Left Column: Article Content -->
       <main class="blog-main-content">
         <!-- Featured Blog Image Frame -->
@@ -635,24 +874,26 @@ section.blog-reading-section,
           </div>
         <?php endif; ?>
 
-        <div class="article-body-content" id="articleBody">
-          <?= $post['content'] ?>
-        </div>
-
-        <!-- Article Tags -->
-        <?php if (!empty($post['tags'])): 
-          $tagsArr = array_filter(array_map('trim', explode(',', $post['tags'])));
-          if (!empty($tagsArr)):
-        ?>
-          <div class="blog-tags-container" style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid rgba(212,175,55,0.2);">
-            <span style="font-size:0.85rem; font-weight:700; color:var(--primary-gold, #D4AF37); text-transform:uppercase; letter-spacing:0.05em;">Related Topics:</span>
-            <?php foreach ($tagsArr as $tagItem): ?>
-              <span class="blog-tag-pill" style="font-size:0.82rem; background:rgba(212,175,55,0.08); border:1px solid rgba(212,175,55,0.25); color:#F5F1E8; padding:0.35rem 0.75rem; border-radius:20px;">
-                #<?= e($tagItem) ?>
+        <?php if (!empty($articleToc)): ?>
+          <!-- Mobile / tablet: collapsible Table of Contents before the article -->
+          <details class="blog-toc-mobile">
+            <summary>
+              <span class="blog-toc-mobile-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                Table of Contents
+                <span class="blog-toc-count"><?= count($articleToc) ?> sections</span>
               </span>
-            <?php endforeach; ?>
-          </div>
-        <?php endif; endif; ?>
+              <span class="blog-toc-chevron" aria-hidden="true">&#9662;</span>
+            </summary>
+            <nav class="blog-toc-nav" aria-label="Table of Contents">
+              <?= blog_render_toc_links($articleToc) ?>
+            </nav>
+          </details>
+        <?php endif; ?>
+
+        <div class="article-body-content" id="articleBody">
+          <?= $articleHtml ?>
+        </div>
 
         <!-- Structured Article FAQs (Accordion) -->
         <?php if (!empty($postFaqs)): ?>
@@ -660,7 +901,7 @@ section.blog-reading-section,
             <div style="font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.12em; color:var(--primary-gold, #D4AF37); margin-bottom:0.5rem;">
               Expert Knowledge Base &amp; Prepress QA
             </div>
-            <h2 style="font-size:clamp(1.4rem, 2.2vw, 1.85rem); color:#F5F1E8; margin-bottom:1.5rem; font-weight:800; line-height:1.3;">
+            <h2 id="faqs" style="font-size:clamp(1.4rem, 2.2vw, 1.85rem); color:#F5F1E8; margin-bottom:1.5rem; font-weight:800; line-height:1.3; scroll-margin-top:20px;">
               Frequently Asked Questions About This Guide
             </h2>
 
@@ -720,7 +961,8 @@ section.blog-reading-section,
         </div>
       </main>
 
-      <!-- Right Column: Sticky Table of Contents -->
+      <!-- Right Column: Sticky Table of Contents (desktop) -->
+      <?php if (!empty($articleToc)): ?>
       <aside class="blog-sidebar-col">
         <div class="blog-toc-card">
           <div class="blog-toc-header">
@@ -733,15 +975,17 @@ section.blog-reading-section,
               <line x1="3" y1="18" x2="3.01" y2="18"></line>
             </svg>
             <span>Table of Contents</span>
+            <span class="blog-toc-count"><?= count($articleToc) ?></span>
           </div>
           <div class="blog-toc-progress-track">
             <div class="blog-toc-progress-bar" id="blogTocProgressBar"></div>
           </div>
-          <nav class="blog-toc-nav" id="blogTocNav">
-            <!-- Dynamically populated from h2 headings by JS -->
+          <nav class="blog-toc-nav" id="blogTocNav" aria-label="Table of Contents">
+            <?= blog_render_toc_links($articleToc) ?>
           </nav>
         </div>
       </aside>
+      <?php endif; ?>
     </div>
   </div>
 </section>
@@ -841,98 +1085,83 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
-  // 2. Build Sticky Table of Contents (TOC) from all H2s
-  if (tocNav) {
-    const h2s = article.querySelectorAll('h2');
-    if (h2s.length === 0) {
-      const aside = document.querySelector('.blog-sidebar-col');
-      if (aside) aside.style.display = 'none';
-    } else {
-      const tocList = document.createElement('ul');
-      tocList.className = 'blog-toc-list';
+  // 2. Table of Contents (rendered server-side): scroll spy, progress bar, mobile close-on-click
+  const tocLinks = document.querySelectorAll('.blog-toc-link[data-target]');
+  if (tocLinks.length > 0) {
+    const seen = {};
+    const headings = [];
+    tocLinks.forEach(function(link) {
+      const id = link.getAttribute('data-target');
+      const el = document.getElementById(id);
+      if (el && !seen[id]) {
+        seen[id] = true;
+        headings.push(el);
+      }
+    });
 
-      h2s.forEach(function(h2, index) {
-        if (!h2.id) {
-          const cleanSlug = h2.textContent
-            .trim()
-            .toLowerCase()
-            .replace(/[^a-z0-9]+/g, '-')
-            .replace(/^-|-$/g, '');
-          h2.id = cleanSlug || ('section-' + (index + 1));
+    const mobileToc = document.querySelector('.blog-toc-mobile');
+    tocLinks.forEach(function(link) {
+      link.addEventListener('click', function() {
+        // Native #anchor jump + CSS scroll-margin-top; just close the mobile dropdown
+        if (mobileToc && mobileToc.contains(link)) {
+          mobileToc.open = false;
         }
-
-        const li = document.createElement('li');
-        li.className = 'blog-toc-item';
-
-        const a = document.createElement('a');
-        a.href = '#' + h2.id;
-        a.className = 'blog-toc-link';
-        a.textContent = h2.textContent.trim();
-        a.setAttribute('data-target', h2.id);
-
-        a.addEventListener('click', function(e) {
-          e.preventDefault();
-          const targetEl = document.getElementById(h2.id);
-          if (targetEl) {
-            const offset = 100;
-            const elementPosition = targetEl.getBoundingClientRect().top + window.scrollY;
-            const offsetPosition = elementPosition - offset;
-
-            window.scrollTo({
-              top: offsetPosition,
-              behavior: 'smooth'
-            });
-            history.pushState(null, null, '#' + h2.id);
-          }
-        });
-
-        li.appendChild(a);
-        tocList.appendChild(li);
       });
+    });
 
-      tocNav.appendChild(tocList);
+    const progressBar = document.getElementById('blogTocProgressBar');
+    const sidebarNav = document.getElementById('blogTocNav');
+    let lastActive = '';
 
-      // Active state scroll spy
-      const tocLinks = tocNav.querySelectorAll('.blog-toc-link');
-      const progressBar = document.getElementById('blogTocProgressBar');
-
-      function updateActiveToc() {
-        let currentId = '';
-
-        h2s.forEach(function(h2) {
-          const rect = h2.getBoundingClientRect();
-          if (rect.top <= 140) {
-            currentId = h2.id;
-          }
-        });
-
-        if (!currentId && h2s.length > 0) {
-          const firstRect = h2s[0].getBoundingClientRect();
-          if (firstRect.top < window.innerHeight * 0.7) {
-            currentId = h2s[0].id;
-          }
+    function updateActiveToc() {
+      let currentId = '';
+      headings.forEach(function(h) {
+        if (h.getBoundingClientRect().top <= 160) {
+          currentId = h.id;
         }
-
-        tocLinks.forEach(function(link) {
-          if (link.getAttribute('data-target') === currentId) {
-            link.classList.add('is-active');
-          } else {
-            link.classList.remove('is-active');
-          }
-        });
-
-        // Reading Progress Bar
-        if (progressBar) {
-          const articleRect = article.getBoundingClientRect();
-          const articleTopFromDoc = window.scrollY + articleRect.top;
-          const articleHeight = article.offsetHeight;
-          const currentProgress = Math.min(100, Math.max(0, ((window.scrollY - articleTopFromDoc + 150) / articleHeight) * 100));
-          progressBar.style.width = currentProgress + '%';
-        }
+      });
+      if (!currentId && headings.length > 0 && headings[0].getBoundingClientRect().top < window.innerHeight * 0.7) {
+        currentId = headings[0].id;
       }
 
-      window.addEventListener('scroll', updateActiveToc, { passive: true });
-      updateActiveToc();
+      if (currentId !== lastActive) {
+        lastActive = currentId;
+        tocLinks.forEach(function(link) {
+          const active = link.getAttribute('data-target') === currentId;
+          link.classList.toggle('is-active', active);
+          // Keep the active item visible inside the scrollable desktop sidebar
+          if (active && sidebarNav && sidebarNav.contains(link)) {
+            const box = sidebarNav.closest('.blog-sidebar-col');
+            if (box) {
+              const lt = link.offsetTop, bt = box.scrollTop, bh = box.clientHeight;
+              if (lt < bt + 60 || lt > bt + bh - 60) {
+                box.scrollTo({ top: Math.max(0, lt - bh / 2), behavior: 'smooth' });
+              }
+            }
+          }
+        });
+      }
+
+      if (progressBar) {
+        const articleTop = window.scrollY + article.getBoundingClientRect().top;
+        const progress = Math.min(100, Math.max(0, ((window.scrollY - articleTop + 150) / article.offsetHeight) * 100));
+        progressBar.style.width = progress + '%';
+      }
+    }
+
+    window.addEventListener('scroll', updateActiveToc, { passive: true });
+    updateActiveToc();
+
+    // Shared #section links: after images/fonts settle, land exactly on the heading
+    if (location.hash.length > 1) {
+      window.addEventListener('load', function() {
+        let target = null;
+        try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+        if (target) {
+          target.scrollIntoView({ behavior: 'instant', block: 'start' });
+          updateActiveToc();
+        }
+      });
     }
   }
 

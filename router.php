@@ -328,11 +328,11 @@ $legacyRedirects = [
     '/services.php' => '/services',
     '/contact.php' => '/contact',
     '/blog.php' => '/blog',
-    '/pricing.php' => '/pricing',
+    '/pricing.php' => '/contact',
     '/cart.php' => '/cart',
     '/checkout.php' => '/checkout',
     '/gallery.php' => '/gallery',
-    '/faq.php' => '/faq',
+    '/faq.php' => '/#faq',
     '/get-quote.php' => '/get-quote'
 ];
 if (isset($legacyRedirects[$uri])) {
@@ -379,9 +379,9 @@ if ($trimmedUri === '/products') {
     exit;
 }
 
-// 8. Clean Shopping Pages: /pricing, /cart, /checkout
+// 8. Clean Shopping Pages: /cart, /checkout (Pricing page removed -> contact)
 if ($trimmedUri === '/pricing') {
-    require __DIR__ . '/pricing.php';
+    header('Location: /contact', true, 301);
     exit;
 }
 
@@ -508,9 +508,9 @@ if ($trimmedUri === '/get-quote') {
     exit;
 }
 
-// 19. Clean FAQ: /faq
+// 19. FAQ page removed -> FAQ section on the home page
 if ($trimmedUri === '/faq') {
-    require __DIR__ . '/faq.php';
+    header('Location: /#faq', true, 301);
     exit;
 }
 

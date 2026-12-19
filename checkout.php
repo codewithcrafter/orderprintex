@@ -60,8 +60,8 @@ require_once __DIR__ . '/includes/header.php';
 
           <div class="checkout-form-row-2" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
             <div>
-              <label style="display:block; font-size:0.825rem; font-weight:700; color:#F5F1E8; margin-bottom:0.35rem;">Email Address *</label>
-              <input type="email" name="customer_email" required class="form-control" placeholder="arun@brand.com">
+              <label style="display:block; font-size:0.825rem; font-weight:700; color:#F5F1E8; margin-bottom:0.35rem;">Email Address <span class="optional-hint" style="font-weight:400; opacity:0.65;">(Optional)</span></label>
+              <input type="email" name="customer_email" class="form-control" placeholder="arun@brand.com">
             </div>
             <div>
               <label style="display:block; font-size:0.825rem; font-weight:700; color:#F5F1E8; margin-bottom:0.35rem;">Phone / WhatsApp *</label>

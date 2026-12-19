@@ -234,10 +234,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     // 2. Delete Post
     if ($action === 'delete_post') {
         $postId = intval($_POST['post_id'] ?? 0);
-        $post = db_fetch_one("SELECT title FROM blog_posts WHERE id = :id", ['id' => $postId]);
+        $post = db_fetch_one("SELECT title, slug FROM blog_posts WHERE id = :id", ['id' => $postId]);
         if ($post) {
             db_delete('blog_post_faqs', 'post_id = :pid', ['pid' => $postId]);
             db_delete('blog_posts', 'id = :id', ['id' => $postId]);
+            // Remove the article's .md / schema files, then rebuild sitemap.xml, llms.txt and the rest
+            if (!empty($post['slug']) && function_exists('seo_delete_content_files')) {
+                seo_delete_content_files('blog', $post['slug']);
+            }
             @seo_sync_all();
             log_activity($adminUser['id'], 'delete_blog_post', "Deleted article: {$post['title']}");
             set_flash('success', "Article '{$post['title']}' deleted.");
@@ -266,7 +270,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     // 4. Quick Toggle Status
     if ($action === 'toggle_status') {
         $postId = intval($_POST['post_id'] ?? 0);
-        $post = db_fetch_one("SELECT id, title, status FROM blog_posts WHERE id = :id", ['id' => $postId]);
+        $post = db_fetch_one("SELECT id, title, slug, status FROM blog_posts WHERE id = :id", ['id' => $postId]);
         if ($post) {
             $newStatus = ($post['status'] === 'published') ? 'draft' : 'published';
             db_update('blog_posts', [
@@ -274,6 +278,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 'published_at' => ($newStatus === 'published' ? date('Y-m-d H:i:s') : null),
                 'updated_at'   => date('Y-m-d H:i:s')
             ], 'id = :id', ['id' => $postId]);
+            // A post moved to draft is no longer public: remove it's .md / schema files too
+            if ($newStatus !== 'published' && !empty($post['slug']) && function_exists('seo_delete_content_files')) {
+                seo_delete_content_files('blog', $post['slug']);
+            }
             @seo_sync_all();
             log_activity($adminUser['id'], 'toggle_blog_status', "Changed status of '{$post['title']}' to {$newStatus}");
             set_flash('success', "Article '{$post['title']}' status updated to {$newStatus}.");
@@ -1529,7 +1537,7 @@ table.admin-table.blog-admin-table td.col-actions {
             });
         }
 
-        // One non-inline TinyMCE instance owns the editor and its toolbar.
+        // One non-inline TinyMCE instance owns the editor and it's toolbar.
         if (typeof tinymce !== 'undefined') {
             tinymce.init({
                 selector: '#articleContentTextarea',

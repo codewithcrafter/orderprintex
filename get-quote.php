@@ -19,8 +19,6 @@ if (empty($services)) {
         ['id' => 3, 'title' => 'T-Shirt Printing', 'slug' => 't-shirt-printing'],
         ['id' => 4, 'title' => 'Corporate Printing', 'slug' => 'corporate-printing'],
         ['id' => 5, 'title' => 'Custom Hoodie Printing', 'slug' => 'custom-hoodie-printing'],
-        ['id' => 6, 'title' => 'Direct UV Flatbed Printing', 'slug' => 'uv-printing'],
-        ['id' => 7, 'title' => 'Custom Mug & Cup Printing', 'slug' => 'mug-cup-printing'],
     ];
 }
 
@@ -189,9 +187,9 @@ $currentUser = auth_user();
 
               <div class="form-group">
                 <label class="form-label" for="quoteEmail">
-                  <span>Email Address <span class="required" aria-hidden="true">*</span></span>
+                  <span>Email Address <span class="optional-hint" style="font-weight:400; opacity:0.65;">(Optional)</span></span>
                 </label>
-                <input type="email" name="customer_email" id="quoteEmail" class="form-control" value="<?= e($currentUser['email'] ?? '') ?>" placeholder="client@example.com" required>
+                <input type="email" name="customer_email" id="quoteEmail" class="form-control" value="<?= e($currentUser['email'] ?? '') ?>" placeholder="client@example.com">
               </div>
 
               <div class="form-group">

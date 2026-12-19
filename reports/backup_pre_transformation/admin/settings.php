@@ -214,7 +214,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['action']) && 
       <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:1.25rem;">
         <div>
           <label style="display:block; font-size:0.85rem; font-weight:700; color:var(--navy); margin-bottom:0.35rem;">Google Maps Location URL</label>
-          <input type="url" name="google_maps_url" class="form-control" value="<?= e(get_setting('google_maps_url', 'https://share.google/MWOVYne70asGLsYXn')) ?>">
+          <input type="url" name="google_maps_url" class="form-control" value="<?= e(get_setting('google_maps_url', 'https://maps.app.goo.gl/ztKs7Coi6sfVqVcY9')) ?>">
         </div>
 
         <div>

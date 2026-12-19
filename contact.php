@@ -31,7 +31,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
         $cSubject = trim($_POST['subject'] ?? 'General Query');
         $cMessage = trim($_POST['message'] ?? '');
 
-        if ($cName && $cEmail && $cMessage) {
+        // Email optional; phone required so the team can still reach the customer
+        if ($cEmail !== '' && !filter_var($cEmail, FILTER_VALIDATE_EMAIL)) {
+            set_flash('error', "Please enter a valid email address, or leave it empty.");
+        } elseif ($cName && $cPhone && $cMessage) {
             $ref = generate_ref('OP-MSG');
             try {
                 db_insert('enquiries', [
@@ -164,7 +167,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
       </div>
 
       <!-- Working Contact Form -->
-      <div class="reveal slide-left">
+      <div class="reveal slide-left" id="contact-form">
         <div class="upload-card">
           <h3 style="margin-bottom:0.5rem;">Send an Inquiry</h3>
           <p style="font-size:0.9rem; color:var(--slate); margin-bottom:1.5rem;">
@@ -182,13 +185,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="contactEmail">Email Address <span class="required">*</span></label>
-                <input type="email" name="email" id="contactEmail" class="form-control" placeholder="Your Email" required>
+                <label class="form-label" for="contactEmail">Email Address <span class="optional-hint" style="font-weight:400; opacity:0.65;">(Optional)</span></label>
+                <input type="email" name="email" id="contactEmail" class="form-control" placeholder="Your Email">
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="contactPhone">Phone Number</label>
-                <input type="tel" name="phone" id="contactPhone" class="form-control" placeholder="+91 93540 28199">
+                <label class="form-label" for="contactPhone">Phone Number <span class="required">*</span></label>
+                <input type="tel" name="phone" id="contactPhone" class="form-control" placeholder="+91 93540 28199" required>
               </div>
 
               <div class="form-group">

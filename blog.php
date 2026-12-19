@@ -9,6 +9,7 @@ require_once __DIR__ . '/includes/functions.php';
 
 $categorySlug = trim($_GET['category'] ?? '');
 $searchQuery  = trim($_GET['q'] ?? '');
+$tagQuery     = trim(ltrim(trim((string)($_GET['tag'] ?? '')), '#'));
 
 $requestUri = $_SERVER['REQUEST_URI'] ?? '';
 if (!empty($categorySlug) && (strpos($requestUri, 'blog.php') !== false || strpos($requestUri, '?category=') !== false)) {
@@ -62,18 +63,44 @@ if (!empty($categorySlug)) {
 }
 
 if (!empty($searchQuery)) {
-    $sql .= " AND (p.title LIKE :q OR p.excerpt LIKE :q OR p.content LIKE :q)";
-    $params['q'] = '%' . $searchQuery . '%';
+    // Native prepares (no emulation) reject a repeated named placeholder, so each LIKE gets it's own
+    $sql .= " AND (p.title LIKE :q1 OR p.excerpt LIKE :q2 OR p.content LIKE :q3)";
+    $params['q1'] = $params['q2'] = $params['q3'] = '%' . $searchQuery . '%';
+}
+
+if ($tagQuery !== '') {
+    // Narrow in SQL, then match whole tags exactly (case-insensitive) in PHP
+    $sql .= " AND p.tags LIKE :tag";
+    $params['tag'] = '%' . $tagQuery . '%';
 }
 
 $sql .= " ORDER BY p.id ASC";
 $posts = db_fetch_all($sql, $params);
 
+$activeTag = null;
+if ($tagQuery !== '') {
+    $needle = mb_strtolower(preg_replace('/\s+/u', ' ', $tagQuery));
+    $posts = array_values(array_filter($posts, function ($p) use ($needle, &$activeTag) {
+        foreach (blog_parse_tags($p['tags'] ?? '') as $t) {
+            if (mb_strtolower($t) === $needle) {
+                $activeTag = $activeTag ?? $t;
+                return true;
+            }
+        }
+        return false;
+    }));
+    $activeTag = $activeTag ?? $tagQuery;
+}
+
 // Featured Post (first post or matching)
 $featuredPost = !empty($posts) ? $posts[0] : null;
 $gridPosts = !empty($posts) ? array_slice($posts, 1) : [];
 
-if ($activeCategory) {
+if ($activeTag !== null) {
+    $pageTitle = "#" . $activeTag . " — Printing Guides | OrderPrintex Delhi Blog";
+    $pageDesc  = "Printing guides and articles tagged #" . $activeTag . " from OrderPrintex's Delhi prepress team.";
+    $canonical = blog_tag_url($activeTag); // self-referencing: /blog?tag=Tag%20Name (tag spelled as saved in admin)
+} elseif ($activeCategory) {
     $pageTitle = $activeCategory['name'] . " — Commercial Printing Guides | OrderPrintex Delhi";
     $pageDesc  = !empty($activeCategory['description']) 
         ? $activeCategory['description'] 
@@ -86,6 +113,7 @@ if ($activeCategory) {
 }
 
 $pageSchemaKey = 'blog';
+$forceIndex    = true; // /blog listing (incl. ?tag= and ?search=) is always "index, follow"
 
 require_once __DIR__ . '/includes/header.php';
 ?>
@@ -121,7 +149,7 @@ require_once __DIR__ . '/includes/header.php';
 <nav class="blog-category-nav-section" aria-label="Blog Category Filter">
   <div class="container">
     <div class="blog-category-track">
-      <a href="<?= blog_url() ?>" class="blog-cat-chip <?= empty($categorySlug) ? 'is-active' : '' ?>">
+      <a href="<?= blog_url() ?>" class="blog-cat-chip <?= (empty($categorySlug) && $tagQuery === '') ? 'is-active' : '' ?>">
         <span>All Guides (<?= $totalPublishedCount ?>)</span>
       </a>
       <?php foreach ($categories as $cat): ?>
@@ -136,7 +164,19 @@ require_once __DIR__ . '/includes/header.php';
 <!-- Main Blog Section -->
 <section class="section section-white" style="padding-top:3.5rem; padding-bottom:5rem;">
   <div class="container">
-    
+
+    <?php if ($activeTag !== null): ?>
+      <!-- Active #tag filter -->
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-bottom:2rem; padding:1rem 1.25rem; border-radius:14px; background:rgba(212,175,55,0.06); border:1px solid rgba(212,175,55,0.25);">
+        <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+          <span style="font-size:0.8rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#94A3B8;">Showing guides tagged</span>
+          <span style="display:inline-flex; padding:0.38rem 0.95rem; border-radius:999px; background:linear-gradient(135deg,#D4AF37,#F5D06F); color:#0B0E14; font-weight:800; font-size:0.9rem;">#<?= e($activeTag) ?></span>
+          <span style="font-size:0.85rem; color:#94A3B8;"><?= count($posts) ?> article<?= count($posts) === 1 ? '' : 's' ?></span>
+        </div>
+        <a href="<?= blog_url() ?>" style="font-size:0.85rem; font-weight:700; color:#FFD76A; text-decoration:none;">&times; Clear tag</a>
+      </div>
+    <?php endif; ?>
+
     <?php if (empty($posts)): ?>
       <div style="text-align:center; padding:4rem 1rem; background:var(--ivory); border-radius:var(--radius-lg); border:1px dashed var(--border-light);">
         <div style="font-size:2.5rem; margin-bottom:1rem;">🔍</div>
@@ -147,7 +187,7 @@ require_once __DIR__ . '/includes/header.php';
     <?php else: ?>
 
       <!-- Hero Featured Post (Only on main blog page when no category/search active) -->
-      <?php if (empty($categorySlug) && empty($searchQuery) && $featuredPost): ?>
+      <?php if (empty($categorySlug) && empty($searchQuery) && $tagQuery === '' && $featuredPost): ?>
         <article class="reveal slide-up blog-featured-article">
           <div class="blog-featured-media">
             <img src="<?= url(e($featuredPost['featured_image'])) ?>" alt="<?= e(!empty($featuredPost['featured_image_alt']) ? $featuredPost['featured_image_alt'] : $featuredPost['title']) ?>" width="1200" height="896" loading="lazy">
@@ -192,7 +232,7 @@ require_once __DIR__ . '/includes/header.php';
       <!-- Articles Grid -->
       <div class="blog-posts-grid">
         <?php 
-        $displayList = (empty($categorySlug) && empty($searchQuery) && $featuredPost) ? $gridPosts : $posts;
+        $displayList = (empty($categorySlug) && empty($searchQuery) && $tagQuery === '' && $featuredPost) ? $gridPosts : $posts;
         foreach ($displayList as $idx => $post): 
         ?>
           <article class="blog-card reveal slide-up">

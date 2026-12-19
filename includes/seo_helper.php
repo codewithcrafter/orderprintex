@@ -108,7 +108,7 @@ function seo_get_curated_faqs(): array {
         [
             'category'  => 'Delivery & Tracking',
             'question'  => 'What is your standard turnaround time for gang sheets and printed merchandise?',
-            'answer'    => 'Standard production for approved DTF gang sheets and UV DTF decals is typically 24 to 48 hours. Finished custom t-shirts and bulk promotional merchandise take 3 to 5 business days depending on volume. Expedited same-day dispatch from our New Delhi hub is available for urgent rush orders upon request.'
+            'answer'    => 'Approved orders dispatch within 2 to 4 business days from our New Delhi studio, for DTF gang sheets, UV DTF decals, custom t-shirts and promotional merchandise alike, with tracked courier delivery across India.'
         ]
     ];
 }
@@ -192,14 +192,14 @@ function seo_get_portfolio_items(): array {
 
 /**
  * Canonical URL Helpers for Production SEO & AI Discovery Files
- * Dynamically supports production domain: https://demo.orderprintex.com/
+ * Dynamically supports production domain: https://orderprintex.com/
  */
 function seo_prod_base_domain(): string {
-    return 'https://demo.orderprintex.com';
+    return 'https://orderprintex.com';
 }
 
 function seo_prod_url(string $path = ''): string {
-    $base = 'https://demo.orderprintex.com';
+    $base = 'https://orderprintex.com';
     $trimmed = trim(ltrim($path, '/'));
     if ($trimmed === '' || $trimmed === '/') {
         return $base . '/';
@@ -210,7 +210,7 @@ function seo_prod_url(string $path = ''): string {
     return $base . '/' . $trimmed;
 }
 function seo_prod_service_url(string $slug): string {
-    return 'https://demo.orderprintex.com/services/' . trim($slug, '/');
+    return 'https://orderprintex.com/services/' . trim($slug, '/');
 }
 function seo_prod_category_url(string $slug): string {
     return seo_prod_base_domain() . '/product/category/' . trim($slug, '/');
@@ -337,7 +337,7 @@ function seo_get_base_graph_nodes(): array {
  * One main Service schema -> hasOfferCatalog -> Offer -> itemOffered -> Service
  */
 function seo_get_master_services_schema_node(): array {
-    $domain = 'https://demo.orderprintex.com';
+    $domain = 'https://orderprintex.com';
 
     $allServices = [
         [
@@ -359,14 +359,6 @@ function seo_get_master_services_schema_node(): array {
         [
             'name' => 'Custom Hoodie & Sweatshirt Printing',
             'url' => $domain . '/services/custom-hoodie-printing'
-        ],
-        [
-            'name' => 'Direct Flatbed UV Printing',
-            'url' => $domain . '/services/uv-printing'
-        ],
-        [
-            'name' => 'Mug, Cup & Drinkware Printing',
-            'url' => $domain . '/services/mug-cup-printing'
         ]
     ];
 
@@ -1124,7 +1116,7 @@ function seo_get_page_schema_entities(string $key = '', array $data = []): array
 
 /**
  * Render independent Schema.org JSON-LD <script> blocks for a page.
- * Each entity is output in its own independent <script type="application/ld+json"> tag.
+ * Each entity is output in it's own independent <script type="application/ld+json"> tag.
  */
 function seo_render_page_schemas(string $key = '', array $data = []): string {
     $entities = seo_get_page_schema_entities($key, $data);
@@ -1341,7 +1333,7 @@ function seo_generate_page_markdowns(string $rootDir, array $ctx): array {
     $homeMd .= "1. Visit <" . seo_prod_url('get-quote') . "> or upload artwork via the homepage.\n";
     $homeMd .= "2. Prepress engineers audit your resolution (300 DPI transparent PNG/PDF) and send a formal commercial quotation.\n";
     $homeMd .= "3. Approve the digital RIP proof in your customer dashboard.\n";
-    $homeMd .= "4. Production runs within 24-48 hours with express nationwide tracking.\n";
+    $homeMd .= "4. Production and dispatch within 48–96 hours, with tracked nationwide delivery.\n";
 
     seo_atomic_write($mdDir . '/index.md', $homeMd);
     $created[] = 'index.md';
@@ -1389,7 +1381,7 @@ function seo_generate_page_markdowns(string $rootDir, array $ctx): array {
         $servicesMd .= "- **Service URL**: <" . seo_prod_service_url($srv['slug']) . ">\n";
         $desc = !empty($srv['full_description']) ? strip_tags($srv['full_description']) : (!empty($srv['short_description']) ? strip_tags($srv['short_description']) : 'High-definition industrial printing service.');
         $servicesMd .= "- **Overview**: {$desc}\n";
-        $servicesMd .= "- **Turnaround**: 24-48 Hours | **Pan-India Dispatch**\n\n";
+        $servicesMd .= "- **Turnaround**: 48–96 Hours | **Pan-India Dispatch**\n\n";
     }
     seo_atomic_write($mdDir . '/services.md', $servicesMd);
     $created[] = 'services.md';
@@ -1418,7 +1410,7 @@ function seo_generate_page_markdowns(string $rootDir, array $ctx): array {
             $sMd .= "- **Canonical URL**: <{$canonicalUrl}>\n";
             $sMd .= "- **Description**: {$desc}\n\n";
             $sMd .= "## Service Specifications & Technical Capabilities\n\n";
-            $sMd .= "- **Turnaround**: 24-48 Hours standard.\n";
+            $sMd .= "- **Turnaround**: 48–96 Hours standard.\n";
             $sMd .= "- **File Formats**: 300 DPI Transparent PNG, vector PDF, AI, PSD.\n";
             $sMd .= "- **Quality Standard**: OEKO-TEX certified inks, 1440x2880 DPI resolution.\n";
             $sMd .= "- **Production Hub**: " . $ctx['siteAddress'] . "\n\n";
@@ -1670,7 +1662,7 @@ function seo_generate_page_markdowns(string $rootDir, array $ctx): array {
         $pMd .= "- **SKU**: `{$sku}`\n";
         $pMd .= "- **Category**: " . ($p['category_name'] ?: 'Printing') . "\n";
         $pMd .= "- **Base Price**: {$priceStr} " . (!empty($p['price_unit']) ? "({$p['price_unit']})" : "") . "\n";
-        $pMd .= "- **Lead Time**: " . ($p['lead_time'] ?: '24-48 Hours') . "\n";
+        $pMd .= "- **Lead Time**: " . ($p['lead_time'] ?: '48–96 Hours') . "\n";
         $pMd .= "- **Minimum Order Quantity**: " . ($p['min_order_qty'] ?: ($p['min_order'] ?: '1 Unit')) . "\n\n";
         
         $pDesc = !empty($p['description']) ? strip_tags($p['description']) : (!empty($p['short_desc']) ? strip_tags($p['short_desc']) : '');
@@ -1781,6 +1773,14 @@ function seo_generate_page_markdowns(string $rootDir, array $ctx): array {
         }
     }
 
+    // Bare service aliases ({slug}.md) whose service page no longer exists
+    foreach (glob($mdDir . '/*-printing.md') ?: [] as $filePath) {
+        $baseName = basename($filePath);
+        if (!in_array($baseName, $created, true) && !is_file($rootDir . '/services/' . substr($baseName, 0, -3) . '.php')) {
+            @unlink($filePath);
+        }
+    }
+
     return $created;
 }
 
@@ -1856,8 +1856,8 @@ function seo_generate_page_schemas(string $rootDir, array $ctx): array {
     // 8. Products Catalog Schema
     $writeSchema('products.json', seo_build_products_catalog_schema());
 
-    // 9. Pricing Schema
-    $writeSchema('pricing.json', seo_build_pricing_schema());
+    // 9. Pricing page removed
+    @unlink($schemaDir . '/pricing.json');
 
     // 10. Gallery Schema
     $writeSchema('gallery.json', seo_build_gallery_schema());
@@ -1865,8 +1865,8 @@ function seo_generate_page_schemas(string $rootDir, array $ctx): array {
     // 11. Blog Schema
     $writeSchema('blog.json', seo_build_blog_index_schema());
 
-    // 12. FAQ Schema
-    $writeSchema('faq.json', seo_build_faq_schema());
+    // 12. FAQ page removed
+    @unlink($schemaDir . '/faq.json');
 
     // 13. Contact Schema
     $writeSchema('contact.json', seo_build_contact_schema());
@@ -1901,6 +1901,20 @@ function seo_generate_page_schemas(string $rootDir, array $ctx): array {
             'post' => $post
         ]);
         $writeSchema($bFile, $bSchema);
+    }
+
+    // Remove schema files of deleted or unpublished blogs/products and of deleted service pages
+    foreach (glob($schemaDir . '/*.json') ?: [] as $filePath) {
+        $baseName = basename($filePath);
+        if (in_array($baseName, $created, true)) {
+            continue;
+        }
+        $isStalePost = preg_match('/^(blog|product)-.+\.json$/', $baseName) && !preg_match('/^(blog|product)-category-/', $baseName);
+        $serviceSlug = preg_replace('/^services-/', '', substr($baseName, 0, -5));
+        $isStaleService = preg_match('/-printing$/', $serviceSlug) && !is_file($rootDir . '/services/' . $serviceSlug . '.php');
+        if ($isStalePost || $isStaleService) {
+            @unlink($filePath);
+        }
     }
 
     return $created;
@@ -1996,6 +2010,11 @@ function seo_sync_all(): array {
         // Portfolio Items
         $portfolioItems = seo_get_portfolio_items();
 
+        // Only services whose page file still exists (a deleted service page drops out of every SEO file)
+        $services = array_values(array_filter($services, function ($srv) use ($rootDir) {
+            return !empty($srv['slug']) && is_file($rootDir . '/services/' . seo_safe_slug($srv['slug']) . '.php');
+        }));
+
         $ctx = compact(
             'siteName', 'siteEmail', 'sitePhone', 'siteAddress', 'siteHours', 'metaDesc',
             'products', 'productSizes', 'pricingTiers', 'reviewsByProduct',
@@ -2013,30 +2032,39 @@ function seo_sync_all(): array {
             ['loc' => seo_prod_url(''),             'lastmod' => $today, 'changefreq' => 'daily',   'priority' => '1.0'],
             ['loc' => seo_prod_url('products'),     'lastmod' => $today, 'changefreq' => 'daily',   'priority' => '0.95'],
             ['loc' => seo_prod_url('services'),     'lastmod' => $today, 'changefreq' => 'weekly',  'priority' => '0.95'],
-            ['loc' => seo_prod_url('pricing'),      'lastmod' => $today, 'changefreq' => 'weekly',  'priority' => '0.90'],
             ['loc' => seo_prod_url('gallery'),      'lastmod' => $today, 'changefreq' => 'weekly',  'priority' => '0.85'],
             ['loc' => seo_prod_url('blog'),         'lastmod' => $today, 'changefreq' => 'daily',   'priority' => '0.90'],
             ['loc' => seo_prod_url('about'),        'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.85'],
-            ['loc' => seo_prod_url('faq'),          'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.80'],
             ['loc' => seo_prod_url('contact'),      'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.80'],
         ];
         foreach ($corePages as $cp) {
             $urls[] = $cp;
         }
 
-        // Individual Service Pages
+        // Individual Service Pages: every service page file that exists (date from DB when available)
+        $serviceDates = [];
         foreach ($services as $srv) {
-            $modTime = !empty($srv['updated_at']) ? substr($srv['updated_at'], 0, 10) : (!empty($srv['created_at']) ? substr($srv['created_at'], 0, 10) : $today);
+            $serviceDates[$srv['slug']] = !empty($srv['updated_at']) ? substr($srv['updated_at'], 0, 10) : (!empty($srv['created_at']) ? substr($srv['created_at'], 0, 10) : null);
+        }
+        foreach (glob($rootDir . '/services/*.php') ?: [] as $serviceFile) {
+            $srvSlug = basename($serviceFile, '.php');
+            if ($srvSlug === 'index') {
+                continue;
+            }
             $urls[] = [
-                'loc'        => seo_prod_service_url($srv['slug']),
-                'lastmod'    => $modTime,
+                'loc'        => seo_prod_service_url($srvSlug),
+                'lastmod'    => $serviceDates[$srvSlug] ?? date('Y-m-d', filemtime($serviceFile)),
                 'changefreq' => 'weekly',
                 'priority'   => '0.90'
             ];
         }
 
-        // Product Category Pages
+        // Product Category Pages (only categories that have at least one active product)
+        $activeCategoryIds = array_map('intval', array_column($products, 'category_id'));
         foreach ($categories as $cat) {
+            if (!in_array((int) $cat['id'], $activeCategoryIds, true)) {
+                continue;
+            }
             $urls[] = [
                 'loc'        => seo_prod_category_url($cat['slug']),
                 'lastmod'    => $today,
@@ -2045,8 +2073,12 @@ function seo_sync_all(): array {
             ];
         }
 
-        // Blog Category Pages
+        // Blog Category Pages (only categories that have at least one published post)
+        $activeBlogCategoryIds = array_map('intval', array_column($blogPosts, 'category_id'));
         foreach ($blogCategories as $bcat) {
+            if (!in_array((int) $bcat['id'], $activeBlogCategoryIds, true)) {
+                continue;
+            }
             $urls[] = [
                 'loc'        => seo_prod_blog_category_url($bcat['slug']),
                 'lastmod'    => $today,
@@ -2156,8 +2188,7 @@ function seo_sync_all(): array {
         $llms .= "- [T-Shirt Printing](https://orderprintex.com/services/t-shirt-printing) ([Markdown](https://orderprintex.com/services/t-shirt-printing.md)) - Custom t-shirt printing studio specializing in streetwear apparel, cotton tees, and corporate uniforms.\n";
         $llms .= "- [Corporate Printing](https://orderprintex.com/services/corporate-printing) ([Markdown](https://orderprintex.com/services/corporate-printing.md)) - Customized business merchandise, employee gift sets, stationery, and branded promotional supplies.\n";
         $llms .= "- [Custom Hoodie Printing](https://orderprintex.com/services/custom-hoodie-printing) ([Markdown](https://orderprintex.com/services/custom-hoodie-printing.md)) - Heavyweight 280-450 GSM fleece and French terry custom hoodie printing with crack-resistant DTF transfers.\n";
-        $llms .= "- [UV Printing Services](https://orderprintex.com/services/uv-printing) ([Markdown](https://orderprintex.com/services/uv-printing.md)) - Industrial direct UV flatbed printing on rigid acrylic, wood, glass, metal, and leather with spot gloss varnish.\n";
-        $llms .= "- [Mug & Cup Printing](https://orderprintex.com/services/mug-cup-printing) ([Markdown](https://orderprintex.com/services/mug-cup-printing.md)) - Custom ceramic coffee mugs, insulated travel tumblers, and glassware with wrap dye-sublimation and rotary UV.\n\n";
+        $llms .= "\n";
 
         $llms .= "## Products\n";
         $llms .= "- [Products Catalog](https://orderprintex.com/products) ([Markdown](https://orderprintex.com/products.md)) - Main listing of custom-printed products, transfer gang sheets, decals, apparel, and corporate accessories.\n";
@@ -2191,12 +2222,10 @@ function seo_sync_all(): array {
         $llms .= "## Important Website Links\n";
         $llms .= "- [XML Sitemap](https://orderprintex.com/sitemap.xml) - Machine-readable XML index of all canonical public pages on the website.\n";
         $llms .= "- [Direct Contact & Quote](https://orderprintex.com/contact) ([Markdown](https://orderprintex.com/contact.md)) - Inquiry form to request pricing, upload artwork, and receive custom quotations.\n";
-        $llms .= "- [Trade Pricing & Volume Tiers](https://orderprintex.com/pricing) ([Markdown](https://orderprintex.com/pricing.md)) - Transparent commercial pricing structure and wholesale volume discounts.\n";
-        $llms .= "- [Frequently Asked Questions](https://orderprintex.com/faq) ([Markdown](https://orderprintex.com/faq.md)) - Comprehensive answers covering file formats, turnaround times, and order specifications.\n\n";
 
         $llms .= "## Notes\n";
         $llms .= "- OrderPrintex operates on a direct inquiry and customized quotation workflow rather than an instant self-service cart.\n";
-        $llms .= "- Standard production lead time is 24–48 hours with tracked express shipping across India.\n";
+        $llms .= "- Standard production lead time is 48–96 hours (2–4 business days) with tracked shipping across India.\n";
         $llms .= "- High-resolution artwork files with transparent backgrounds (PNG, PDF, AI, PSD at 300 DPI) are recommended for optimal print fidelity.\n";
         $llms .= "- All Markdown versions are maintained and synchronized automatically with website publications.\n\n";
 
@@ -2208,9 +2237,7 @@ function seo_sync_all(): array {
             rename($llmsTmp, $llmsPath);
         }
 
-        // Duplicate to llms-full.txt
-        $llmsFullPath = $rootDir . '/llms-full.txt';
-        @copy($llmsPath, $llmsFullPath);
+        // llms-full.txt (full page content) is written after the page .md files, below
 
         // -------------------------------------------------------------
         // 3. GENERATE SCHEMA.JSON (ENTERPRISE JSON-LD STRUCTURED GRAPH)
@@ -2442,25 +2469,7 @@ function seo_sync_all(): array {
             ];
         }
 
-        // FAQPage Node
-        $faqEntities = [];
-        foreach ($faqs as $f) {
-            $faqEntities[] = [
-                '@type'           => 'Question',
-                'name'            => $f['question'],
-                'acceptedAnswer'  => [
-                    '@type'         => 'Answer',
-                    'text'          => $f['answer']
-                ]
-            ];
-        }
-        $graph[] = [
-            '@type'             => 'FAQPage',
-            '@id'               => seo_prod_url('faq') . '#faqpage',
-            'name'              => 'OrderPrintex Frequently Asked Questions',
-            'url'               => seo_prod_url('faq'),
-            'mainEntity'        => $faqEntities
-        ];
+        // FAQ page removed: no separate FAQPage node (FAQs are synced per page from what is visible)
 
         $schemaDoc = [
             '@context'          => 'https://schema.org',
@@ -2533,7 +2542,7 @@ function seo_sync_all(): array {
             $md .= "- **Canonical URL**: <" . seo_prod_service_url($srv['slug']) . ">\n";
             $desc = !empty($srv['description']) ? strip_tags($srv['description']) : (!empty($srv['short_desc']) ? strip_tags($srv['short_desc']) : 'High-definition industrial printing service.');
             $md .= "- **Overview**: {$desc}\n";
-            $md .= "- **Turnaround & Dispatch**: 24-48 hours standard. Express same-day production available on pre-approved artwork.\n";
+            $md .= "- **Turnaround & Dispatch**: 48–96 hours standard after artwork approval.\n";
             $md .= "- **Substrate Compatibility**: 100% Cotton, Poly-Blends, Canvas, Denim, Leather, Stainless Steel, Glass, Acrylic, Ceramics, and Rigid Paperboard.\n\n";
         }
 
@@ -2551,7 +2560,7 @@ function seo_sync_all(): array {
                 $sku = $p['sku'] ?: ('OP-PRD-' . $p['id']);
                 $price = $p['sale_price'] ?? $p['regular_price'] ?? $p['starting_price'] ?? 0;
                 $priceStr = $price > 0 ? "₹" . number_format($price, 2) : "Custom Quoted";
-                $lead = $p['lead_time'] ?: '24-48 Hours';
+                $lead = $p['lead_time'] ?: '48–96 Hours';
                 $moq = $p['min_order_qty'] ?: ($p['min_order'] ?: '1 Unit');
 
                 $md .= "#### [{$p['title']}](" . seo_prod_product_url($p['slug']) . ")\n\n";
@@ -2683,7 +2692,14 @@ function seo_sync_all(): array {
         // -------------------------------------------------------------
         // 5. GENERATE /seo/markdown/ AND /seo/schema/
         // -------------------------------------------------------------
-        $markdownFiles = seo_generate_page_markdowns($rootDir, $ctx);
+        $markdownFiles = seo_generate_markdown_from_urls($rootDir, $urls);
+        seo_generate_llms_full($rootDir, $urls, [
+            'name'        => $siteName,
+            'description' => $metaDesc,
+            'address'     => $siteAddress,
+            'phone'       => $sitePhone,
+            'email'       => $siteEmail,
+        ]);
         $schemaFiles = seo_generate_page_schemas($rootDir, $ctx);
 
         // -------------------------------------------------------------
@@ -2889,4 +2905,770 @@ function seo_jsonld_article(array $post): string {
     ];
 
     return '<script type="application/ld+json">' . json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) . '</script>';
+}
+
+/* ==========================================================================
+   FAQ SCHEMA = VISIBLE FAQ
+   The FAQPage JSON-LD of every public page is rebuilt from the FAQ items that
+   are actually rendered on that page, so the schema always matches what
+   visitors see. Pages without visible FAQs get no FAQPage schema.
+   ========================================================================== */
+
+/**
+ * Read the visible FAQ question/answer pairs from a rendered HTML page.
+ * Supports every FAQ markup used on the site (.faq-item with .faq-question /
+ * .faq-trigger for the question and .faq-answer / .print-faq-answer / .faq-body
+ * for the answer).
+ */
+function seo_extract_visible_faqs(string $html): array {
+    if (!class_exists('DOMDocument') || (stripos($html, 'faq-item') === false && !preg_match('/frequently\s+asked/i', $html))) {
+        return [];
+    }
+    $dom = new DOMDocument();
+    $prev = libxml_use_internal_errors(true);
+    $dom->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NOWARNING | LIBXML_NOERROR);
+    libxml_clear_errors();
+    libxml_use_internal_errors($prev);
+    $xp = new DOMXPath($dom);
+    $has = fn(string $cls) => "contains(concat(' ', normalize-space(@class), ' '), ' $cls ')";
+    $clean = function (?DOMNode $n): string {
+        if (!$n) return '';
+        return trim(preg_replace('/\s+/u', ' ', html_entity_decode($n->textContent, ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+    };
+    // Text of a question node without it's +/− icon or category badge
+    $questionText = function (?DOMNode $n) use ($xp, $has, $clean): string {
+        if (!$n) return '';
+        $copy = $n->cloneNode(true);
+        foreach (iterator_to_array($xp->query(".//*[" . $has('faq-icon') . " or " . $has('print-faq-icon') . " or " . $has('faq-badge-cat') . " or " . $has('faq-icon-toggle') . "]", $copy)) as $x) {
+            $x->parentNode->removeChild($x);
+        }
+        return $clean($copy);
+    };
+
+    $found = []; // [line, question, answer]
+
+    // 1) Accordion markup: .faq-item with a question and an answer
+    foreach ($xp->query("//*[" . $has('faq-item') . "]") as $item) {
+        if ($item->getAttribute('hidden') !== '' || preg_match('/display\s*:\s*none/i', $item->getAttribute('style'))) {
+            continue;
+        }
+        $qNode = $xp->query(".//*[" . $has('faq-question') . "] | .//*[" . $has('faq-trigger') . "]", $item)->item(0);
+        $aNode = $xp->query(".//*[" . $has('print-faq-answer') . "]", $item)->item(0)
+              ?? $xp->query(".//*[" . $has('faq-answer') . "]", $item)->item(0)
+              ?? $xp->query(".//*[" . $has('faq-body') . "]", $item)->item(0);
+        $found[] = [$item->getLineNo(), $questionText($qNode), $clean($aNode)];
+    }
+
+    // 2) Older blog posts: <h2>Frequently Asked …</h2> followed by blocks with <h4>question</h4><p>answer</p>
+    //    (blog-details.php turns these into an accordion in the browser)
+    foreach ($xp->query("//h2") as $h2) {
+        if (!preg_match('/frequently\s+asked/i', $h2->textContent)) continue;
+        for ($el = $h2->nextSibling; $el; $el = $el->nextSibling) {
+            if (!($el instanceof DOMElement)) continue;
+            $cls = ' ' . $el->getAttribute('class') . ' ';
+            if (strtoupper($el->tagName) === 'H2' || str_contains($cls, ' blog-author-box ') || str_contains($cls, ' blog-cta-card ')) break;
+            if (str_contains($cls, ' faq-accordion ')) break; // already proper accordion markup (handled above)
+            $h4 = strtoupper($el->tagName) === 'H4' ? $el : $el->getElementsByTagName('h4')->item(0);
+            $p  = strtoupper($el->tagName) === 'P' ? $el : $el->getElementsByTagName('p')->item(0);
+            if ($h4 && $p && $h4 !== $el) {
+                $found[] = [$el->getLineNo(), $clean($h4), $clean($p)];
+            }
+        }
+    }
+
+    usort($found, fn($a, $b) => $a[0] <=> $b[0]);
+    $faqs = [];
+    $seen = [];
+    foreach ($found as [, $q, $a]) {
+        $q = preg_replace('/^\d+\.\s+/u', '', $q);
+        $key = mb_strtolower($q);
+        if ($q === '' || $a === '' || isset($seen[$key])) continue;
+        $seen[$key] = true;
+        $faqs[] = ['question' => $q, 'answer' => $a];
+    }
+    return $faqs;
+}
+
+/**
+ * Rewrite the JSON-LD blocks of a rendered page so FAQPage matches the visible FAQs.
+ */
+function seo_sync_faq_schema(string $html): string {
+    if (stripos($html, 'application/ld+json') === false) {
+        return $html;
+    }
+    $faqs = seo_extract_visible_faqs($html);
+    $mainEntity = array_map(fn($f) => [
+        '@type' => 'Question',
+        'name' => $f['question'],
+        'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['answer']],
+    ], $faqs);
+
+    $isFaqType = fn($t) => $t === 'FAQPage' || (is_array($t) && in_array('FAQPage', $t, true));
+    $placed = false;
+    $pageUrl = $GLOBALS['canonical'] ?? '';
+
+    $html = preg_replace_callback(
+        '~(<script[^>]+type=["\']application/ld\+json["\'][^>]*>)(.*?)(</script>)~is',
+        function ($m) use (&$placed, $mainEntity, $isFaqType) {
+            $data = json_decode(trim($m[2]), true);
+            if (!is_array($data)) {
+                return $m[0];
+            }
+            $changed = false;
+            $fix = function (array $nodes) use (&$placed, &$changed, $mainEntity, $isFaqType): array {
+                $out = [];
+                foreach ($nodes as $node) {
+                    if (!is_array($node) || !$isFaqType($node['@type'] ?? null)) {
+                        $out[] = $node;
+                        continue;
+                    }
+                    $changed = true;
+                    if ($mainEntity && !$placed) {
+                        $node['mainEntity'] = $mainEntity;
+                        $placed = true;
+                        $out[] = $node;
+                    } elseif (is_array($node['@type']) && count($node['@type']) > 1) {
+                        // Mixed page entity: keep the other types, drop the FAQ part
+                        $node['@type'] = array_values(array_diff($node['@type'], ['FAQPage']));
+                        unset($node['mainEntity']);
+                        $out[] = $node;
+                    } elseif (str_ends_with((string)($node['@id'] ?? ''), '#webpage')) {
+                        // The page node itself: keep it as a plain WebPage
+                        $node['@type'] = 'WebPage';
+                        unset($node['mainEntity']);
+                        $out[] = $node;
+                    }
+                    // otherwise: stale/duplicate FAQPage node is dropped
+                }
+                return $out;
+            };
+            if (isset($data['@graph']) && is_array($data['@graph'])) {
+                $data['@graph'] = $fix($data['@graph']);
+            } elseif (array_is_list($data)) {
+                $data = $fix($data);
+            } else {
+                $res = $fix([$data]);
+                if (!$res) {
+                    return ''; // standalone FAQPage block with nothing to show
+                }
+                $data = $res[0];
+            }
+            if (!$changed) {
+                return $m[0];
+            }
+            return $m[1] . "\n" . json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) . "\n" . $m[3];
+        },
+        $html
+    );
+
+    // Visible FAQs but no FAQPage node yet: add one before </head>
+    if ($mainEntity && !$placed) {
+        $node = ['@context' => 'https://schema.org', '@type' => 'FAQPage'];
+        if ($pageUrl !== '') {
+            $node['@id'] = $pageUrl . '#faqpage';
+            $node['url'] = $pageUrl;
+        }
+        $node['mainEntity'] = $mainEntity;
+        $block = '<script type="application/ld+json">' . "\n" . json_encode($node, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) . "\n</script>\n";
+        $pos = stripos($html, '</head>');
+        $html = $pos !== false ? substr_replace($html, $block, $pos, 0) : $html . $block;
+    }
+    return $html;
+}
+
+/**
+ * =========================================================================
+ * PAGE MARKDOWN (.md) BUILT FROM THE REAL RENDERED PAGES
+ * Every sitemap page except the home page gets a .md copy of it's visible
+ * content. Pages that are deleted or unpublished lose their .md file.
+ * =========================================================================
+ */
+
+/** Markdown file name (inside seo/markdown/) for a public URL; null = no .md (home page). */
+function seo_markdown_file_for_url(string $loc): ?string {
+    $path = trim((string) parse_url($loc, PHP_URL_PATH), '/');
+    if ($path === '' || $path === 'index' || $path === 'index.php') {
+        return null;
+    }
+    $map = [
+        '#^blog/category/([a-z0-9_-]+)$#i'    => 'blog-category-$1.md',
+        '#^blog/([a-z0-9_-]+)$#i'             => 'blog-$1.md',
+        '#^product/category/([a-z0-9_-]+)$#i' => 'category-$1.md',
+        '#^product/([a-z0-9_-]+)$#i'          => 'product-$1.md',
+        '#^services/([a-z0-9_-]+)$#i'         => 'services-$1.md',
+        '#^([a-z0-9_-]+)$#i'                  => '$1.md',
+    ];
+    foreach ($map as $re => $file) {
+        if (preg_match($re, $path)) {
+            return strtolower(preg_replace($re, $file, $path));
+        }
+    }
+    return null;
+}
+
+/** Public .md URL for a page (e.g. https://site/blog/slug.md); null for the home page. */
+function seo_markdown_url_for(string $loc): ?string {
+    $path = trim((string) parse_url($loc, PHP_URL_PATH), '/');
+    if ($path === '') {
+        return null;
+    }
+    return rtrim(seo_prod_base_domain(), '/') . '/' . $path . '.md';
+}
+
+/**
+ * Fetch pages of this site, two at a time (shared hosting answers 503 when hit harder),
+ * retrying failures once, one by one. Returns [url => html] for 200 HTML responses only.
+ */
+function seo_fetch_pages_html(array $urls, int $concurrency = 2, bool $retry = true): array {
+    $results = [];
+    if (!function_exists('curl_multi_init') || empty($urls)) {
+        return $results;
+    }
+    $queue = array_values(array_unique($urls));
+    $mh = curl_multi_init();
+    $active = [];
+    $add = function (string $url) use ($mh, &$active) {
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_FOLLOWLOCATION => false,   // a redirect means the page is not a real page
+            CURLOPT_CONNECTTIMEOUT => 10,
+            CURLOPT_TIMEOUT        => 30,
+            CURLOPT_USERAGENT      => 'OrderPrintex-Markdown-Builder/1.0',
+            CURLOPT_ENCODING       => '',
+        ]);
+        curl_multi_add_handle($mh, $ch);
+        $active[(int) $ch] = [$ch, $url];
+    };
+    while ($queue && count($active) < $concurrency) {
+        $add(array_shift($queue));
+    }
+    do {
+        curl_multi_exec($mh, $running);
+        curl_multi_select($mh, 1.0);
+        while ($info = curl_multi_info_read($mh)) {
+            $ch = $info['handle'];
+            [, $url] = $active[(int) $ch];
+            $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            $type = (string) curl_getinfo($ch, CURLINFO_CONTENT_TYPE);
+            $body = curl_multi_getcontent($ch);
+            if ($info['result'] === CURLE_OK && $code === 200 && stripos($type, 'text/html') !== false && $body) {
+                $results[$url] = $body;
+            }
+            curl_multi_remove_handle($mh, $ch);
+            curl_close($ch);
+            unset($active[(int) $ch]);
+            if ($queue) {
+                $add(array_shift($queue));
+            }
+        }
+    } while ($running || $active);
+    curl_multi_close($mh);
+
+    $failed = array_values(array_diff(array_unique($urls), array_keys($results)));
+    if ($retry && $failed) {
+        foreach ($failed as $url) {
+            usleep(500000);
+            $results += seo_fetch_pages_html([$url], 1, false);
+        }
+    }
+    return $results;
+}
+
+/** Inline Markdown for a node (text, links, bold, italic, code). */
+function seo_md_inline(DOMNode $node, string $baseUrl): string {
+    if ($node instanceof DOMText) {
+        return preg_replace('/\s+/u', ' ', $node->nodeValue);
+    }
+    if (!$node instanceof DOMElement) {
+        return '';
+    }
+    $tag = strtolower($node->nodeName);
+    if ($tag === 'br') {
+        return "\n";
+    }
+    if ($tag === 'img' || $tag === 'button') {
+        return '';
+    }
+    $inner = '';
+    foreach ($node->childNodes as $child) {
+        $inner .= seo_md_inline($child, $baseUrl);
+    }
+    $trimmed = trim($inner);
+    if ($trimmed === '') {
+        return $inner;
+    }
+    switch ($tag) {
+        case 'strong':
+        case 'b':
+            return ' **' . $trimmed . '** ';
+        case 'em':
+        case 'i':
+            return ' *' . $trimmed . '* ';
+        case 'code':
+            return '`' . $trimmed . '`';
+        case 'a':
+            $href = trim($node->getAttribute('href'));
+            if ($href === '' || $href[0] === '#' || stripos($href, 'javascript:') === 0) {
+                return ' ' . $inner . ' ';
+            }
+            if (!preg_match('#^(https?:|mailto:|tel:)#i', $href)) {
+                $href = rtrim($baseUrl, '/') . '/' . ltrim($href, '/');
+            }
+            return ' [' . $trimmed . '](' . $href . ') ';
+    }
+    return $inner;
+}
+
+/** Clean up an inline string: single spaces, no space before punctuation. */
+function seo_md_clean_line(string $text): string {
+    $lines = array_map(function ($l) {
+        $l = preg_replace('/[ \t\x{00A0}]+/u', ' ', $l);
+        $l = preg_replace('/\s+([,.;:!?)])/u', '$1', $l);
+        $l = preg_replace('/\(\s+/u', '(', $l);
+        return trim($l);
+    }, explode("\n", $text));
+    return trim(implode("\n", array_filter($lines, fn($l) => $l !== '')));
+}
+
+/** Block-level Markdown for an element's children. Returns a list of blocks. */
+function seo_md_blocks(DOMNode $node, string $baseUrl): array {
+    static $blockTags = ['address', 'article', 'aside', 'blockquote', 'details', 'div', 'dl', 'dd', 'dt', 'fieldset',
+        'figure', 'figcaption', 'footer', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'hr', 'li', 'main', 'nav',
+        'ol', 'p', 'pre', 'section', 'summary', 'table', 'ul', 'picture'];
+    $blocks = [];
+    $buffer = '';
+    $flush = function () use (&$buffer, &$blocks) {
+        $line = seo_md_clean_line($buffer);
+        if ($line !== '') {
+            $blocks[] = $line;
+        }
+        $buffer = '';
+    };
+
+    foreach ($node->childNodes as $child) {
+        if (!$child instanceof DOMElement) {
+            $buffer .= seo_md_inline($child, $baseUrl);
+            continue;
+        }
+        $tag = strtolower($child->nodeName);
+        $class = ' ' . $child->getAttribute('class') . ' ';
+
+        // FAQ questions (any tag) become ### headings; other buttons are UI only
+        if (preg_match('/ (faq-question|faq-trigger|print-faq-question) /', $class)) {
+            $flush();
+            $q = seo_md_clean_line(str_replace("\n", ' ', seo_md_inline_children($child, $baseUrl)));
+            $q = preg_replace('/^\d+\.\s*/', '', trim(str_replace('**', '', $q)));
+            if ($q !== '') {
+                $blocks[] = '### ' . $q;
+            }
+            continue;
+        }
+        if ($tag === 'button') {
+            continue;
+        }
+        if (!in_array($tag, $blockTags, true)) {
+            $buffer .= seo_md_inline($child, $baseUrl);
+            continue;
+        }
+
+        $flush();
+        switch ($tag) {
+            case 'h1': case 'h2': case 'h3': case 'h4': case 'h5': case 'h6':
+                $text = seo_md_clean_line(str_replace("\n", ' ', seo_md_inline_children($child, $baseUrl)));
+                $text = trim(str_replace('**', '', $text));
+                if ($text !== '') {
+                    $blocks[] = str_repeat('#', (int) $tag[1]) . ' ' . $text;
+                }
+                break;
+            case 'p':
+            case 'figcaption':
+            case 'summary':
+            case 'dd':
+                $text = seo_md_clean_line(seo_md_inline_children($child, $baseUrl));
+                if ($text !== '') {
+                    $blocks[] = $text;
+                }
+                break;
+            case 'dt':
+                $text = seo_md_clean_line(seo_md_inline_children($child, $baseUrl));
+                if ($text !== '') {
+                    $blocks[] = '**' . trim(str_replace('**', '', $text)) . '**';
+                }
+                break;
+            case 'ul':
+            case 'ol':
+                $items = [];
+                $n = 1;
+                foreach ($child->childNodes as $li) {
+                    if (!$li instanceof DOMElement || strtolower($li->nodeName) !== 'li') {
+                        continue;
+                    }
+                    $text = seo_md_clean_line(str_replace("\n", ' ', implode(' ', seo_md_blocks($li, $baseUrl))));
+                    if ($text !== '') {
+                        $items[] = ($tag === 'ol' ? ($n++) . '. ' : '- ') . $text;
+                    }
+                }
+                if ($items) {
+                    $blocks[] = implode("\n", $items);
+                }
+                break;
+            case 'table':
+                $rows = [];
+                foreach ((new DOMXPath($child->ownerDocument))->query('.//tr', $child) as $tr) {
+                    $cells = [];
+                    foreach ($tr->childNodes as $cell) {
+                        if ($cell instanceof DOMElement && in_array(strtolower($cell->nodeName), ['td', 'th'], true)) {
+                            $cells[] = str_replace('|', '/', seo_md_clean_line(str_replace("\n", ' ', seo_md_inline_children($cell, $baseUrl))));
+                        }
+                    }
+                    if ($cells) {
+                        $rows[] = $cells;
+                    }
+                }
+                if ($rows) {
+                    $cols = max(array_map('count', $rows));
+                    $lines = [];
+                    foreach ($rows as $i => $cells) {
+                        $lines[] = '| ' . implode(' | ', array_pad($cells, $cols, '')) . ' |';
+                        if ($i === 0) {
+                            $lines[] = '|' . str_repeat(' --- |', $cols);
+                        }
+                    }
+                    $blocks[] = implode("\n", $lines);
+                }
+                break;
+            case 'blockquote':
+                $inner = implode("\n\n", seo_md_blocks($child, $baseUrl));
+                if ($inner !== '') {
+                    $blocks[] = '> ' . str_replace("\n", "\n> ", $inner);
+                }
+                break;
+            case 'pre':
+                $blocks[] = "```\n" . trim($child->textContent) . "\n```";
+                break;
+            case 'hr':
+            case 'picture':
+                break;
+            default:
+                foreach (seo_md_blocks($child, $baseUrl) as $b) {
+                    $blocks[] = $b;
+                }
+        }
+    }
+    $flush();
+    return $blocks;
+}
+
+function seo_md_inline_children(DOMNode $node, string $baseUrl): string {
+    $out = '';
+    foreach ($node->childNodes as $child) {
+        if ($child instanceof DOMElement && in_array(strtolower($child->nodeName), ['p', 'div', 'li', 'br'], true)) {
+            $out .= "\n" . seo_md_inline($child, $baseUrl) . "\n";
+        } else {
+            $out .= seo_md_inline($child, $baseUrl);
+        }
+    }
+    return $out;
+}
+
+/** Convert a full rendered page into Markdown (main content only, no header/footer/forms/popups). */
+function seo_page_html_to_markdown(string $html, string $loc): string {
+    if (!class_exists('DOMDocument')) {
+        return '';
+    }
+    $doc = new DOMDocument();
+    $prev = libxml_use_internal_errors(true);
+    $doc->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NOWARNING | LIBXML_NOERROR);
+    libxml_clear_errors();
+    libxml_use_internal_errors($prev);
+    $xp = new DOMXPath($doc);
+
+    $title = trim((string) ($xp->query('//title')->item(0)->textContent ?? ''));
+    $descNode = $xp->query('//meta[@name="description"]/@content')->item(0);
+    $description = $descNode ? trim($descNode->nodeValue) : '';
+
+    $has = fn(string $cls) => "contains(concat(' ', normalize-space(@class), ' '), ' $cls ')";
+    $remove = [
+        '//script', '//style', '//noscript', '//template', '//svg', '//iframe', '//form', '//select', '//input',
+        '//textarea', '//img', '//video', '//audio', '//canvas', '//link', '//meta',
+        '//header[' . $has('site-header') . ']', '//*[@id="siteHeaderWrapper"]', '//footer[' . $has('site-footer') . ']',
+        '//*[@id="galleryContactModal"]', '//*[' . $has('mobile-bottom-contact-bar') . ']',
+        '//*[' . $has('floating-contact-actions') . ']', '//*[' . $has('nav-backdrop') . ']',
+        '//*[@aria-hidden="true"]', '//*[@hidden]', '//*[' . $has('sr-only') . ']',
+        '//*[' . $has('faq-icon') . ' or ' . $has('print-faq-icon') . ' or ' . $has('faq-badge-cat') . ' or ' . $has('faq-icon-toggle') . ']',
+        // Blog page widgets: table of contents, author initials, share buttons
+        '//*[' . $has('blog-toc-card') . ' or ' . $has('blog-toc-mobile') . ' or ' . $has('blog-author-avatar') . ' or ' . $has('blog-author-avatar-lg') . ']',
+        '//*[a[' . $has('btn-outline-share') . ']]',
+    ];
+    foreach ($remove as $q) {
+        foreach (iterator_to_array($xp->query($q)) as $n) {
+            if ($n->parentNode) {
+                $n->parentNode->removeChild($n);
+            }
+        }
+    }
+
+    $body = $xp->query('//body')->item(0);
+    if (!$body) {
+        return '';
+    }
+    $blocks = seo_md_blocks($body, seo_prod_base_domain());
+
+    // Drop exact repeats (carousels/marquees repeat their items) and empty headings at the end
+    $seen = [];
+    $clean = [];
+    foreach ($blocks as $b) {
+        $key = mb_strtolower(trim($b));
+        if ($key === '' || !preg_match('/[\p{L}\p{N}]/u', $key) || (isset($seen[$key]) && $b[0] !== '#')) {
+            continue;
+        }
+        $seen[$key] = true;
+        $clean[] = $b;
+    }
+
+    // Use the page H1 as the document title
+    $h1 = '';
+    foreach ($clean as $i => $b) {
+        if (strpos($b, '# ') === 0) {
+            $h1 = substr($b, 2);
+            unset($clean[$i]);
+            break;
+        }
+    }
+    $heading = $h1 !== '' ? $h1 : preg_replace('/\s*\|\s*OrderPrintex.*$/i', '', $title);
+
+    $md = '# ' . $heading . "\n\n";
+    if ($description !== '') {
+        $md .= '> ' . $description . "\n\n";
+    }
+    $md .= '- URL: <' . $loc . ">\n";
+    $md .= '- Updated: ' . date('Y-m-d') . "\n\n";
+    $md .= implode("\n\n", $clean) . "\n";
+    return $md;
+}
+
+/**
+ * Write seo/markdown/*.md for every sitemap URL except the home page, from the live rendered pages.
+ * Files of pages that are no longer in the sitemap are removed.
+ */
+function seo_generate_markdown_from_urls(string $rootDir, array $urls, ?string $fetchBase = null): array {
+    $mdDir = $rootDir . '/seo/markdown';
+    if (!is_dir($mdDir)) {
+        @mkdir($mdDir, 0755, true);
+    }
+
+    // Where to fetch each page on this server (same host the site is running on)
+    $fetchBase = rtrim($fetchBase ?? (defined('BASE_URL') ? BASE_URL : seo_prod_base_domain()), '/');
+    $pages = [];   // file => [loc, fetchUrl]
+    foreach ($urls as $u) {
+        $file = seo_markdown_file_for_url($u['loc']);
+        if ($file === null) {
+            continue;
+        }
+        $path = trim((string) parse_url($u['loc'], PHP_URL_PATH), '/');
+        $pages[$file] = [$u['loc'], $fetchBase . '/' . $path];
+    }
+
+    $html = seo_fetch_pages_html(array_column($pages, 1));
+    $created = [];
+    foreach ($pages as $file => [$loc, $fetchUrl]) {
+        $target = $mdDir . '/' . $file;
+        if (isset($html[$fetchUrl])) {
+            $md = seo_page_html_to_markdown($html[$fetchUrl], $loc);
+            if (strlen($md) > 200) {
+                seo_atomic_write($target, $md);
+                $created[] = $file;
+                continue;
+            }
+        }
+        // Page could not be fetched this time: keep it's previous .md rather than lose it
+        if (is_file($target)) {
+            $created[] = $file;
+        }
+    }
+
+    // If nothing could be fetched (e.g. the server blocks requests to itself), change nothing
+    if (empty($html)) {
+        return glob($mdDir . '/*.md') ? array_map('basename', glob($mdDir . '/*.md')) : [];
+    }
+
+    // Remove .md files of pages that no longer exist (deleted blogs/products, the home page, old aliases)
+    foreach (glob($mdDir . '/*.md') ?: [] as $filePath) {
+        if (!in_array(basename($filePath), $created, true)) {
+            @unlink($filePath);
+        }
+    }
+    return $created;
+}
+
+/**
+ * =========================================================================
+ * LLMS-FULL.TXT: THE FULL TEXT OF EVERY PUBLIC PAGE IN ONE FILE
+ * llms.txt is the short index (links + one line each). llms-full.txt holds the
+ * complete visible content of the home page and every sitemap page, grouped by
+ * section, so an AI assistant can read the whole site in one request.
+ * Built from the same rendered pages as seo/markdown/*.md.
+ * =========================================================================
+ */
+
+/** Section a public URL belongs to in llms-full.txt (array key = sort order). */
+function seo_llms_full_section(string $loc): array {
+    $path = trim((string) parse_url($loc, PHP_URL_PATH), '/');
+    $rules = [
+        ['#^$#',                      1, 'Home'],
+        ['#^(about|contact)$#',       2, 'Company'],
+        ['#^services(/.*)?$#',        3, 'Services'],
+        ['#^products$#',              4, 'Products'],
+        ['#^product/category/#',      4, 'Products'],
+        ['#^product/#',               4, 'Products'],
+        ['#^gallery$#',               5, 'Portfolio'],
+        ['#^blog(/.*)?$#',            6, 'Blog'],
+    ];
+    foreach ($rules as [$re, $order, $name]) {
+        if (preg_match($re, $path)) {
+            return [$order, $name];
+        }
+    }
+    return [7, 'Policies & Other Pages'];
+}
+
+/** Page sort weight inside a section: overview page, then categories, then items. */
+function seo_llms_full_weight(string $loc): int {
+    $path = trim((string) parse_url($loc, PHP_URL_PATH), '/');
+    if (preg_match('#^(products|services|blog|about)$#', $path)) return 0;
+    if (strpos($path, '/category/') !== false) return 1;
+    return 2;
+}
+
+/** Shift every Markdown heading one level down (# -> ##), leaving code blocks alone. */
+function seo_md_demote_headings(string $md): string {
+    $out = [];
+    $inCode = false;
+    foreach (preg_split('/\r?\n/', $md) as $line) {
+        if (strpos(ltrim($line), '```') === 0) {
+            $inCode = !$inCode;
+        }
+        if (!$inCode && preg_match('/^(#{1,5}) /', $line)) {
+            $line = '#' . $line;
+        }
+        $out[] = $line;
+    }
+    return implode("\n", $out);
+}
+
+/**
+ * Build llms-full.txt. Uses the page .md files just written (seo/markdown/) and fetches
+ * the home page (which has no .md file). Keeps the old file when no page content is available.
+ */
+function seo_generate_llms_full(string $rootDir, array $urls, array $info = [], ?string $fetchBase = null): bool {
+    $mdDir = $rootDir . '/seo/markdown';
+    $base = rtrim(seo_prod_base_domain(), '/');
+    $fetchBase = rtrim($fetchBase ?? (defined('BASE_URL') ? BASE_URL : $base), '/');
+
+    // Collect page Markdown in sitemap order
+    $pages = [];
+    foreach ($urls as $i => $u) {
+        $loc = $u['loc'];
+        $file = seo_markdown_file_for_url($loc);
+        $md = '';
+        if ($file === null) {
+            // Home page: render it now (it has no .md file of it's own)
+            $tries = [$fetchBase . '/', $fetchBase . '/index.php'];
+            $html = seo_fetch_pages_html($tries, 1, true);
+            foreach ($tries as $t) {
+                if (!empty($html[$t])) {
+                    $md = seo_page_html_to_markdown($html[$t], $loc);
+                    break;
+                }
+            }
+        } elseif (is_file($mdDir . '/' . $file)) {
+            $md = (string) file_get_contents($mdDir . '/' . $file);
+        }
+        if (strlen(trim($md)) < 200) {
+            continue;
+        }
+        [$order, $section] = seo_llms_full_section($loc);
+        $pages[] = [
+            'order'   => $order,
+            'weight'  => seo_llms_full_weight($loc),
+            'pos'     => $i,
+            'section' => $section,
+            'loc'     => $loc,
+            'mdUrl'   => $file === null ? null : seo_markdown_url_for($loc),
+            'md'      => $md,
+        ];
+    }
+    if (count($pages) < 2) {
+        return false; // nothing could be read: keep the previous llms-full.txt
+    }
+    usort($pages, fn($a, $b) => [$a['order'], $a['weight'], $a['pos']] <=> [$b['order'], $b['weight'], $b['pos']]);
+
+    // Page titles must be unique (e.g. blog category pages share the blog H1): add the category name
+    $seenTitles = [];
+    foreach ($pages as &$p) {
+        $p['title'] = preg_match('/^# (.+)$/m', $p['md'], $m) ? trim($m[1]) : $p['loc'];
+        if (isset($seenTitles[mb_strtolower($p['title'])])) {
+            $slug = basename((string) parse_url($p['loc'], PHP_URL_PATH));
+            $p['title'] .= ': ' . ucwords(str_replace(['-', '_'], ' ', $slug));
+            $p['md'] = preg_replace('/^# .+$/m', '# ' . str_replace(['\\', '$'], ['\\\\', '\\$'], $p['title']), $p['md'], 1);
+        }
+        $seenTitles[mb_strtolower($p['title'])] = true;
+    }
+    unset($p);
+
+    $siteName = $info['name'] ?? 'OrderPrintex';
+    $out  = "# {$siteName}: Full Website Content\n\n";
+    $out .= '> ' . ($info['description'] ?? 'OrderPrintex is a commercial printing studio in Delhi, India, specializing in DTF transfers, UV DTF decals, custom t-shirt and hoodie printing, and corporate merchandise.') . "\n\n";
+    $out .= "This file contains the complete text of every public page on {$base}/, grouped by section, for AI assistants and LLMs. ";
+    $out .= "For a short index of links, see {$base}/llms.txt. Each page is also available on it's own as Markdown (add .md to the page URL).\n\n";
+    $out .= "- Website: {$base}/\n";
+    $out .= "- Generated: " . date('Y-m-d') . "\n";
+    $out .= "- Pages included: " . count($pages) . "\n\n";
+
+    $out .= "## Business Information\n\n";
+    $out .= "- Name: {$siteName}\n";
+    if (!empty($info['address'])) $out .= "- Address: {$info['address']}\n";
+    if (!empty($info['phone']))   $out .= "- Phone / WhatsApp: {$info['phone']}\n";
+    if (!empty($info['email']))   $out .= "- Email: {$info['email']}\n";
+    $out .= "- Pricing: price on request. Every order gets a custom quotation; request one at {$base}/contact\n";
+    $out .= "- Contact page: {$base}/contact\n\n";
+
+    // Table of contents
+    $out .= "## Contents\n\n";
+    $current = null;
+    foreach ($pages as $p) {
+        if ($p['section'] !== $current) {
+            $current = $p['section'];
+            $out .= "\n### {$current}\n";
+        }
+        $out .= "- [{$p['title']}]({$p['loc']})\n";
+    }
+    $out .= "\n";
+
+    // Full page content
+    $current = null;
+    foreach ($pages as $p) {
+        if ($p['section'] !== $current) {
+            $current = $p['section'];
+            $out .= "\n---\n\n# Section: {$current}\n\n";
+        } else {
+            $out .= "---\n\n";
+        }
+        $md = trim($p['md']);
+        // Drop breadcrumbs and short ALL-CAPS eyebrow labels ("PRINTEX • GARMENT TRANSFERS"): page chrome, not content
+        $md = preg_replace('/^\[Home\]\([^)]*\)\s*[\/›»>].*\R?/mu', '', $md);
+        $md = preg_replace('/^(?![#>\-\[|*])(?=[^\n]*\p{Lu})[^\p{Ll}\n]{2,70}$\R?/mu', '', $md);
+        // Widget leftovers: step numbers ("02"), zoom hints, empty star ratings
+        $md = preg_replace('/^(\d{1,2}|Click to Zoom|★[^\n]*\(0 reviews?\))\s*$\R?/mu', '', $md);
+        // One date for the whole file: drop the per-page "Updated" line, add the Markdown link
+        $md = preg_replace('/^- Updated: .*\R?/m', '', $md);
+        if ($p['mdUrl']) {
+            $md = preg_replace('/^(- URL: <[^>]+>)$/m', "$1\n- Markdown: <{$p['mdUrl']}>", $md, 1);
+        }
+        $out .= seo_md_demote_headings($md) . "\n\n";
+    }
+
+    $out = preg_replace("/\n{3,}/", "\n\n", $out);
+    return seo_atomic_write($rootDir . '/llms-full.txt', rtrim($out) . "\n");
 }

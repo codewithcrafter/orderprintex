@@ -58,7 +58,7 @@ require __DIR__ . '/../includes/service_hero.php';
         </p>
 
         <div class="service-cta-group" style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem;">
-          <a href="#upload-tshirt" class="btn btn-primary btn-lg">
+          <a href="#serviceLeadHeroForm" class="btn btn-primary btn-lg">
             <span>Hit us up for a T-Shirt quote</span> &rarr;
           </a>
           <a href="<?= url('products') ?>" class="btn btn-outline btn-lg" style="border-color:rgba(212,175,55,0.4); color:#D4AF37;">
@@ -290,7 +290,7 @@ require __DIR__ . '/../includes/service_hero.php';
         Custom T-Shirt Printing for Weddings, Events, Colleges and Companies
       </h2>
       <p class="section-subtitle" style="max-width:850px; margin:0 auto 1.5rem; text-align:left; color:#CBD5E1; font-size:1.05rem; line-height:1.75;">
-        Every occasion needs its own look, and custom t-shirt printing makes a group feel like a team. Here is what our customers order most:
+        Every occasion needs it's own look, and custom t-shirt printing makes a group feel like a team. Here is what our customers order most:
       </p>
     </div>
 
@@ -448,7 +448,7 @@ require __DIR__ . '/../includes/service_hero.php';
 
     <div class="reveal slide-up" style="background:#111111; border:1px solid rgba(212,175,55,0.25); border-left:4px solid var(--primary-gold, #D4AF37); border-radius:14px; padding:2rem 2.25rem; max-width:920px; box-shadow:0 6px 20px rgba(0,0,0,0.35);">
       <p style="line-height:1.85; color:#CBD5E1; font-size:1.05rem; margin:0;">
-        When you're washing your custom tees, try keeping them on the inside out in either cold or warm water, and steer clear of bleach altogether. Don't iron straight onto the print either - follow these simple tips and your custom t-shirt printing will stay looking its best for longer.
+        When you're washing your custom tees, try keeping them on the inside out in either cold or warm water, and steer clear of bleach altogether. Don't iron straight onto the print either - follow these simple tips and your custom t-shirt printing will stay looking it's best for longer.
       </p>
     </div>
   </div>
@@ -584,7 +584,7 @@ require __DIR__ . '/../includes/service_hero.php';
           <span class="faq-icon" style="color:var(--primary-gold); font-size:1.2rem;">+</span>
         </div>
         <div class="faq-answer">
-          Turnaround depends on quantity and design. Share your deadline and we will confirm the timeline in your quote. [timeline confirm karo]
+          Standard orders dispatch within 2–4 business days of artwork approval. For very large bulk orders, share your deadline and we will confirm the timeline in your quote.
         </div>
       </div>
 
@@ -611,147 +611,11 @@ require __DIR__ . '/../includes/service_hero.php';
   </div>
 </section>
 
-<!-- Direct Upload / Order Form -->
-<section class="section section-ivory" id="upload-tshirt" style="padding-top:clamp(4.5rem, 6.5vw, 6.5rem); padding-bottom:clamp(4.5rem, 6.5vw, 6.5rem);">
-  <div class="container">
-    <div class="section-header text-center reveal slide-up">
-      <div class="section-label">Direct Upload Studio</div>
-      <h2>Get a Custom T-Shirt Printing Quote</h2>
-      <p class="section-subtitle">
-        Upload your front or back graphic and choose your quantities and sizes for a direct factory quote.
-      </p>
-    </div>
-
-    <?= render_flash() ?>
-
-    <div class="upload-card reveal scale-in artwork-upload-component">
-      <form action="<?= url('api/submit-enquiry.php') ?>" method="POST" enctype="multipart/form-data">
-        <?= csrf_field() ?>
-        <input type="hidden" name="service_name" value="T-Shirt Printing">
-
-        <div class="upload-studio-grid">
-          <div>
-            <div class="dropzone-container">
-              <input type="file" name="artwork_file" class="file-input" accept=".png,.jpg,.jpeg,.pdf,.ai,.psd,.svg" style="display:none;">
-              <div class="dropzone-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                  <polyline points="17 8 12 3 7 8"/>
-                  <line x1="12" y1="3" x2="12" y2="15"/>
-                </svg>
-              </div>
-              <div class="dropzone-title">Upload T-Shirt Print Graphic</div>
-              <div class="dropzone-hint">Transparent PNG preferred, 300 DPI (Max 25 MB)</div>
-              <button type="button" class="btn btn-sm btn-outline-gold">Choose File</button>
-            </div>
-
-            <div class="file-preview-area"></div>
-
-            <div style="background:#111111; padding:1.25rem; border-radius:10px; margin-top:1.25rem; border:1.5px solid #40351E;">
-              <h5 style="color:#F8FAFC; margin-bottom:0.35rem; font-size:0.95rem;">Fabric &amp; Print Assurance</h5>
-              <p style="font-size:0.825rem; color:#CBD5E1; margin:0;">
-                All t-shirts use 100% super-combed bio-washed ringspun cotton with double-needle stitched neck and sleeves.
-              </p>
-            </div>
-          </div>
-
-          <div>
-            <div class="form-grid">
-              <div class="form-group">
-                <label class="form-label">Garment Silhouette / Fabric <span class="required">*</span></label>
-                <select name="material_options" class="form-control"
-                        data-enable-other="true"
-                        data-other-name="custom_material_options"
-                        data-other-label="Specify Custom Garment Fabric / Silhouette"
-                        data-other-placeholder="e.g. 280 GSM French Terry Fleece Hoodie, Bamboo Cotton Tank Top">
-                  <option value="180 GSM Round Neck Cotton">180 GSM Round Neck (100% Bio-Washed Cotton)</option>
-                  <option value="240 GSM Oversized Streetwear">240 GSM Heavyweight Oversized Tee</option>
-                  <option value="Polo Collar Cotton Pique">Polo Collar Shirt (Cotton Pique)</option>
-                  <option value="Dry-Fit Sports Polyester">Dry-Fit Athletic Polyester</option>
-                  <option value="other">Other (Specify Custom Garment)</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Total Quantity <span class="required">*</span></label>
-                <input type="number" name="quantity" class="form-control" value="25" min="1" required>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Print Placement</label>
-                <select name="print_placement" class="form-control"
-                        data-enable-other="true"
-                        data-other-name="custom_print_placement"
-                        data-other-label="Specify Custom Print Placement"
-                        data-other-placeholder="e.g. Both Sleeves + Back Collar Tag + Side Hem">
-                  <option value="Front Chest (A4)">Front Chest (A4)</option>
-                  <option value="Front + Back Large">Front Chest + Full Back (A3)</option>
-                  <option value="Left Chest Pocket Only">Left Chest Pocket Only</option>
-                  <option value="other">Other (Specify Custom Placements)</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Your Name <span class="required">*</span></label>
-                <input type="text" name="customer_name" class="form-control" placeholder="Your Name" required>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Email Address <span class="required">*</span></label>
-                <input type="email" name="customer_email" class="form-control" placeholder="Your Email" required>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Phone / WhatsApp <span class="required">*</span></label>
-                <input type="tel" name="customer_phone" class="form-control" placeholder="+91 93540 28199" required>
-              </div>
-
-              <div class="form-group full-width">
-                <label class="form-label">Size Breakdown &amp; Color Preferences</label>
-                <textarea name="customer_notes" class="form-control" placeholder="e.g. 10 Medium Black, 15 Large White, 5 XL Maroon..."></textarea>
-              </div>
-            </div>
-
-            <div style="margin-top:2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
-              <small style="color:var(--slate-subtle); font-size:0.825rem;">
-                ✓ Pre-shrunk cotton &bull; High opacity DTF &bull; Bulk packing
-              </small>
-              <button type="submit" class="btn btn-primary btn-lg">
-                <span>Request T-Shirt Quotation</span> &rarr;
-              </button>
-            </div>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- Visit Studio Section -->
-<section class="section section-white" style="padding-top:clamp(4.5rem, 6.5vw, 6.5rem); padding-bottom:clamp(4.5rem, 6.5vw, 6.5rem);">
-  <div class="container container-narrow text-center reveal slide-up">
-    <div class="section-label" style="justify-content:center; color:var(--crimson, #DC2626);">Location</div>
-    <h2 style="font-size:clamp(1.9rem, 3vw, 2.5rem); color:#F8FAFC; font-weight:800; line-height:1.24; margin-bottom:1rem;">
-      T-Shirt Printing in Delhi: Visit Our Studio
-    </h2>
-    <p style="font-size:1.08rem; color:#CBD5E1; margin-bottom:1.5rem; line-height:1.65;">
-      Order custom t-shirts from our Delhi studio.
-    </p>
-    <div style="background:#111111; border:1px solid rgba(212,175,55,0.3); border-top:3px solid var(--primary-gold, #D4AF37); border-radius:14px; padding:1.75rem 2rem; margin:1.5rem auto; max-width:650px; box-shadow:0 8px 24px rgba(0,0,0,0.35);">
-      <p style="font-weight:700; color:#FFD76A; font-size:1.05rem; margin-bottom:0.5rem; line-height:1.5;">
-        Shop E-6, Chanakya Palace, Street No 21, Pankha Rd, near 40 Feet Road, Delhi 110059
-      </p>
-      <p style="margin:0; color:#CBD5E1; font-size:0.95rem;">
-        Call / WhatsApp:
-      </p>
-    </div>
-    <div style="margin-top:2rem;">
-      <a href="<?= url('contact') ?>" class="btn btn-primary btn-lg">
-        <span>Contact Printex Studio</span> &rarr;
-      </a>
-    </div>
-  </div>
-</section>
+<?php
+$locationTitle = 'T-Shirt Printing in Delhi: Visit Our Studio';
+$locationIntro = 'Order custom t-shirts from our Delhi studio.';
+require __DIR__ . '/../includes/service-location.php';
+?>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {

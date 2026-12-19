@@ -1,15 +1,110 @@
-# OrderPrintex Robots.txt
-# Optimized for Googlebot, Bingbot, and AI Search Assistants (LLMs)
+# robots.txt for orderprintex.com
+# Search engines and AI assistants are welcome to crawl all public pages.
+# Only private areas (admin, customer account, cart/checkout, API, uploads of
+# customer artwork) and internal files are blocked.
 
+# ------------------------------------------------------------------
+# All crawlers (Google, Bing, and any bot not listed below)
+# ------------------------------------------------------------------
 User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /account/
+Disallow: /api/
+Disallow: /includes/
+Disallow: /database/
+Disallow: /reports/
+Disallow: /scratch/
+Disallow: /backup_
+Disallow: /uploads/artwork/
+Disallow: /uploads/proofs/
+Disallow: /cart
+Disallow: /checkout
+Disallow: /verify-email
+Disallow: /router.php
 Disallow: /test_*.php
 Disallow: /*.sql$
+Allow: /assets/
+Allow: /uploads/blog/
 
-# Sitemaps & Semantic AI Discovery
+# ------------------------------------------------------------------
+# AI assistants, AI search and AI training crawlers: explicitly allowed
+# (A bot that matches it's own group ignores the * group, so the same
+# private-area rules are repeated here.)
+# ------------------------------------------------------------------
+# OpenAI (ChatGPT)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+# Anthropic (Claude)
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: anthropic-ai
+User-agent: Claude-Web
+# Google (Gemini, AI Overviews)
+User-agent: Google-Extended
+User-agent: GoogleOther
+User-agent: Google-CloudVertexBot
+# Microsoft (Copilot)
+User-agent: Bingbot
+User-agent: BingPreview
+# Perplexity
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+# Apple (Siri, Apple Intelligence)
+User-agent: Applebot
+User-agent: Applebot-Extended
+# Meta (Meta AI)
+User-agent: meta-externalagent
+User-agent: meta-externalfetcher
+User-agent: FacebookBot
+# Amazon (Alexa, Rufus)
+User-agent: Amazonbot
+# DuckDuckGo (Duck.ai)
+User-agent: DuckAssistBot
+# Mistral (Le Chat)
+User-agent: MistralAI-User
+# Cohere
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+# xAI (Grok)
+User-agent: xAI-Bot
+# You.com
+User-agent: YouBot
+# ByteDance (Doubao)
+User-agent: Bytespider
+# Common Crawl (used to train many AI models)
+User-agent: CCBot
+# Other AI and knowledge crawlers
+User-agent: Diffbot
+User-agent: PhindBot
+User-agent: Timpibot
+User-agent: AI2Bot
+Allow: /
+Disallow: /admin/
+Disallow: /account/
+Disallow: /api/
+Disallow: /includes/
+Disallow: /database/
+Disallow: /reports/
+Disallow: /scratch/
+Disallow: /backup_
+Disallow: /uploads/artwork/
+Disallow: /uploads/proofs/
+Disallow: /cart
+Disallow: /checkout
+Disallow: /verify-email
+Disallow: /router.php
+Disallow: /test_*.php
+Disallow: /*.sql$
+Allow: /assets/
+Allow: /uploads/blog/
+
+# ------------------------------------------------------------------
+# Sitemap and AI guide
+# ------------------------------------------------------------------
 Sitemap: https://orderprintex.com/sitemap.xml
 
-# AI Assistants & Semantic Context
-# LLMs Guide: https://orderprintex.com/llms.txt
+# LLM guide: https://orderprintex.com/llms.txt
+# Full LLM guide: https://orderprintex.com/llms-full.txt

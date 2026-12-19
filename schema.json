@@ -163,32 +163,6 @@
         },
         {
             "@type": "WebPage",
-            "@id": "https://orderprintex.com/pricing#webpage",
-            "url": "https://orderprintex.com/pricing",
-            "name": "Trade Pricing & Volume Discount Tiers | OrderPrintex",
-            "isPartOf": {
-                "@id": "https://orderprintex.com/#website"
-            },
-            "breadcrumb": {
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                    {
-                        "@type": "ListItem",
-                        "position": 1,
-                        "name": "Home",
-                        "item": "https://orderprintex.com/"
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 2,
-                        "name": "Trade Pricing & Volume Discount Tiers | OrderPrintex",
-                        "item": "https://orderprintex.com/pricing"
-                    }
-                ]
-            }
-        },
-        {
-            "@type": "WebPage",
             "@id": "https://orderprintex.com/gallery#webpage",
             "url": "https://orderprintex.com/gallery",
             "name": "Production Portfolio & Showcase | OrderPrintex",
@@ -267,32 +241,6 @@
         },
         {
             "@type": "WebPage",
-            "@id": "https://orderprintex.com/faq#webpage",
-            "url": "https://orderprintex.com/faq",
-            "name": "Frequently Asked Questions | OrderPrintex",
-            "isPartOf": {
-                "@id": "https://orderprintex.com/#website"
-            },
-            "breadcrumb": {
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                    {
-                        "@type": "ListItem",
-                        "position": 1,
-                        "name": "Home",
-                        "item": "https://orderprintex.com/"
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 2,
-                        "name": "Frequently Asked Questions | OrderPrintex",
-                        "item": "https://orderprintex.com/faq"
-                    }
-                ]
-            }
-        },
-        {
-            "@type": "WebPage",
             "@id": "https://orderprintex.com/contact#webpage",
             "url": "https://orderprintex.com/contact",
             "name": "Contact & Factory Location | OrderPrintex",
@@ -320,7 +268,7 @@
         {
             "@type": "Service",
             "@id": "https://orderprintex.com/services/dtf-printing#service",
-            "name": "DTF Printing Services in Delhi",
+            "name": "1.DTF Printing in Delhi",
             "url": "https://orderprintex.com/services/dtf-printing",
             "serviceType": "Commercial Printing",
             "provider": {
@@ -335,7 +283,7 @@
         {
             "@type": "Service",
             "@id": "https://orderprintex.com/services/uv-dtf-printing#service",
-            "name": "UV DTF Printing Services in Delhi",
+            "name": "2. UV DTF Printing - A Popular Choice",
             "url": "https://orderprintex.com/services/uv-dtf-printing",
             "serviceType": "Commercial Printing",
             "provider": {
@@ -350,7 +298,7 @@
         {
             "@type": "Service",
             "@id": "https://orderprintex.com/services/t-shirt-printing#service",
-            "name": "Custom T-Shirt Printing Studio in Delhi",
+            "name": "Delhi's Custom T-Shirt Printing Studio - Where Art Meets Fabric",
             "url": "https://orderprintex.com/services/t-shirt-printing",
             "serviceType": "Commercial Printing",
             "provider": {
@@ -365,7 +313,7 @@
         {
             "@type": "Service",
             "@id": "https://orderprintex.com/services/corporate-printing#service",
-            "name": "Corporate Printing Services in Delhi",
+            "name": "4. Corporate Printing Services for Businesses",
             "url": "https://orderprintex.com/services/corporate-printing",
             "serviceType": "Commercial Printing",
             "provider": {
@@ -378,59 +326,82 @@
             }
         },
         {
-            "@type": "Service",
-            "@id": "https://orderprintex.com/services/custom-hoodie-printing#service",
-            "name": "Custom Hoodie Printing in Delhi",
-            "url": "https://orderprintex.com/services/custom-hoodie-printing",
-            "serviceType": "Commercial Printing",
-            "provider": {
-                "@id": "https://orderprintex.com/#organization"
+            "@type": "Product",
+            "@id": "https://orderprintex.com/product/uv-dtf-brand-logo-sticker-567#product",
+            "name": "UV DTF Brand Logo Stickers",
+            "url": "https://orderprintex.com/product/uv-dtf-brand-logo-sticker-567",
+            "image": "https://orderprintex.com/assets/images/gallery_1.jpg",
+            "description": "Premium UV DTF Brand Logo Stickers with bright colours, glossy finish, sharp details, and strong adhesion. Ideal for custom branding on mugs, bottles, glass, packaging, and other smooth surfaces. Easy to apply without heat.",
+            "sku": "UV-001-31",
+            "category": "UV DTF Decals",
+            "brand": {
+                "@type": "Brand",
+                "name": "OrderPrintex"
             },
-            "description": "Industrial printing service.",
-            "areaServed": {
-                "@type": "Country",
-                "name": "India"
-            }
+            "offers": {
+                "@type": "Offer",
+                "url": "https://orderprintex.com/product/uv-dtf-brand-logo-sticker-567",
+                "priceCurrency": "INR",
+                "price": "699.00",
+                "availability": "https://schema.org/InStock",
+                "itemCondition": "https://schema.org/NewCondition"
+            },
+            "additionalProperty": [
+                {
+                    "@type": "PropertyValue",
+                    "name": "Lead Time",
+                    "value": "24-48 Hours"
+                },
+                {
+                    "@type": "PropertyValue",
+                    "name": "Minimum Order Quantity",
+                    "value": "1"
+                }
+            ]
         },
         {
-            "@type": "Service",
-            "@id": "https://orderprintex.com/services/uv-printing#service",
-            "name": "Direct Flatbed UV Printing Services",
-            "url": "https://orderprintex.com/services/uv-printing",
-            "serviceType": "Commercial Printing",
-            "provider": {
-                "@id": "https://orderprintex.com/#organization"
+            "@type": "Product",
+            "@id": "https://orderprintex.com/product/product-label-stickers#product",
+            "name": "Product Label Stickers",
+            "url": "https://orderprintex.com/product/product-label-stickers",
+            "image": "https://orderprintex.com/assets/images/gallery_1.jpg",
+            "description": "Custom Product Label Stickers with high-quality printing, bright colours, and durable adhesive, perfect for product branding and packaging.",
+            "sku": "PL-01",
+            "category": "Custom Stickers",
+            "brand": {
+                "@type": "Brand",
+                "name": "OrderPrintex"
             },
-            "description": "Industrial printing service.",
-            "areaServed": {
-                "@type": "Country",
-                "name": "India"
-            }
-        },
-        {
-            "@type": "Service",
-            "@id": "https://orderprintex.com/services/mug-cup-printing#service",
-            "name": "Custom Mug & Cup Printing in Delhi",
-            "url": "https://orderprintex.com/services/mug-cup-printing",
-            "serviceType": "Commercial Printing",
-            "provider": {
-                "@id": "https://orderprintex.com/#organization"
+            "offers": {
+                "@type": "Offer",
+                "url": "https://orderprintex.com/product/product-label-stickers",
+                "priceCurrency": "INR",
+                "price": "0.00",
+                "availability": "https://schema.org/InStock",
+                "itemCondition": "https://schema.org/NewCondition"
             },
-            "description": "Industrial printing service.",
-            "areaServed": {
-                "@type": "Country",
-                "name": "India"
-            }
+            "additionalProperty": [
+                {
+                    "@type": "PropertyValue",
+                    "name": "Lead Time",
+                    "value": "24-48 Hours"
+                },
+                {
+                    "@type": "PropertyValue",
+                    "name": "Minimum Order Quantity",
+                    "value": "1"
+                }
+            ]
         },
         {
             "@type": "Product",
             "@id": "https://orderprintex.com/product/custom-dtf-gang-sheet#product",
-            "name": "DTF Gang Sheet (22\" Wide)",
+            "name": "Custom DTF Gang Sheet",
             "url": "https://orderprintex.com/product/custom-dtf-gang-sheet",
             "image": "https://orderprintex.com/assets/images/dtf_fabric_print.jpg",
-            "description": "Ready-to-press transfers with bright color and a soft feel. Works on cotton, polyester and blends.",
-            "sku": "OP-PRD-1",
-            "category": "Printing",
+            "description": "Premium DTF transfers featuring rich colours, clear print details, and a soft, comfortable finish. Designed to work on cotton, polyester, and blended fabrics for long-lasting results.",
+            "sku": "SDBBHW",
+            "category": "UV DTF Decals",
             "brand": {
                 "@type": "Brand",
                 "name": "OrderPrintex"
@@ -439,7 +410,7 @@
                 "@type": "Offer",
                 "url": "https://orderprintex.com/product/custom-dtf-gang-sheet",
                 "priceCurrency": "INR",
-                "price": "249.00",
+                "price": "699.00",
                 "availability": "https://schema.org/InStock",
                 "itemCondition": "https://schema.org/NewCondition"
             },
@@ -458,11 +429,11 @@
         },
         {
             "@type": "Product",
-            "@id": "https://orderprintex.com/product/custom-uv-dtf-decal-sheet#product",
-            "name": "3D Gloss UV DTF Decal Sheet",
-            "url": "https://orderprintex.com/product/custom-uv-dtf-decal-sheet",
+            "@id": "https://orderprintex.com/product/uv-dtf-tumbler-bottle-wraps#product",
+            "name": "UV DTF Tumbler & Bottle Wrap",
+            "url": "https://orderprintex.com/product/uv-dtf-tumbler-bottle-wraps",
             "image": "https://orderprintex.com/assets/images/uv_dtf_drinkware.jpg",
-            "description": "Raised, glossy decals that peel and stick on glass, steel, acrylic and plastic. Waterproof once applied.",
+            "description": "Custom UV DTF Tumbler & Bottle Wraps with bright colours, a glossy finish, and durable adhesion. Perfect for personalising tumblers, bottles, and other smooth surfaces.",
             "sku": "UV-001",
             "category": "UV DTF Decals",
             "brand": {
@@ -471,177 +442,7 @@
             },
             "offers": {
                 "@type": "Offer",
-                "url": "https://orderprintex.com/product/custom-uv-dtf-decal-sheet",
-                "priceCurrency": "INR",
-                "price": "0.00",
-                "availability": "https://schema.org/InStock",
-                "itemCondition": "https://schema.org/NewCondition"
-            },
-            "additionalProperty": [
-                {
-                    "@type": "PropertyValue",
-                    "name": "Lead Time",
-                    "value": "24-48 Hours"
-                },
-                {
-                    "@type": "PropertyValue",
-                    "name": "Minimum Order Quantity",
-                    "value": "1"
-                }
-            ]
-        },
-        {
-            "@type": "Product",
-            "@id": "https://orderprintex.com/product/streetwear-oversized-tee#product",
-            "name": "Oversized Streetwear T-Shirt (240 GSM)",
-            "url": "https://orderprintex.com/product/streetwear-oversized-tee",
-            "image": "https://orderprintex.com/assets/images/streetwear_tee.jpg",
-            "description": "A heavy drop-shoulder tee with your design printed in DTF. Roomy fit and a soft feel.",
-            "sku": "STR-001",
-            "category": "Custom T-Shirts",
-            "brand": {
-                "@type": "Brand",
-                "name": "OrderPrintex"
-            },
-            "offers": {
-                "@type": "Offer",
-                "url": "https://orderprintex.com/product/streetwear-oversized-tee",
-                "priceCurrency": "INR",
-                "price": "0.00",
-                "availability": "https://schema.org/InStock",
-                "itemCondition": "https://schema.org/NewCondition"
-            },
-            "additionalProperty": [
-                {
-                    "@type": "PropertyValue",
-                    "name": "Lead Time",
-                    "value": "24-48 Hours"
-                },
-                {
-                    "@type": "PropertyValue",
-                    "name": "Minimum Order Quantity",
-                    "value": "1"
-                }
-            ]
-        },
-        {
-            "@type": "Product",
-            "@id": "https://orderprintex.com/product/thermal-sipper-bottle#product",
-            "name": "Custom Steel Thermal Bottle (750 ml)",
-            "url": "https://orderprintex.com/product/thermal-sipper-bottle",
-            "image": "https://orderprintex.com/assets/images/uv_dtf_drinkware.jpg",
-            "description": "A double-wall steel bottle with your logo printed on it. Good for gifts and team kits.",
-            "sku": "BTL-001",
-            "category": "Corporate Merchandise",
-            "brand": {
-                "@type": "Brand",
-                "name": "OrderPrintex"
-            },
-            "offers": {
-                "@type": "Offer",
-                "url": "https://orderprintex.com/product/thermal-sipper-bottle",
-                "priceCurrency": "INR",
-                "price": "0.00",
-                "availability": "https://schema.org/InStock",
-                "itemCondition": "https://schema.org/NewCondition"
-            },
-            "additionalProperty": [
-                {
-                    "@type": "PropertyValue",
-                    "name": "Lead Time",
-                    "value": "24-48 Hours"
-                },
-                {
-                    "@type": "PropertyValue",
-                    "name": "Minimum Order Quantity",
-                    "value": "1"
-                }
-            ]
-        },
-        {
-            "@type": "Product",
-            "@id": "https://orderprintex.com/product/apparel-mailer-box#product",
-            "name": "Branded Apparel Mailer Box",
-            "url": "https://orderprintex.com/product/apparel-mailer-box",
-            "image": "https://orderprintex.com/assets/images/packaging_box.jpg",
-            "description": "A sturdy matte black box with your logo in gold foil and gloss detail. Made for shipping apparel.",
-            "sku": "BOX-001",
-            "category": "Packaging & Boxes",
-            "brand": {
-                "@type": "Brand",
-                "name": "OrderPrintex"
-            },
-            "offers": {
-                "@type": "Offer",
-                "url": "https://orderprintex.com/product/apparel-mailer-box",
-                "priceCurrency": "INR",
-                "price": "0.00",
-                "availability": "https://schema.org/InStock",
-                "itemCondition": "https://schema.org/NewCondition"
-            },
-            "additionalProperty": [
-                {
-                    "@type": "PropertyValue",
-                    "name": "Lead Time",
-                    "value": "24-48 Hours"
-                },
-                {
-                    "@type": "PropertyValue",
-                    "name": "Minimum Order Quantity",
-                    "value": "1"
-                }
-            ]
-        },
-        {
-            "@type": "Product",
-            "@id": "https://orderprintex.com/product/holographic-stickers#product",
-            "name": "Custom Die-Cut Sticker Pack",
-            "url": "https://orderprintex.com/product/holographic-stickers",
-            "image": "https://orderprintex.com/assets/images/custom_stickers.jpg",
-            "description": "Stickers cut to your shape, in holographic and UV DTF finishes. Great for brands and giveaways.",
-            "sku": "STK-001",
-            "category": "Custom Stickers",
-            "brand": {
-                "@type": "Brand",
-                "name": "OrderPrintex"
-            },
-            "offers": {
-                "@type": "Offer",
-                "url": "https://orderprintex.com/product/holographic-stickers",
-                "priceCurrency": "INR",
-                "price": "0.00",
-                "availability": "https://schema.org/InStock",
-                "itemCondition": "https://schema.org/NewCondition"
-            },
-            "additionalProperty": [
-                {
-                    "@type": "PropertyValue",
-                    "name": "Lead Time",
-                    "value": "24-48 Hours"
-                },
-                {
-                    "@type": "PropertyValue",
-                    "name": "Minimum Order Quantity",
-                    "value": "1"
-                }
-            ]
-        },
-        {
-            "@type": "Product",
-            "@id": "https://orderprintex.com/product/bio-washed-cotton-tee#product",
-            "name": "Everyday Cotton T-Shirt (180 GSM)",
-            "url": "https://orderprintex.com/product/bio-washed-cotton-tee",
-            "image": "https://orderprintex.com/assets/images/custom_tshirt_apparel.jpg",
-            "description": "A breathable combed cotton crewneck with a soft printed design. Easy to wear all day.",
-            "sku": "TEE-001",
-            "category": "Custom T-Shirts",
-            "brand": {
-                "@type": "Brand",
-                "name": "OrderPrintex"
-            },
-            "offers": {
-                "@type": "Offer",
-                "url": "https://orderprintex.com/product/bio-washed-cotton-tee",
+                "url": "https://orderprintex.com/product/uv-dtf-tumbler-bottle-wraps",
                 "priceCurrency": "INR",
                 "price": "0.00",
                 "availability": "https://schema.org/InStock",
@@ -665,8 +466,8 @@
             "@id": "https://orderprintex.com/product/executive-welcome-hamper#product",
             "name": "Corporate Welcome Gift Kit",
             "url": "https://orderprintex.com/product/executive-welcome-hamper",
-            "image": "https://orderprintex.com/assets/images/corporate_swag_kit.jpg",
-            "description": "A ready gift set with branded items for new joiners and clients, packed neatly.",
+            "image": "https://orderprintex.com/assets/images/branding_stationery.jpg",
+            "description": "Make every new employee or client feel special with a corporate gift. A useful gift that has your business logo, name, tagline, and more makes it perfect for welcoming new employees and creating a lasting first impression.",
             "sku": "HMP-001",
             "category": "Custom Stationery",
             "brand": {
@@ -676,40 +477,6 @@
             "offers": {
                 "@type": "Offer",
                 "url": "https://orderprintex.com/product/executive-welcome-hamper",
-                "priceCurrency": "INR",
-                "price": "0.00",
-                "availability": "https://schema.org/InStock",
-                "itemCondition": "https://schema.org/NewCondition"
-            },
-            "additionalProperty": [
-                {
-                    "@type": "PropertyValue",
-                    "name": "Lead Time",
-                    "value": "24-48 Hours"
-                },
-                {
-                    "@type": "PropertyValue",
-                    "name": "Minimum Order Quantity",
-                    "value": "1"
-                }
-            ]
-        },
-        {
-            "@type": "Product",
-            "@id": "https://orderprintex.com/product/bookmark-03#product",
-            "name": "Custom Printed Bookmarks",
-            "url": "https://orderprintex.com/product/bookmark-03",
-            "image": "https://orderprintex.com/assets/images/branding_stationery.jpg",
-            "description": "Double-sided bookmarks on thick card, with a soft-touch finish. Good for brands, bookstores and event giveaways.",
-            "sku": "BKM-001",
-            "category": "Custom Stationery",
-            "brand": {
-                "@type": "Brand",
-                "name": "OrderPrintex"
-            },
-            "offers": {
-                "@type": "Offer",
-                "url": "https://orderprintex.com/product/bookmark-03",
                 "priceCurrency": "INR",
                 "price": "0.00",
                 "availability": "https://schema.org/InStock",
@@ -725,9 +492,9 @@
                     },
                     "author": {
                         "@type": "Person",
-                        "name": "Aarav Mehta"
+                        "name": "Krishna Sharma"
                     },
-                    "reviewBody": "The 350 GSM cardstock with matte lamination feels ultra premium. Fast delivery to Mumbai."
+                    "reviewBody": "I am really happy with the welcome Gift kit. The product packaging was neat; the products were good quality. I really like it."
                 }
             ],
             "aggregateRating": {
@@ -751,13 +518,34 @@
         },
         {
             "@type": "BlogPosting",
+            "@id": "https://orderprintex.com/blog/what-is-dtf-printing-and-how-does-it-work#article",
+            "headline": "What Is DTF Printing and How Does It Work?",
+            "url": "https://orderprintex.com/blog/what-is-dtf-printing-and-how-does-it-work",
+            "image": "https://orderprintex.com/uploads/blog/blog_20261218_160646_461fcfa17fda.webp",
+            "description": "Understand what DTF printing is, how it works, the steps involved, and why it is a popular method for creating vibrant, long-lasting designs on different types of fabrics.",
+            "datePublished": "2026-12-18T10:36:46+05:30",
+            "dateModified": "2026-12-18T18:05:59+05:30",
+            "author": {
+                "@type": "Person",
+                "name": "Akhil Aggarwal"
+            },
+            "publisher": {
+                "@id": "https://orderprintex.com/#organization"
+            },
+            "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id": "https://orderprintex.com/blog/what-is-dtf-printing-and-how-does-it-work"
+            }
+        },
+        {
+            "@type": "BlogPosting",
             "@id": "https://orderprintex.com/blog/dtf-vs-screen-printing-differences-benefits-applications#article",
             "headline": "DTF vs Screen Printing: Understanding the Differences, Benefits and Applications",
             "url": "https://orderprintex.com/blog/dtf-vs-screen-printing-differences-benefits-applications",
             "image": "https://orderprintex.com/assets/images/dtf_fabric_print.jpg",
             "description": "Sooner or later, everyone who orders custom T-shirts runs into the same question: DTF vs screen printing, which one should I go for? Both methods can give you a sharp, good-looking print, but they work very differently, cost differently and suit different kinds of orders.",
-            "datePublished": "2026-11-12T13:42:25+05:30",
-            "dateModified": "2026-11-18T14:51:10+05:30",
+            "datePublished": "2026-11-12T08:12:25+05:30",
+            "dateModified": "2026-12-18T18:05:59+05:30",
             "author": {
                 "@type": "Person",
                 "name": "Printex Team"
@@ -777,8 +565,8 @@
             "url": "https://orderprintex.com/blog/how-custom-printed-t-shirts-help-businesses-build-brand-identity",
             "image": "https://orderprintex.com/assets/images/custom_tshirt_apparel.jpg",
             "description": "Walk into a busy café, an exhibition stall or a corporate office and notice what you remember afterwards. It is rarely the brochure on the counter. It is the person wearing the logo. Custom printed T-shirts for business turn everyday clothing into a small billboard that people see, remember and talk about.",
-            "datePublished": "2026-11-12T13:42:25+05:30",
-            "dateModified": "2026-11-18T14:51:11+05:30",
+            "datePublished": "2026-11-12T08:12:25+05:30",
+            "dateModified": "2026-12-18T18:05:59+05:30",
             "author": {
                 "@type": "Person",
                 "name": "By Printex"
@@ -798,8 +586,8 @@
             "url": "https://orderprintex.com/blog/dtf-printing-technology-custom-apparel",
             "image": "https://orderprintex.com/assets/images/dtf_fabric_print.jpg",
             "description": "Ask anyone who has tried to start a small clothing brand a few years back, and you will hear the same story. The designs were ready, the idea was solid, but the printing costs ate everything. Screen printing wanted big quantities, and most other options either looked dull or washed out after a few cycles.",
-            "datePublished": "2026-11-02T08:55:04+05:30",
-            "dateModified": "2026-11-18T14:51:11+05:30",
+            "datePublished": "2026-11-02T03:25:04+05:30",
+            "dateModified": "2026-12-18T18:05:59+05:30",
             "author": {
                 "@type": "Person",
                 "name": "OrderPrintex Editorial Team"
@@ -815,12 +603,12 @@
         {
             "@type": "BlogPosting",
             "@id": "https://orderprintex.com/blog/uv-dtf-printing-product-branding#article",
-            "headline": "UV DTF Printing: How It Works and Its Applications in Product Branding",
+            "headline": "UV DTF Printing: How It Works and it's Applications in Product Branding",
             "url": "https://orderprintex.com/blog/uv-dtf-printing-product-branding",
             "image": "https://orderprintex.com/assets/images/uv_dtf_drinkware.jpg",
             "description": "Pick up a premium-looking water bottle or a café mug these days and run your thumb over the logo. Chances are it feels slightly raised, glossy, and almost moulded into the surface. Most people assume that kind of finish needs expensive manufacturing. In reality, it is often UV DTF printing, a method that has quietly changed how small and mid-sized brands put their name on products.",
-            "datePublished": "2026-11-02T08:55:04+05:30",
-            "dateModified": "2026-11-18T14:51:12+05:30",
+            "datePublished": "2026-11-02T03:25:04+05:30",
+            "dateModified": "2026-12-18T18:05:59+05:30",
             "author": {
                 "@type": "Person",
                 "name": "OrderPrintex Editorial Team"
@@ -840,8 +628,8 @@
             "url": "https://orderprintex.com/blog/different-t-shirt-printing-techniques",
             "image": "https://orderprintex.com/assets/images/custom_tshirt_apparel.jpg",
             "description": "If you run a business, sooner or later you will need printed T-shirts. Maybe it is a uniform for your staff, merchandise for a launch, gifts for a corporate event, or a small clothing line of your own. And the moment you start asking for quotes, you run into a confusing list: screen printing, DTF, DTG, heat transfer, sublimation, vinyl, embroidery. Every printer swears by a different one, which makes choosing between T-shirt printing techniques harder than it should be.",
-            "datePublished": "2026-11-02T08:55:04+05:30",
-            "dateModified": "2026-11-18T14:51:13+05:30",
+            "datePublished": "2026-11-02T03:25:04+05:30",
+            "dateModified": "2026-12-18T18:05:59+05:30",
             "author": {
                 "@type": "Person",
                 "name": "By Printex"
@@ -883,199 +671,12 @@
         },
         {
             "@type": "CreativeWork",
-            "name": "Luxury Apparel Unboxing Mailer Packaging Box",
-            "image": "https://orderprintex.com/assets/images/packaging_box.jpg",
-            "description": "Custom matte black corrugated mailer box with hot-stamped gold foil logo, spot UV accents, and inner branded tissue wrap.",
-            "creator": {
-                "@id": "https://orderprintex.com/#organization"
-            }
-        },
-        {
-            "@type": "CreativeWork",
             "name": "Custom Die-Cut & Holographic Decal Collection",
             "image": "https://orderprintex.com/assets/images/custom_stickers.jpg",
             "description": "Multi-surface peel-and-stick vinyl decals with embossed gloss spot varnish, iridescent light reflection, and permanent acrylic bond.",
             "creator": {
                 "@id": "https://orderprintex.com/#organization"
             }
-        },
-        {
-            "@type": "CreativeWork",
-            "name": "Executive Corporate Swag & Client Gifting Kit",
-            "image": "https://orderprintex.com/assets/images/corporate_swag_kit.jpg",
-            "description": "Turnkey corporate onboarding kit runs featuring customized insulated drinkware, embossed diary, and stylus pen in a bespoke gift hamper.",
-            "creator": {
-                "@id": "https://orderprintex.com/#organization"
-            }
-        },
-        {
-            "@type": "CreativeWork",
-            "name": "Luxury Embossed Branding Collateral & Stationery",
-            "image": "https://orderprintex.com/assets/images/branding_stationery.jpg",
-            "description": "Thick crimson red and warm beige business cards with edge gilding, debossed linen corporate journal, and executive presentation folders.",
-            "creator": {
-                "@id": "https://orderprintex.com/#organization"
-            }
-        },
-        {
-            "@type": "FAQPage",
-            "@id": "https://orderprintex.com/faq#faqpage",
-            "name": "OrderPrintex Frequently Asked Questions",
-            "url": "https://orderprintex.com/faq",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "What is OrderPrintex and what printing services do you manufacture?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "OrderPrintex is a premier manufacturing facility and bulk printing studio based in New Delhi, India. We specialize in industrial-grade Direct-to-Film (DTF) apparel transfers, UV DTF multi-surface transfer decals, custom screen-quality t-shirt printing, and turnkey corporate promotional kits. We cater to apparel brands, promotional agencies, screen printers, and independent creators across India."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Do you serve B2B clients, print studios, and wholesale resellers?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes! A significant portion of our daily production is dedicated to job-work and white-label wholesale supply for screen printing studios, DTG printers, uniform manufacturers, and retail clothing brands. We provide rolls and gang sheets ready for you to press and distribute to your own customers."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Which file formats can I upload for printing?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "We accept high-resolution files in Transparent PNG (300 DPI, recommended for single designs and gang sheets), vector Adobe Illustrator (.ai), EPS (.eps), layered Adobe Photoshop (.psd at 300 DPI), and print-ready vector PDF with embedded fonts."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "How do I submit my artwork and prepare transparent backgrounds?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "You can upload artwork directly through the Upload Your Design workbench on our Homepage, on our Service pages, or via the Get a Quote form. Ensure your artwork has transparent negative spaces wherever you do not want white ink backing to print. If you submit a JPEG with a white background, that white square will print as solid opaque white ink."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Can I request a digital design proof before production begins?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes, absolutely. Every order undergoes rigorous prepress review by our color technicians. We verify resolution, line thickness, color gamut, and bleed margins. For custom projects, digital mockups and RIP proofs are shared via the client portal for formal approval before physical printing starts."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "What is DTF printing and which fabrics does it bond to?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "DTF (Direct-to-Film) is a cutting-edge digital garment decoration technique. Artwork is printed onto specialized PET release film using high-density CMYK textile inks plus a solid white underbase, followed by a layer of hot-melt polyurethane adhesive powder cured under heat. DTF transfers apply flawlessly to virtually any fabric: 100% cotton, combed cotton, 100% polyester, poly-cotton blends, fleece, denim, nylon, canvas, and performance spandex."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "What is the recommended heat press setting for DTF transfers?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "For optimal washability and soft-hand feel: 1) Pre-press garment 3-5 seconds to remove moisture. 2) Transfer Press at 160°C (320°F) for 15 seconds under medium-to-firm pressure (40-50 PSI / 4-5 bar). 3) Cold Peel: Allow the transfer to cool completely to room temperature, then peel PET film smoothly. 4) Post-press: Cover graphic with Teflon or silicone parchment paper and press for 5 seconds to seal the transfer into the weave."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "How do I wash DTF-printed garments to ensure 50+ wash longevity?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Turn garments inside-out, wash in cold or lukewarm water (max 30°C / 85°F) with mild detergent, avoid bleach or harsh spot removers, tumble dry on gentle low heat or hang dry in shade, and never iron directly on the printed graphic."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "What is UV DTF printing and how does it work?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "UV DTF is an innovative cold-transfer technology engineered specifically for hard, non-porous surfaces. Using piezoelectric printheads, the printer deposits white ink, vibrant CMYK inks, and a high-gloss 3D tactile clear varnish, cured instantaneously by ultraviolet LED lamps. Prints are applied directly to products without heat presses or ovens: peel, align, rub firmly, and peel away the carrier film."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Which surfaces are compatible with UV DTF transfer stickers?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "UV DTF stickers bond permanently to clean, rigid, and smooth or lightly contoured materials including glassware, stainless steel tumblers, aluminum water flasks, ceramic mugs, plastics, acrylics, cell phone cases, rigid electronics, lacquered wood, and cosmetic packaging."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Are UV DTF decals waterproof, scratch-resistant, and dishwasher safe?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes. Because inks are cross-linked under high-intensity UV LED light and sealed with a heavy clear spot varnish layer, UV DTF stickers are 100% waterproof, UV-resistant, and scratch-resistant under normal handling. For maximum longevity on drinkware, hand-washing with a soft sponge is recommended."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Can I order custom T-shirts and what garment qualities are available?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes! We offer complete end-to-end t-shirt manufacturing and printing. Clients can supply their own blanks or choose from our factory inventory: 180 GSM bio-washed combed cotton, 240 GSM heavyweight oversized streetwear tees, dry-fit sports polyester jerseys, and pique knit corporate polo shirts."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Where can graphics be placed on custom t-shirts?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "We support Left Chest pocket prints, Center Chest, Full Front (up to 12x16 inches), Full Back (up to 12x18 inches), Left/Right Sleeve branding, and interior neck custom brand labels. Multiple positions can be combined on a single run."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Can I build gang sheets with mixed logos, neck tags, and artwork sizes?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes! On our 22-inch roll gang sheets, you can arrange dozens of different logos, neck labels, chest graphics, and sleeve designs on a single roll with no per-design setup fees. You only pay for the total linear length of the gang roll."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "What is the minimum order quantity (MOQ)?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "For DTF gang sheets, you can order from as little as 1 meter roll. For custom printed t-shirts and corporate merchandise, single prototype samples are available before committing to bulk production runs of 50, 500, or 5,000+ units."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "How can I request a quotation for my printing project?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Submit your artwork and required dimensions via our online Get a Quote form, upload via the homepage design tool, or contact our sales team via WhatsApp (+91 93540 28199). Prepress coordinators calculate optimal sheet yield and provide an itemized formal quotation with transparent per-unit and volume tiered pricing."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Do you offer tiered discounts for continuous gang rolls and bulk orders?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes. Commercial printers and brand owners who order recurring volume or continuous rolls (10m, 25m, 50m, 100m+) receive preferential trade wholesale pricing. Contact our Delhi facility to set up a dedicated B2B trade account."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "How can I track my order once dispatched?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Once your order passes our final quality control inspection, it is packaged in heavy-duty moisture-resistant protective tubes or corrugated mailers. Dispatch details and tracking links (Blue Dart, DTDC, Delhivery, or India Post Speed Post) are updated in your customer portal and notified via WhatsApp or Email."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "What is your standard turnaround time for gang sheets and printed merchandise?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Standard production for approved DTF gang sheets and UV DTF decals is typically 24 to 48 hours. Finished custom t-shirts and bulk promotional merchandise take 3 to 5 business days depending on volume. Expedited same-day dispatch from our New Delhi hub is available for urgent rush orders upon request."
-                    }
-                }
-            ]
         }
     ]
 }

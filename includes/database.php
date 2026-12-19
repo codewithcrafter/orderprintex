@@ -24,55 +24,27 @@ class Database {
                     PDO::ATTR_TIMEOUT            => 2,
                 ];
 
-                // Connection profiles:
-                // 1. Primary: Hostinger internal localhost (fastest & reliable on Hostinger server)
-                // 2. Hostinger internal 127.0.0.1 loopback
-                // 3. Configured DB_HOST (e.g. srv1192.hstgr.io for remote MySQL access)
-                // 4. Local XAMPP fallback profiles
+                // Connection profiles: only the live database (see config.php).
+                // On the Hostinger server DB_HOST is 'localhost'; 127.0.0.1 is tried as it's loopback twin.
+                // There is deliberately NO fallback to a local XAMPP database.
                 $rawProfiles = [
-                    [
-                        'host' => 'localhost',
-                        'port' => DB_PORT,
-                        'name' => DB_NAME,
-                        'user' => DB_USER,
-                        'pass' => DB_PASS
-                    ],
-                    [
-                        'host' => '127.0.0.1',
-                        'port' => DB_PORT,
-                        'name' => DB_NAME,
-                        'user' => DB_USER,
-                        'pass' => DB_PASS
-                    ],
                     [
                         'host' => DB_HOST,
                         'port' => DB_PORT,
                         'name' => DB_NAME,
                         'user' => DB_USER,
                         'pass' => DB_PASS
-                    ],
-                    [
-                        'host' => '127.0.0.1',
-                        'port' => '3306',
-                        'name' => 'orderprintex',
-                        'user' => 'root',
-                        'pass' => ''
-                    ],
-                    [
-                        'host' => 'localhost',
-                        'port' => '3306',
-                        'name' => 'orderprintex',
-                        'user' => 'root',
-                        'pass' => ''
-                    ],
-                    [
-                        'host' => '127.0.0.1',
-                        'port' => '3306',
-                        'name' => 'u836031502_orderprintex',
-                        'user' => 'root',
-                        'pass' => ''
                     ]
                 ];
+                if (DB_HOST === 'localhost') {
+                    $rawProfiles[] = [
+                        'host' => '127.0.0.1',
+                        'port' => DB_PORT,
+                        'name' => DB_NAME,
+                        'user' => DB_USER,
+                        'pass' => DB_PASS
+                    ];
+                }
 
                 // Deduplicate profiles by host+user+name
                 $profilesToTry = [];
@@ -86,9 +58,12 @@ class Database {
                 }
 
                 foreach ($profilesToTry as $prof) {
-                    // Pre-flight check (0.3s) prevents frozen page loads if host is unreachable
-                    $sock = @fsockopen($prof['host'], (int)$prof['port'], $errno, $errstr, 0.3);
+                    // Pre-flight check prevents frozen page loads if host is unreachable.
+                    // Local hosts answer instantly; a remote host (e.g. srv1192.hstgr.io) needs longer.
+                    $isLocalHost = in_array($prof['host'], ['localhost', '127.0.0.1'], true);
+                    $sock = @fsockopen($prof['host'], (int)$prof['port'], $errno, $errstr, $isLocalHost ? 0.3 : 3.0);
                     if (!$sock) {
+                        self::$connectionError = "Cannot reach {$prof['host']}:{$prof['port']} ({$errstr})";
                         continue;
                     }
                     fclose($sock);
@@ -101,16 +76,27 @@ class Database {
                             $prof['name'],
                             DB_CHARSET
                         );
-                        self::$instance = new PDO($dsn, $prof['user'], $prof['pass'], $options);
+                        // Remote MySQL (local XAMPP -> Hostinger) can take ~6s to log in: allow longer,
+                        // and reuse the connection across requests (persistent) so the wait is paid once.
+                        $profOptions = $options;
+                        $profOptions[PDO::ATTR_TIMEOUT] = $isLocalHost ? 2 : 10;
+                        if (!$isLocalHost) {
+                            $profOptions[PDO::ATTR_PERSISTENT] = true;
+                        }
+                        self::$instance = new PDO($dsn, $prof['user'], $prof['pass'], $profOptions);
                         self::$instance->exec("SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;");
                         self::$activeDriver = 'mysql';
                         self::$connectionError = null;
                         return self::$instance;
                     } catch (PDOException $e) {
                         self::$connectionError = $e->getMessage();
-                        // Try next profile or fall through to SQLite
+                        // Try next profile
                     }
                 }
+
+                // MySQL selected but unreachable: never switch silently to another database
+                self::failMysqlConnection();
+                return null;
             }
 
             // SQLite (Local zero-config or fallback)
@@ -139,6 +125,40 @@ class Database {
             }
         }
         return self::$instance;
+    }
+
+    /**
+     * Stop the web request with a clear message when the live MySQL database cannot be reached.
+     * (CLI scripts just get null back and can read getError().)
+     */
+    private static function failMysqlConnection(): void {
+        $error = self::$connectionError ?? 'Unknown error';
+        error_log('OrderPrintex DB connection failed: ' . $error);
+        if (PHP_SAPI === 'cli') {
+            return;
+        }
+        while (ob_get_level() > 0) {
+            ob_end_clean();
+        }
+        if (!headers_sent()) {
+            http_response_code(503);
+            header('Content-Type: text/html; charset=utf-8');
+            header('Retry-After: 60');
+        }
+        $isLocal = in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true);
+        echo '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Database unavailable</title></head>'
+           . '<body style="font-family:system-ui,sans-serif;background:#0c0c0c;color:#F5F1E8;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0">'
+           . '<div style="max-width:560px;padding:2rem;border:1px solid #40351E;border-radius:12px;background:#141414">'
+           . '<h1 style="color:#FFD76A;font-size:1.4rem;margin:0 0 .75rem">Database connection failed</h1>'
+           . '<p style="color:#B8B1A3;line-height:1.6;margin:0">The site could not connect to it's database. Please try again in a minute.</p>';
+        if ($isLocal) {
+            // Details only for the developer on this machine
+            echo '<pre style="white-space:pre-wrap;margin:1rem 0 0;padding:.75rem;background:#0c0c0c;border-radius:6px;color:#fca5a5;font-size:.8rem">'
+               . htmlspecialchars($error, ENT_QUOTES, 'UTF-8') . '</pre>'
+               . '<p style="color:#B8B1A3;font-size:.85rem;line-height:1.6;margin:.75rem 0 0">Local check: hPanel &rarr; Databases &rarr; Remote MySQL &rarr; add your current IPv4.</p>';
+        }
+        echo '</div></body></html>';
+        exit;
     }
 
     public static function getActiveDriver(): string {

@@ -45,7 +45,13 @@ $isPrivatePage = !empty($noindex) ||
     strpos($reqUri, '404') !== false || 
     !empty($_GET['search']);
 
+if (!empty($forceIndex)) {
+    $isPrivatePage = false; // set only by blog.php: blog listing, tag and search URLs stay indexable
+}
 $robotsMeta = $isPrivatePage ? 'noindex, follow' : 'index, follow';
+// Capture the page so the FAQPage schema can be synced with the visible FAQs (see footer.php)
+ob_start();
+$GLOBALS['faqSchemaBufferLevel'] = ob_get_level();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -75,6 +81,9 @@ $robotsMeta = $isPrivatePage ? 'noindex, follow' : 'index, follow';
   <meta property="og:url" content="<?= e($canonical) ?>">
   <meta property="og:site_name" content="OrderPrintex">
   <meta property="og:image" content="<?= e($ogImage) ?>">
+<?php if ($ogType === 'article' && !empty($articleTags)): foreach ($articleTags as $articleTag): ?>
+  <meta property="article:tag" content="<?= e($articleTag) ?>">
+<?php endforeach; endif; ?>
 
   <!-- Twitter Card Meta -->
   <meta name="twitter:card" content="summary_large_image">

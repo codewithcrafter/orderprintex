@@ -1,0 +1,158 @@
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://orderprintex.com/#organization",
+            "name": "OrderPrintex",
+            "alternateName": "PRINTEX Delhi",
+            "url": "https://orderprintex.com/",
+            "logo": {
+                "@type": "ImageObject",
+                "@id": "https://orderprintex.com/#logo",
+                "url": "https://orderprintex.com/assets/images/logo.png",
+                "caption": "OrderPrintex Logo"
+            },
+            "image": "https://orderprintex.com/assets/images/dtf_fabric_print.jpg",
+            "telephone": "+919354028199",
+            "email": "sales@orderprintex.com",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Shop E-6, Chanakya Palace, Street No 21, Pankha Rd, near 40 Feet Road, Block C, Sitapuri Part 1, Rani Bagh",
+                "addressLocality": "New Delhi",
+                "addressRegion": "Delhi",
+                "postalCode": "110059",
+                "addressCountry": "IN"
+            },
+            "sameAs": [
+                "https://www.instagram.com/order_printex",
+                "https://www.facebook.com/orderprintex",
+                "https://www.youtube.com/@orderprintex",
+                "https://www.linkedin.com/company/orderprintex"
+            ]
+        },
+        {
+            "@type": "LocalBusiness",
+            "@id": "https://orderprintex.com/#localbusiness",
+            "name": "OrderPrintex Delhi Printing Facility",
+            "image": "https://orderprintex.com/assets/images/dtf_fabric_print.jpg",
+            "url": "https://orderprintex.com/",
+            "telephone": "+919354028199",
+            "email": "sales@orderprintex.com",
+            "priceRange": "₹₹",
+            "parentOrganization": {
+                "@id": "https://orderprintex.com/#organization"
+            },
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Shop E-6, Chanakya Palace, Street No 21, Pankha Rd, near 40 Feet Road, Block C, Sitapuri Part 1, Rani Bagh",
+                "addressLocality": "New Delhi",
+                "addressRegion": "Delhi",
+                "postalCode": "110059",
+                "addressCountry": "IN"
+            },
+            "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": 28.618,
+                "longitude": 77.0805
+            },
+            "openingHoursSpecification": [
+                {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": [
+                        "Monday",
+                        "Tuesday",
+                        "Wednesday",
+                        "Thursday",
+                        "Friday",
+                        "Saturday"
+                    ],
+                    "opens": "09:30",
+                    "closes": "20:00"
+                }
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://orderprintex.com/#website",
+            "name": "OrderPrintex",
+            "url": "https://orderprintex.com/",
+            "publisher": {
+                "@id": "https://orderprintex.com/#organization"
+            },
+            "potentialAction": {
+                "@type": "SearchAction",
+                "target": {
+                    "@type": "EntryPoint",
+                    "urlTemplate": "https://orderprintex.com/products.php?search={search_term_string}"
+                },
+                "query-input": "required name=search_term_string"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "@id": "http://localhost/orderprintex/blog/what-is-dtf-printing-and-how-does-it-work#webpage",
+            "url": "http://localhost/orderprintex/blog/what-is-dtf-printing-and-how-does-it-work",
+            "name": "What Is DTF Printing and How Does It Work? | OrderPrintex Blog",
+            "description": "Understand what DTF printing is, how it works, the steps involved, and why it is a popular method for creating vibrant, long-lasting designs on different types of fabrics.",
+            "isPartOf": {
+                "@id": "http://localhost/orderprintex/#website"
+            },
+            "about": {
+                "@id": "http://localhost/orderprintex/#organization"
+            },
+            "breadcrumb": {
+                "@id": "http://localhost/orderprintex/blog/what-is-dtf-printing-and-how-does-it-work#breadcrumb"
+            },
+            "mainEntity": {
+                "@id": "http://localhost/orderprintex/blog/what-is-dtf-printing-and-how-does-it-work#article"
+            }
+        },
+        {
+            "@type": "BlogPosting",
+            "@id": "http://localhost/orderprintex/blog/what-is-dtf-printing-and-how-does-it-work#article",
+            "headline": "What Is DTF Printing and How Does It Work?",
+            "url": "http://localhost/orderprintex/blog/what-is-dtf-printing-and-how-does-it-work",
+            "mainEntityOfPage": {
+                "@id": "http://localhost/orderprintex/blog/what-is-dtf-printing-and-how-does-it-work#webpage"
+            },
+            "description": "Understand what DTF printing is, how it works, the steps involved, and why it is a popular method for creating vibrant, long-lasting designs on different types of fabrics.",
+            "image": [
+                "http://localhost/orderprintex/uploads/blog/blog_20261218_160646_461fcfa17fda.webp"
+            ],
+            "datePublished": "2026-12-18T10:36:46+05:30",
+            "dateModified": "2026-12-18T18:05:59+05:30",
+            "author": {
+                "@type": "Person",
+                "name": "Akhil Aggarwal"
+            },
+            "publisher": {
+                "@id": "http://localhost/orderprintex/#organization"
+            }
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "http://localhost/orderprintex/blog/what-is-dtf-printing-and-how-does-it-work#breadcrumb",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "http://localhost/orderprintex/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Blog",
+                    "item": "http://localhost/orderprintex/blog"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "What Is DTF Printing and How Does It Work?",
+                    "item": "http://localhost/orderprintex/blog/what-is-dtf-printing-and-how-does-it-work"
+                }
+            ]
+        }
+    ]
+}

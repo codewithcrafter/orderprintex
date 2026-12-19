@@ -72,7 +72,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['action'])) {
             db_delete('attributes', 'id = :id', ['id' => $attrId]);
 
             log_activity($adminUser['id'], 'delete_attribute', "Deleted attribute: {$attr['name']}");
-            set_flash('success', "Attribute '{$attr['name']}' and its values were deleted.");
+            set_flash('success', "Attribute '{$attr['name']}' and it's values were deleted.");
         }
         header('Location: ' . url('admin/attributes.php'));
         exit;
@@ -244,7 +244,7 @@ if ($manageId > 0) {
                     <a href="<?= url('admin/attributes.php?edit_id=' . $a['id']) ?>" class="btn btn-xs btn-outline" title="Edit">
                       ✎
                     </a>
-                    <form method="POST" action="<?= url('admin/attributes.php') ?>" style="display:inline;" onsubmit="return confirm('Delete this attribute? This will remove all its values and unlink from products.');">
+                    <form method="POST" action="<?= url('admin/attributes.php') ?>" style="display:inline;" onsubmit="return confirm('Delete this attribute? This will remove all it's values and unlink from products.');">
                       <?= csrf_field() ?>
                       <input type="hidden" name="action" value="delete_attribute">
                       <input type="hidden" name="attribute_id" value="<?= $a['id'] ?>">

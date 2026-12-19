@@ -3,17 +3,17 @@
     "@graph": [
         {
             "@type": "Organization",
-            "@id": "http://localhost/OrderPrintex/#organization",
+            "@id": "https://orderprintex.com/#organization",
             "name": "OrderPrintex",
             "alternateName": "PRINTEX Delhi",
-            "url": "http://localhost/OrderPrintex/",
+            "url": "https://orderprintex.com/",
             "logo": {
                 "@type": "ImageObject",
-                "@id": "http://localhost/OrderPrintex/#logo",
-                "url": "http://localhost/OrderPrintex/assets/images/logo.png",
+                "@id": "https://orderprintex.com/#logo",
+                "url": "https://orderprintex.com/assets/images/logo.png",
                 "caption": "OrderPrintex Logo"
             },
-            "image": "http://localhost/OrderPrintex/assets/images/dtf_fabric_print.jpg",
+            "image": "https://orderprintex.com/assets/images/dtf_fabric_print.jpg",
             "telephone": "+919354028199",
             "email": "sales@orderprintex.com",
             "address": {
@@ -33,15 +33,15 @@
         },
         {
             "@type": "LocalBusiness",
-            "@id": "http://localhost/OrderPrintex/#localbusiness",
+            "@id": "https://orderprintex.com/#localbusiness",
             "name": "OrderPrintex Delhi Printing Facility",
-            "image": "http://localhost/OrderPrintex/assets/images/dtf_fabric_print.jpg",
-            "url": "http://localhost/OrderPrintex/",
+            "image": "https://orderprintex.com/assets/images/dtf_fabric_print.jpg",
+            "url": "https://orderprintex.com/",
             "telephone": "+919354028199",
             "email": "sales@orderprintex.com",
             "priceRange": "₹₹",
             "parentOrganization": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "https://orderprintex.com/#organization"
             },
             "address": {
                 "@type": "PostalAddress",
@@ -74,100 +74,100 @@
         },
         {
             "@type": "WebSite",
-            "@id": "http://localhost/OrderPrintex/#website",
+            "@id": "https://orderprintex.com/#website",
             "name": "OrderPrintex",
-            "url": "http://localhost/OrderPrintex/",
+            "url": "https://orderprintex.com/",
             "publisher": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "https://orderprintex.com/#organization"
             },
             "potentialAction": {
                 "@type": "SearchAction",
                 "target": {
                     "@type": "EntryPoint",
-                    "urlTemplate": "http://localhost/OrderPrintex/products.php?search={search_term_string}"
+                    "urlTemplate": "https://orderprintex.com/products.php?search={search_term_string}"
                 },
                 "query-input": "required name=search_term_string"
             }
         },
         {
             "@type": "WebPage",
-            "@id": "http://localhost/OrderPrintex/product/custom-dtf-gang-sheet#webpage",
-            "url": "http://localhost/OrderPrintex/product/custom-dtf-gang-sheet",
-            "name": "DTF Gang Sheet (22\" Wide) | OrderPrintex",
-            "description": "Ready-to-press transfers with bright color and a soft feel. Works on cotton, polyester and blends.",
+            "@id": "http://localhost/orderprintex/product/custom-dtf-gang-sheet#webpage",
+            "url": "http://localhost/orderprintex/product/custom-dtf-gang-sheet",
+            "name": "Custom DTF Gang Sheet | OrderPrintex",
+            "description": "Premium DTF transfers featuring rich colours, clear print details, and a soft, comfortable finish. Designed to work on cotton, polyester, and blended fabrics for long-lasting results.",
             "isPartOf": {
-                "@id": "http://localhost/OrderPrintex/#website"
+                "@id": "http://localhost/orderprintex/#website"
             },
             "about": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "http://localhost/orderprintex/#organization"
             },
             "breadcrumb": {
-                "@id": "http://localhost/OrderPrintex/product/custom-dtf-gang-sheet#breadcrumb"
+                "@id": "http://localhost/orderprintex/product/custom-dtf-gang-sheet#breadcrumb"
             },
             "mainEntity": {
-                "@id": "http://localhost/OrderPrintex/product/custom-dtf-gang-sheet#product"
+                "@id": "http://localhost/orderprintex/product/custom-dtf-gang-sheet#product"
             }
         },
         {
             "@type": "Product",
-            "@id": "http://localhost/OrderPrintex/product/custom-dtf-gang-sheet#product",
-            "name": "DTF Gang Sheet (22\" Wide)",
-            "url": "http://localhost/OrderPrintex/product/custom-dtf-gang-sheet",
+            "@id": "http://localhost/orderprintex/product/custom-dtf-gang-sheet#product",
+            "name": "Custom DTF Gang Sheet",
+            "url": "http://localhost/orderprintex/product/custom-dtf-gang-sheet",
             "mainEntityOfPage": {
-                "@id": "http://localhost/OrderPrintex/product/custom-dtf-gang-sheet#webpage"
+                "@id": "http://localhost/orderprintex/product/custom-dtf-gang-sheet#webpage"
             },
             "image": [
-                "http://localhost/OrderPrintex/assets/images/dtf_fabric_print.jpg"
+                "http://localhost/orderprintex/assets/images/dtf_fabric_print.jpg"
             ],
-            "description": "Ready-to-press transfers with bright color and a soft feel. Works on cotton, polyester and blends.",
-            "sku": "OPX-0001",
+            "description": "Premium DTF transfers featuring rich colours, clear print details, and a soft, comfortable finish. Designed to work on cotton, polyester, and blended fabrics for long-lasting results.",
+            "sku": "SDBBHW",
             "brand": {
                 "@type": "Brand",
                 "name": "OrderPrintex"
             },
             "manufacturer": {
-                "@id": "http://localhost/OrderPrintex/#organization"
+                "@id": "http://localhost/orderprintex/#organization"
             },
             "offers": {
                 "@type": "Offer",
-                "url": "http://localhost/OrderPrintex/product/custom-dtf-gang-sheet",
+                "url": "http://localhost/orderprintex/product/custom-dtf-gang-sheet",
                 "priceCurrency": "INR",
                 "price": 249,
                 "priceValidUntil": "2027-12-31",
                 "availability": "https://schema.org/InStock",
                 "itemCondition": "https://schema.org/NewCondition",
                 "seller": {
-                    "@id": "http://localhost/OrderPrintex/#organization"
+                    "@id": "http://localhost/orderprintex/#organization"
                 }
             }
         },
         {
             "@type": "BreadcrumbList",
-            "@id": "http://localhost/OrderPrintex/product/custom-dtf-gang-sheet#breadcrumb",
+            "@id": "http://localhost/orderprintex/product/custom-dtf-gang-sheet#breadcrumb",
             "itemListElement": [
                 {
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "http://localhost/OrderPrintex/"
+                    "item": "http://localhost/orderprintex/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Products",
-                    "item": "http://localhost/OrderPrintex/products"
+                    "item": "http://localhost/orderprintex/products"
                 },
                 {
                     "@type": "ListItem",
                     "position": 3,
-                    "name": "Custom Printing",
-                    "item": "http://localhost/OrderPrintex/products"
+                    "name": "UV DTF Decals",
+                    "item": "http://localhost/orderprintex/product/category/uv-dtf-decals"
                 },
                 {
                     "@type": "ListItem",
                     "position": 4,
-                    "name": "DTF Gang Sheet (22\" Wide)",
-                    "item": "http://localhost/OrderPrintex/product/custom-dtf-gang-sheet"
+                    "name": "Custom DTF Gang Sheet",
+                    "item": "http://localhost/orderprintex/product/custom-dtf-gang-sheet"
                 }
             ]
         }

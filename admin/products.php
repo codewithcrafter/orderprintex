@@ -13,6 +13,53 @@ require_once __DIR__ . '/../includes/seo_helper.php';
 require_permission('products.view');
 $adminUser = auth_user();
 
+// Ensure newer product columns exist (auto-upgrade for live DB)
+$opxProductColumns = [
+    'price_on_request'       => ['TINYINT(1) NOT NULL DEFAULT 0', 'INTEGER NOT NULL DEFAULT 0'],
+    'artwork_cards_json'     => ['TEXT NULL', 'TEXT'],
+    'application_cards_json' => ['TEXT NULL', 'TEXT'],
+    'section_headings_json'  => ['TEXT NULL', 'TEXT'],
+];
+foreach ($opxProductColumns as $opxCol => [$opxMysqlType, $opxSqliteType]) {
+    try {
+        if (Database::getActiveDriver() === 'mysql') {
+            if (!db_fetch_one("SHOW COLUMNS FROM products LIKE '{$opxCol}'")) {
+                db_query("ALTER TABLE products ADD COLUMN {$opxCol} {$opxMysqlType}");
+            }
+        } else {
+            $hasCol = array_filter(db_fetch_all("PRAGMA table_info(products)"), fn($c) => $c['name'] === $opxCol);
+            if (!$hasCol) {
+                db_query("ALTER TABLE products ADD COLUMN {$opxCol} {$opxSqliteType}");
+            }
+        }
+    } catch (Throwable $e) {
+        // Non-fatal: product pages fall back to defaults when a column is missing
+    }
+}
+
+/**
+ * Build the JSON stored for Section 3 / Section 4 info cards from the posted form.
+ */
+function opx_cards_json_from_post(string $type): ?string {
+    $post = $_POST[$type . '_cards'] ?? null;
+    if (!is_array($post)) {
+        return null;
+    }
+    $mode = in_array($post['mode'] ?? '', ['default', 'custom', 'hide'], true) ? $post['mode'] : 'default';
+    if ($mode !== 'custom') {
+        return json_encode(['mode' => $mode], JSON_UNESCAPED_UNICODE);
+    }
+    $cards = [];
+    foreach ((array)($post['cards'] ?? []) as $c) {
+        $cards[] = [
+            'title' => trim((string)($c['title'] ?? '')),
+            'value' => trim((string)($c['value'] ?? '')),
+            'desc'  => trim((string)($c['desc'] ?? '')),
+        ];
+    }
+    return json_encode(['mode' => 'custom', 'cards' => $cards], JSON_UNESCAPED_UNICODE);
+}
+
 // Helper for SKU abbreviation
 function generate_val_code(string $val): string {
     if (preg_match('/\(([A-Za-z0-9]+)\)/', $val, $m)) {
@@ -136,6 +183,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['action'])) {
         $metaDescription = trim($_POST['meta_description'] ?? '');
         $isFeatured = isset($_POST['is_featured']) ? 1 : 0;
         $isActive = isset($_POST['is_active']) ? 1 : 0;
+        $priceOnRequest = !empty($_POST['price_on_request']) ? 1 : 0;
         $displayOrder = intval($_POST['display_order'] ?? 0);
 
         if (empty($title)) {
@@ -204,11 +252,33 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['action'])) {
             'meta_description'  => $metaDescription,
             'is_featured'       => $isFeatured,
             'is_active'         => $isActive,
+            'price_on_request'  => $priceOnRequest,
             'display_order'     => $displayOrder
         ];
 
         if ($imageUrl) {
             $productData['image_url'] = $imageUrl;
+        }
+
+        // Section 3 / Section 4 info cards (only when the main form sent them)
+        foreach (['artwork', 'application'] as $cardType) {
+            $cardsJson = opx_cards_json_from_post($cardType);
+            if ($cardsJson !== null) {
+                $productData[$cardType . '_cards_json'] = $cardsJson;
+            }
+        }
+
+        // Editable section headings (eyebrow + title); blank fields fall back to the defaults
+        if (isset($_POST['section_headings']) && is_array($_POST['section_headings'])) {
+            $headings = [];
+            foreach (array_keys(product_section_heading_defaults()) as $hKey) {
+                $eyebrow = trim((string)($_POST['section_headings'][$hKey]['eyebrow'] ?? ''));
+                $hTitle  = trim((string)($_POST['section_headings'][$hKey]['title'] ?? ''));
+                if ($eyebrow !== '' || $hTitle !== '') {
+                    $headings[$hKey] = ['eyebrow' => $eyebrow, 'title' => $hTitle];
+                }
+            }
+            $productData['section_headings_json'] = $headings ? json_encode($headings, JSON_UNESCAPED_UNICODE) : null;
         }
 
         if ($productId > 0) {
@@ -572,6 +642,20 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['action'])) {
         exit;
     }
 
+    if ($action === 'toggle_price_request') {
+        $productId = intval($_POST['product_id'] ?? 0);
+        $prod = db_fetch_one("SELECT id, title, price_on_request FROM products WHERE id = :id", ['id' => $productId]);
+        if ($prod) {
+            $newMode = !empty($prod['price_on_request']) ? 0 : 1;
+            db_update('products', ['price_on_request' => $newMode], 'id = :id', ['id' => $productId]);
+            @seo_sync_all();
+            log_activity($adminUser['id'], 'update_product', "Price on Request " . ($newMode ? 'ON' : 'OFF') . " for: {$prod['title']}");
+            set_flash('success', "'{$prod['title']}' " . ($newMode ? 'ab website par "Price on Request" dikhayega.' : 'ab website par price dikhayega.'));
+        }
+        header('Location: ' . url('admin/products.php'));
+        exit;
+    }
+
     if ($action === 'toggle_status') {
         $productId = intval($_POST['product_id'] ?? 0);
         $prod = db_fetch_one("SELECT id, is_active FROM products WHERE id = :id", ['id' => $productId]);
@@ -865,7 +949,35 @@ require_once __DIR__ . '/header.php';
             2. Base Pricing &amp; Stock Inventory
           </h3>
 
-          <div class="admin-form-2col" style="margin-bottom:1rem;">
+          <?php $porOn = !empty($editProduct['price_on_request']); ?>
+          <style>
+            .por-admin-toggle{display:flex;align-items:flex-start;gap:0.85rem;padding:1rem 1.1rem;margin-bottom:1.25rem;border:1px solid var(--border-color);border-radius:10px;background:rgba(20,35,60,0.03);cursor:pointer;transition:all .2s}
+            .por-admin-toggle.is-on{border-color:rgba(185,154,97,0.6);background:rgba(185,154,97,0.10)}
+            .por-switch{position:relative;flex:0 0 42px;height:24px;margin-top:2px}
+            .por-switch input{opacity:0;width:0;height:0;position:absolute}
+            .por-switch span{position:absolute;inset:0;border-radius:999px;background:#cbd5e1;transition:.2s}
+            .por-switch span::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
+            .por-switch input:checked + span{background:#b99a61}
+            .por-switch input:checked + span::after{transform:translateX(18px)}
+            .por-admin-toggle strong{display:block;color:var(--navy);font-size:0.92rem}
+            .por-admin-toggle small{display:block;color:var(--text-muted,#64748b);font-size:0.78rem;line-height:1.5;margin-top:2px}
+            .por-schema-note{display:none;font-size:0.72rem;color:#8a6d1f;font-weight:600;margin-top:3px}
+            .por-is-on .por-schema-note{display:block}
+          </style>
+          <label class="por-admin-toggle <?= $porOn ? 'is-on' : '' ?>" id="porAdminToggle">
+            <span class="por-switch">
+              <input type="checkbox" name="price_on_request" value="1" id="porCheckbox" <?= $porOn ? 'checked' : '' ?>>
+              <span></span>
+            </span>
+            <span>
+              <strong>Price on Request (Lead Mode)</strong>
+              <small id="porHelpText"><?= $porOn
+                ? 'ON: Website par price nahi dikhega, sirf "Price on Request" + Get Price button. Customer lead form bharega. Neeche wala price sirf Google schema me jayega.'
+                : 'OFF: Website par "Starting at" price dikhega. ON karne par price chhup jayega aur customer se lead form bharwaya jayega.' ?></small>
+            </span>
+          </label>
+
+          <div class="admin-form-2col <?= $porOn ? 'por-is-on' : '' ?>" id="porPriceFields" style="margin-bottom:1rem;">
             <div>
               <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--navy); margin-bottom:0.25rem;">Regular Price (₹)</label>
               <input type="number" step="0.01" name="regular_price" class="form-control" value="<?= e($editProduct['regular_price'] ?? '699.00') ?>">
@@ -875,8 +987,24 @@ require_once __DIR__ . '/header.php';
               <input type="number" step="0.01" name="sale_price" class="form-control" placeholder="Optional" value="<?= e($editProduct['sale_price'] ?? '') ?>">
             </div>
             <div>
-              <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--navy); margin-bottom:0.25rem;">Starting Display</label>
+              <label id="porStartLabel" style="display:block; font-size:0.8rem; font-weight:700; color:var(--navy); margin-bottom:0.25rem;"><?= $porOn ? 'Google Schema Price (₹)' : 'Starting Display' ?></label>
               <input type="text" name="starting_price" class="form-control" value="<?= e($editProduct['starting_price'] ?? '₹249') ?>">
+              <span class="por-schema-note">Website par nahi dikhega &ndash; sirf Google ke liye</span>
+              <script>
+                (function () {
+                  var cb = document.getElementById('porCheckbox');
+                  if (!cb) return;
+                  cb.addEventListener('change', function () {
+                    var on = cb.checked;
+                    document.getElementById('porAdminToggle').classList.toggle('is-on', on);
+                    document.getElementById('porPriceFields').classList.toggle('por-is-on', on);
+                    document.getElementById('porStartLabel').textContent = on ? 'Google Schema Price (₹)' : 'Starting Display';
+                    document.getElementById('porHelpText').textContent = on
+                      ? 'ON: Website par price nahi dikhega, sirf "Price on Request" + Get Price button. Customer lead form bharega. Neeche wala price sirf Google schema me jayega.'
+                      : 'OFF: Website par "Starting at" price dikhega. ON karne par price chhup jayega aur customer se lead form bharwaya jayega.';
+                  });
+                })();
+              </script>
             </div>
             <div>
               <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--navy); margin-bottom:0.25rem;">Price Unit</label>
@@ -923,9 +1051,28 @@ require_once __DIR__ . '/header.php';
             </div>
 
             <div>
+              <?php
+              /**
+               * Eyebrow + heading inputs for one product-page section. Blank = default text (shown as placeholder).
+               */
+              $renderHeadingFields = function (string $key) use ($editProduct) {
+                  $defaults = product_section_heading_defaults()[$key];
+                  $saved = json_decode((string)($editProduct['section_headings_json'] ?? ''), true);
+                  $saved = is_array($saved[$key] ?? null) ? $saved[$key] : [];
+                  ?>
+                  <div style="display:grid; grid-template-columns:minmax(160px, 1fr) minmax(220px, 2fr); gap:0.5rem; margin-bottom:0.5rem;">
+                    <input type="text" name="section_headings[<?= $key ?>][eyebrow]" class="form-control" style="font-size:0.8rem; text-transform:uppercase;" maxlength="60"
+                           placeholder="Chhota upar wala text: <?= e($defaults['eyebrow']) ?>" title="Eyebrow (khaali = default)" value="<?= e($saved['eyebrow'] ?? '') ?>">
+                    <input type="text" name="section_headings[<?= $key ?>][title]" class="form-control" style="font-size:0.85rem; font-weight:700;" maxlength="120"
+                           placeholder="Heading: <?= e($defaults['title']) ?>" title="Section heading (khaali = default)" value="<?= e($saved['title'] ?? '') ?>">
+                  </div>
+                  <?php
+              };
+              ?>
               <label style="display:block; font-size:0.85rem; font-weight:700; color:var(--navy); margin-bottom:0.35rem;">
                 Section 2: Technical Specifications &amp; Calibrated Parameters
               </label>
+              <?php $renderHeadingFields('specs'); ?>
               <textarea name="specifications" class="form-control" rows="3" placeholder="Resolution: 2400 x 1200 DPI&#10;Substrate: 100% Combed Cotton&#10;Longevity: 50+ Wash Cycles"><?= e($editProduct['specifications'] ?? '') ?></textarea>
             </div>
 
@@ -933,21 +1080,65 @@ require_once __DIR__ . '/header.php';
               <label style="display:block; font-size:0.85rem; font-weight:700; color:var(--navy); margin-bottom:0.35rem;">
                 Section 3: Artwork &amp; File Guidelines
               </label>
+              <?php $renderHeadingFields('artwork'); ?>
               <textarea name="artwork_notes" class="form-control" rows="3" placeholder="Provide transparent PNG at 300 DPI. CMYK or RGB color profile..."><?= e($editProduct['artwork_notes'] ?? '') ?></textarea>
+              <?php
+              /**
+               * Editor for the 4 info cards shown under Section 3 / Section 4 on the product page.
+               */
+              $renderCardsEditor = function (string $type, string $heading, bool $withValue) use ($editProduct) {
+                  $state = product_info_cards($editProduct ?? [], $type);
+                  $mode = $state['mode'];
+                  // Pre-fill: saved custom cards, else the defaults (so editing starts from current text)
+                  $cards = $mode === 'custom' ? $state['cards'] : product_info_card_defaults($type);
+                  $cards = array_pad(array_slice($cards, 0, 4), 4, ['title' => '', 'value' => '', 'desc' => '']);
+                  $uid = 'cards_' . $type;
+                  ?>
+                  <div class="opx-cards-editor" style="margin-top:0.75rem; padding:0.9rem 1rem; border:1px dashed var(--border-color); border-radius:8px; background:rgba(20,35,60,0.025);">
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap;">
+                      <strong style="font-size:0.82rem; color:var(--navy);"><?= e($heading) ?></strong>
+                      <select name="<?= $type ?>_cards[mode]" class="form-control" style="width:auto; min-width:230px; height:34px; font-size:0.82rem;"
+                              onchange="document.getElementById('<?= $uid ?>').style.display = this.value === 'custom' ? 'grid' : 'none'">
+                        <option value="default" <?= $mode === 'default' ? 'selected' : '' ?>>Default cards (sab products jaise)</option>
+                        <option value="custom" <?= $mode === 'custom' ? 'selected' : '' ?>>Custom cards (is product ke liye)</option>
+                        <option value="hide" <?= $mode === 'hide' ? 'selected' : '' ?>>Cards mat dikhao</option>
+                      </select>
+                    </div>
+                    <div id="<?= $uid ?>" style="display:<?= $mode === 'custom' ? 'grid' : 'none' ?>; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.75rem; margin-top:0.85rem;">
+                      <?php foreach ($cards as $i => $c): ?>
+                        <div style="padding:0.7rem; border:1px solid var(--border-color); border-radius:6px; background:var(--bg-surface);">
+                          <div style="font-size:0.72rem; font-weight:800; color:var(--text-muted,#64748b); margin-bottom:0.35rem;">CARD <?= $i + 1 ?></div>
+                          <input type="text" name="<?= $type ?>_cards[cards][<?= $i ?>][title]" class="form-control" style="margin-bottom:0.4rem; font-size:0.82rem;" placeholder="Title (e.g. <?= $withValue ? '1. Temperature' : 'Accepted Formats' ?>)" value="<?= e($c['title']) ?>">
+                          <?php if ($withValue): ?>
+                          <input type="text" name="<?= $type ?>_cards[cards][<?= $i ?>][value]" class="form-control" style="margin-bottom:0.4rem; font-size:0.82rem; font-weight:700;" placeholder="Big value (e.g. 155°C – 165°C, No Heat)" value="<?= e($c['value']) ?>">
+                          <?php endif; ?>
+                          <textarea name="<?= $type ?>_cards[cards][<?= $i ?>][desc]" class="form-control" rows="2" style="font-size:0.82rem;" placeholder="Short description"><?= e($c['desc']) ?></textarea>
+                        </div>
+                      <?php endforeach; ?>
+                    </div>
+                    <small style="display:block; margin-top:0.5rem; color:var(--text-muted,#64748b); font-size:0.74rem;">Khaali card page par nahi dikhega. Upar wala textbox khaali ho to poora section chhup jata hai.</small>
+                  </div>
+                  <?php
+              };
+              $renderCardsEditor('artwork', 'Section 3 ke neeche 4 cards', false);
+              ?>
             </div>
 
             <div>
               <label style="display:block; font-size:0.85rem; font-weight:700; color:var(--navy); margin-bottom:0.35rem;">
                 Section 4: Application &amp; Heat Press Guide
               </label>
+              <?php $renderHeadingFields('application'); ?>
               <textarea name="application_guide" class="form-control" rows="3" placeholder="Press at 160°C for 15 seconds under medium-high pressure. Cold peel..."><?= e($editProduct['application_guide'] ?? '') ?></textarea>
+              <?php $renderCardsEditor('application', 'Section 4 ke neeche 4 cards (Temperature, Pressure...)', true); ?>
             </div>
 
             <div>
               <label style="display:block; font-size:0.85rem; font-weight:700; color:var(--navy); margin-bottom:0.35rem;">
                 Section 6: Turnaround &amp; PAN-India Shipping Info
               </label>
-              <textarea name="shipping_info" class="form-control" rows="3" placeholder="Digital prepress proof confirmed within 2–4 hours. 24–48H fast dispatch..."><?= e($editProduct['shipping_info'] ?? '') ?></textarea>
+              <?php $renderHeadingFields('shipping'); ?>
+              <textarea name="shipping_info" class="form-control" rows="3" placeholder="Digital prepress proof confirmed within 2–4 hours. 48–96H dispatch..."><?= e($editProduct['shipping_info'] ?? '') ?></textarea>
             </div>
           </div>
         </div>
@@ -1050,6 +1241,7 @@ require_once __DIR__ . '/header.php';
           <input type="hidden" name="current_image_url" value="<?= e($editProduct['image_url'] ?? '') ?>">
           <input type="hidden" name="is_active" value="<?= !empty($editProduct['is_active']) ? 1 : 0 ?>">
           <input type="hidden" name="is_featured" value="<?= !empty($editProduct['is_featured']) ? 1 : 0 ?>">
+          <input type="hidden" name="price_on_request" value="<?= !empty($editProduct['price_on_request']) ? 1 : 0 ?>">
 
           <div class="admin-form-3col" style="margin-bottom:1.25rem;">
             <div>
@@ -1069,7 +1261,7 @@ require_once __DIR__ . '/header.php';
 
           <div class="admin-form-3col" style="margin-bottom:1.25rem;">
             <div>
-              <label class="form-label">Starting Price Display</label>
+              <label class="form-label"><?= !empty($editProduct['price_on_request']) ? 'Google Schema Price (website par hidden)' : 'Starting Price Display' ?></label>
               <input type="text" name="starting_price" class="form-input" value="<?= e($editProduct['starting_price'] ?? '₹249') ?>">
             </div>
             <div>
@@ -1629,7 +1821,7 @@ require_once __DIR__ . '/header.php';
             <th style="width:100px;">Base SKU</th>
             <th>Product Title &amp; Slug</th>
             <th>Category</th>
-            <th>From Price</th>
+            <th>Price / Mode</th>
             <th>Variations</th>
             <th>Status</th>
             <th style="text-align:right;">Actions</th>
@@ -1672,8 +1864,23 @@ require_once __DIR__ . '/header.php';
                   </span>
                 </td>
 
-                <td style="font-weight:700; color:var(--navy); font-size:0.85rem;">
-                  <?= e($p['starting_price'] ?: '—') ?>
+                <td style="font-size:0.85rem; white-space:nowrap;">
+                  <form method="POST" action="<?= url('admin/products.php') ?>" style="display:inline;" title="Click to switch Price on Request ON/OFF">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="action" value="toggle_price_request">
+                    <input type="hidden" name="product_id" value="<?= $p['id'] ?>">
+                    <?php if (!empty($p['price_on_request'])): ?>
+                      <button type="submit" class="btn btn-xs" style="background:rgba(185,154,97,0.18); color:#8a6d1f; border:1px solid rgba(185,154,97,0.45); font-weight:800; padding:2px 8px; border-radius:4px;">
+                        ● On Request
+                      </button>
+                      <span style="display:block; font-size:0.72rem; color:var(--text-muted); margin-top:3px;">Schema: <?= e(format_product_price($p['starting_price'])) ?></span>
+                    <?php else: ?>
+                      <span style="font-weight:700; color:var(--navy);"><?= e($p['starting_price'] ? format_product_price($p['starting_price']) : '—') ?></span>
+                      <button type="submit" class="btn btn-xs" style="display:block; margin-top:3px; background:none; color:var(--text-muted); border:1px dashed var(--border-color); font-size:0.7rem; font-weight:600; padding:1px 6px; border-radius:4px;">
+                        Set On Request
+                      </button>
+                    <?php endif; ?>
+                  </form>
                 </td>
 
                 <td>

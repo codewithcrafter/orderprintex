@@ -83,7 +83,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['action'])) {
             db_delete('attributes', 'id = :id', ['id' => $attrId]);
 
             log_activity($adminUser['id'], 'delete_attribute', "Deleted attribute: {$attr['name']}");
-            set_flash('success', "Attribute '{$attr['name']}' and its values were deleted.");
+            set_flash('success', "Attribute '{$attr['name']}' and it's values were deleted.");
         }
         header('Location: ' . url('admin/attributes.php'));
         exit;
@@ -262,7 +262,7 @@ require_once __DIR__ . '/header.php';
                       <?= csrf_field() ?>
                       <input type="hidden" name="action" value="delete_attribute">
                       <input type="hidden" name="attribute_id" value="<?= $a['id'] ?>">
-                      <button type="button" data-confirm="Are you sure you want to delete attribute &#039;<?= e($a['name']) ?>&#039;? This will remove all its values and unlink from products." data-confirm-title="Delete Attribute?" data-confirm-item="<?= e($a['name']) ?>" data-destructive="true" data-confirm-btn="Yes, Delete" class="btn btn-xs btn-danger" title="Delete">✕</button>
+                      <button type="button" data-confirm="Are you sure you want to delete attribute &#039;<?= e($a['name']) ?>&#039;? This will remove all it's values and unlink from products." data-confirm-title="Delete Attribute?" data-confirm-item="<?= e($a['name']) ?>" data-destructive="true" data-confirm-btn="Yes, Delete" class="btn btn-xs btn-danger" title="Delete">✕</button>
                     </form>
                   </td>
                 </tr>
