@@ -108,7 +108,7 @@ function seo_get_curated_faqs(): array {
         [
             'category'  => 'Delivery & Tracking',
             'question'  => 'What is your standard turnaround time for gang sheets and printed merchandise?',
-            'answer'    => 'Standard production for approved DTF gang sheets and UV DTF decals is typically 24 to 48 hours. Finished custom t-shirts and bulk promotional merchandise take 3 to 5 business days depending on volume. Expedited same-day dispatch from our New Delhi hub is available for urgent rush orders upon request.'
+            'answer'    => 'Approved orders dispatch within 2 to 4 business days from our New Delhi studio, for DTF gang sheets, UV DTF decals, custom t-shirts and promotional merchandise alike, with tracked courier delivery across India.'
         ]
     ];
 }
@@ -1333,7 +1333,7 @@ function seo_generate_page_markdowns(string $rootDir, array $ctx): array {
     $homeMd .= "1. Visit <" . seo_prod_url('get-quote') . "> or upload artwork via the homepage.\n";
     $homeMd .= "2. Prepress engineers audit your resolution (300 DPI transparent PNG/PDF) and send a formal commercial quotation.\n";
     $homeMd .= "3. Approve the digital RIP proof in your customer dashboard.\n";
-    $homeMd .= "4. Production runs within 24-48 hours with express nationwide tracking.\n";
+    $homeMd .= "4. Production and dispatch within 48–96 hours, with tracked nationwide delivery.\n";
 
     seo_atomic_write($mdDir . '/index.md', $homeMd);
     $created[] = 'index.md';
@@ -1381,7 +1381,7 @@ function seo_generate_page_markdowns(string $rootDir, array $ctx): array {
         $servicesMd .= "- **Service URL**: <" . seo_prod_service_url($srv['slug']) . ">\n";
         $desc = !empty($srv['full_description']) ? strip_tags($srv['full_description']) : (!empty($srv['short_description']) ? strip_tags($srv['short_description']) : 'High-definition industrial printing service.');
         $servicesMd .= "- **Overview**: {$desc}\n";
-        $servicesMd .= "- **Turnaround**: 24-48 Hours | **Pan-India Dispatch**\n\n";
+        $servicesMd .= "- **Turnaround**: 48–96 Hours | **Pan-India Dispatch**\n\n";
     }
     seo_atomic_write($mdDir . '/services.md', $servicesMd);
     $created[] = 'services.md';
@@ -1410,7 +1410,7 @@ function seo_generate_page_markdowns(string $rootDir, array $ctx): array {
             $sMd .= "- **Canonical URL**: <{$canonicalUrl}>\n";
             $sMd .= "- **Description**: {$desc}\n\n";
             $sMd .= "## Service Specifications & Technical Capabilities\n\n";
-            $sMd .= "- **Turnaround**: 24-48 Hours standard.\n";
+            $sMd .= "- **Turnaround**: 48–96 Hours standard.\n";
             $sMd .= "- **File Formats**: 300 DPI Transparent PNG, vector PDF, AI, PSD.\n";
             $sMd .= "- **Quality Standard**: OEKO-TEX certified inks, 1440x2880 DPI resolution.\n";
             $sMd .= "- **Production Hub**: " . $ctx['siteAddress'] . "\n\n";
@@ -1662,7 +1662,7 @@ function seo_generate_page_markdowns(string $rootDir, array $ctx): array {
         $pMd .= "- **SKU**: `{$sku}`\n";
         $pMd .= "- **Category**: " . ($p['category_name'] ?: 'Printing') . "\n";
         $pMd .= "- **Base Price**: {$priceStr} " . (!empty($p['price_unit']) ? "({$p['price_unit']})" : "") . "\n";
-        $pMd .= "- **Lead Time**: " . ($p['lead_time'] ?: '24-48 Hours') . "\n";
+        $pMd .= "- **Lead Time**: " . ($p['lead_time'] ?: '48–96 Hours') . "\n";
         $pMd .= "- **Minimum Order Quantity**: " . ($p['min_order_qty'] ?: ($p['min_order'] ?: '1 Unit')) . "\n\n";
         
         $pDesc = !empty($p['description']) ? strip_tags($p['description']) : (!empty($p['short_desc']) ? strip_tags($p['short_desc']) : '');
@@ -2225,7 +2225,7 @@ function seo_sync_all(): array {
 
         $llms .= "## Notes\n";
         $llms .= "- OrderPrintex operates on a direct inquiry and customized quotation workflow rather than an instant self-service cart.\n";
-        $llms .= "- Standard production lead time is 24–48 hours with tracked express shipping across India.\n";
+        $llms .= "- Standard production lead time is 48–96 hours (2–4 business days) with tracked shipping across India.\n";
         $llms .= "- High-resolution artwork files with transparent backgrounds (PNG, PDF, AI, PSD at 300 DPI) are recommended for optimal print fidelity.\n";
         $llms .= "- All Markdown versions are maintained and synchronized automatically with website publications.\n\n";
 
@@ -2542,7 +2542,7 @@ function seo_sync_all(): array {
             $md .= "- **Canonical URL**: <" . seo_prod_service_url($srv['slug']) . ">\n";
             $desc = !empty($srv['description']) ? strip_tags($srv['description']) : (!empty($srv['short_desc']) ? strip_tags($srv['short_desc']) : 'High-definition industrial printing service.');
             $md .= "- **Overview**: {$desc}\n";
-            $md .= "- **Turnaround & Dispatch**: 24-48 hours standard. Express same-day production available on pre-approved artwork.\n";
+            $md .= "- **Turnaround & Dispatch**: 48–96 hours standard after artwork approval.\n";
             $md .= "- **Substrate Compatibility**: 100% Cotton, Poly-Blends, Canvas, Denim, Leather, Stainless Steel, Glass, Acrylic, Ceramics, and Rigid Paperboard.\n\n";
         }
 
@@ -2560,7 +2560,7 @@ function seo_sync_all(): array {
                 $sku = $p['sku'] ?: ('OP-PRD-' . $p['id']);
                 $price = $p['sale_price'] ?? $p['regular_price'] ?? $p['starting_price'] ?? 0;
                 $priceStr = $price > 0 ? "₹" . number_format($price, 2) : "Custom Quoted";
-                $lead = $p['lead_time'] ?: '24-48 Hours';
+                $lead = $p['lead_time'] ?: '48–96 Hours';
                 $moq = $p['min_order_qty'] ?: ($p['min_order'] ?: '1 Unit');
 
                 $md .= "#### [{$p['title']}](" . seo_prod_product_url($p['slug']) . ")\n\n";

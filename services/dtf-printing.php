@@ -21,7 +21,7 @@ $heroLeadName = "DTF Printing";
 $heroBadges   = [
     "Ready-to-Press 24\" Gang Sheets",
     "High-Stretch Wash Durability",
-    "Same-Day Pan-India Dispatch"
+    "2–4 Business Day Pan-India Dispatch"
 ];
 require __DIR__ . '/../includes/service_hero.php';
 ?>

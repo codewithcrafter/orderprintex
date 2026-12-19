@@ -436,7 +436,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
         </h3>
         <div class="print-faq-panel" id="home-faq-answer-2" role="region" aria-labelledby="home-faq-question-2">
           <div class="print-faq-answer">
-            <p>Standard production time is <strong>24–48 hours</strong> for DTF gang sheets and UV DTF decals once artwork is approved. Custom garment printing and corporate welcome kits generally dispatch within <strong>2–4 business days</strong>. We ship PAN-India with express tracked courier partners directly to your doorstep.</p>
+            <p>Orders dispatch within <strong>2–4 business days</strong> of artwork approval, for DTF gang sheets, UV DTF decals, custom garments and corporate welcome kits alike. We ship PAN-India with express tracked courier partners directly to your doorstep.</p>
           </div>
         </div>
       </article>
@@ -499,7 +499,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
         </p>
 
         <div class="hero-ctas">
-          <a href="#upload-studio" class="btn btn-primary btn-lg">
+          <a href="<?= url('contact') ?>#contact-form" class="btn btn-primary btn-lg">
             <span>Get Bulk Quote</span>
             <svg style="width:16px;height:16px;fill:currentColor;" viewBox="0 0 20 20">
               <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
@@ -535,7 +535,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
             </div>
             <div>
               <div class="highlight-text">Delivery Across India</div>
-              <small style="color:var(--slate-light);">Dispatch in 1–3 business days after proof approval</small>
+              <small style="color:var(--slate-light);">Dispatch in 2–4 business days after proof approval</small>
             </div>
           </div>
         </div>
@@ -568,7 +568,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
     <div class="marquee-item">WASH-DURABLE DTF PRINTS <span class="marquee-dot"></span></div>
     <div class="marquee-item">ICC-CALIBRATED COLOR <span class="marquee-dot"></span></div>
     <div class="marquee-item">TIERED BULK PRICING <span class="marquee-dot"></span></div>
-    <div class="marquee-item">1–3 DAY TURNAROUND <span class="marquee-dot"></span></div>
+    <div class="marquee-item">2–4 DAY TURNAROUND <span class="marquee-dot"></span></div>
     <div class="marquee-item">TRACKED DELIVERY PAN-INDIA <span class="marquee-dot"></span></div>
     <div class="marquee-item">PREMIUM INKS &amp; FILMS <span class="marquee-dot"></span></div>
   </div>
@@ -576,7 +576,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
     <div class="marquee-item">WASH-DURABLE DTF PRINTS <span class="marquee-dot"></span></div>
     <div class="marquee-item">ICC-CALIBRATED COLOR <span class="marquee-dot"></span></div>
     <div class="marquee-item">TIERED BULK PRICING <span class="marquee-dot"></span></div>
-    <div class="marquee-item">1–3 DAY TURNAROUND <span class="marquee-dot"></span></div>
+    <div class="marquee-item">2–4 DAY TURNAROUND <span class="marquee-dot"></span></div>
     <div class="marquee-item">TRACKED DELIVERY PAN-INDIA <span class="marquee-dot"></span></div>
     <div class="marquee-item">PREMIUM INKS &amp; FILMS <span class="marquee-dot"></span></div>
   </div>
@@ -936,7 +936,7 @@ $heroDesc = get_setting('hero_description', 'Printex prints press-ready DTF and 
       <a href="https://wa.me/919354028199" target="_blank" rel="noopener" class="btn btn-navy btn-lg" style="color:#25D366; border-color:#25D366;">
         <span>Chat on WhatsApp</span>
       </a>
-      <a href="#upload-studio" class="btn btn-primary btn-lg">
+      <a href="<?= url('contact') ?>#contact-form" class="btn btn-primary btn-lg">
         <span>Upload Your Design</span>
         <svg style="width:16px;height:16px;fill:currentColor;" viewBox="0 0 20 20">
           <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>

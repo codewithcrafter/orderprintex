@@ -852,7 +852,7 @@ foreach ($supplementalImages as $sImg) {
         </div>
         <div style="padding:1.15rem; border:1px solid #40351E; border-radius:8px; background:#111111; box-shadow:0 4px 12px rgba(0,0,0,0.35);">
           <div style="font-weight:700; color:#E8C45A; font-size:0.9rem; margin-bottom:0.25rem;">Express Dispatch</div>
-          <div style="font-size:0.85rem; color:#B8B1A3; line-height:1.5;">24–48 hours for gang roll transfers; 3–5 working days for finished apparel.</div>
+          <div style="font-size:0.85rem; color:#B8B1A3; line-height:1.5;">Dispatch within 2–4 business days of artwork approval, for transfers and finished apparel.</div>
         </div>
         <div style="padding:1.15rem; border:1px solid #40351E; border-radius:8px; background:#111111; box-shadow:0 4px 12px rgba(0,0,0,0.35);">
           <div style="font-weight:700; color:#E8C45A; font-size:0.9rem; margin-bottom:0.25rem;">Damage-Free Packaging</div>

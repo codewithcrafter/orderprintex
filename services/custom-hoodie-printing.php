@@ -255,7 +255,7 @@ require __DIR__ . '/../includes/service_hero.php';
           </tr>
           <tr>
             <td style="font-weight:700;">Turnaround Speed</td>
-            <td class="flagship-col">24–48 Hours express turnaround</td>
+            <td class="flagship-col">48–96 Hours turnaround</td>
             <td>4–7 Days for screen setup</td>
             <td>3–5 Days for digitizing &amp; stitch</td>
           </tr>

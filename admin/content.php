@@ -118,7 +118,7 @@ require_once __DIR__ . '/header.php';
                     <div class="form-group">
                         <label class="form-label">Production & Turnaround Guarantee</label>
                         <input type="text" name="turnaround_info" class="form-input" 
-                               value="<?= e(get_setting('turnaround_info', '1–3 business days typical turnaround after proof approval.')) ?>">
+                               value="<?= e(get_setting('turnaround_info', '2–4 business days typical turnaround after proof approval.')) ?>">
                     </div>
                 </div>
             </div>

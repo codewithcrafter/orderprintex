@@ -1138,7 +1138,7 @@ require_once __DIR__ . '/header.php';
                 Section 6: Turnaround &amp; PAN-India Shipping Info
               </label>
               <?php $renderHeadingFields('shipping'); ?>
-              <textarea name="shipping_info" class="form-control" rows="3" placeholder="Digital prepress proof confirmed within 2–4 hours. 24–48H fast dispatch..."><?= e($editProduct['shipping_info'] ?? '') ?></textarea>
+              <textarea name="shipping_info" class="form-control" rows="3" placeholder="Digital prepress proof confirmed within 2–4 hours. 48–96H dispatch..."><?= e($editProduct['shipping_info'] ?? '') ?></textarea>
             </div>
           </div>
         </div>

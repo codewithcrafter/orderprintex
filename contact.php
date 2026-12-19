@@ -167,7 +167,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
       </div>
 
       <!-- Working Contact Form -->
-      <div class="reveal slide-left">
+      <div class="reveal slide-left" id="contact-form">
         <div class="upload-card">
           <h3 style="margin-bottom:0.5rem;">Send an Inquiry</h3>
           <p style="font-size:0.9rem; color:var(--slate); margin-bottom:1.5rem;">

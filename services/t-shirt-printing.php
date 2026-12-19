@@ -584,7 +584,7 @@ require __DIR__ . '/../includes/service_hero.php';
           <span class="faq-icon" style="color:var(--primary-gold); font-size:1.2rem;">+</span>
         </div>
         <div class="faq-answer">
-          Turnaround depends on quantity and design. Share your deadline and we will confirm the timeline in your quote. [timeline confirm karo]
+          Standard orders dispatch within 2–4 business days of artwork approval. For very large bulk orders, share your deadline and we will confirm the timeline in your quote.
         </div>
       </div>
 

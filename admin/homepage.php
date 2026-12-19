@@ -173,7 +173,7 @@ require_once __DIR__ . '/header.php';
 
         <div style="background:var(--ivory); padding:1rem; border-radius:6px; border:1px solid var(--border-light);">
           <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--navy); margin-bottom:0.25rem;">Pillar 3 Title</label>
-          <input type="text" name="guarantee_3_title" class="form-control" style="margin-bottom:0.5rem;" value="<?= e(get_setting('guarantee_3_title', '24-48H Fast Dispatch')) ?>">
+          <input type="text" name="guarantee_3_title" class="form-control" style="margin-bottom:0.5rem;" value="<?= e(get_setting('guarantee_3_title', '48–96H Dispatch')) ?>">
           <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--navy); margin-bottom:0.25rem;">Pillar 3 Description</label>
           <input type="text" name="guarantee_3_desc" class="form-control" value="<?= e(get_setting('guarantee_3_desc', 'Fast-turnaround dispatch across Delhi NCR and PAN-India courier networks.')) ?>">
         </div>

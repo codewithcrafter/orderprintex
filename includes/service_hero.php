@@ -8,7 +8,7 @@ $heroTitle    = $heroTitle ?? 'Premium Industrial Printing Solutions';
 $heroDesc     = $heroDesc ?? 'Supplying high-durability custom print solutions across India with calibrated color fidelity, prepress verification, and rapid bulk fulfillment.';
 $heroLeadName = $heroLeadName ?? ($pageTitle ?? 'Custom Printing Service');
 $heroBadges   = $heroBadges ?? [
-    'Same-Day Production Available',
+    '2–4 Business Day Dispatch',
     'Direct Factory Bulk Rates',
     'Pan-India Doorstep Dispatch'
 ];
